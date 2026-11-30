@@ -38,7 +38,7 @@
         title: 'ÉQUIPE {{numero}}',
         text: `<p class="lead">Votre parcours vient d'être activé.</p>
           <p>Vous devez maintenant rejoindre votre premier lieu :</p>${A.destinationHtml(first, true)}
-          <p class="mission-go">Votre temps commence maintenant.</p>`,
+          <p class="mission-go">Votre chrono commence maintenant.</p>`,
         button: 'LANCER LA MISSION',
       },
     ].filter(Boolean);
@@ -136,7 +136,7 @@
       <main class="card welcome anim">
         <div class="hero">${HERO}</div>
         <h1 class="display">${esc(GAME.title)}</h1>
-        ${S.tagline ? `<p class="tagline">${esc(S.tagline)}</p>` : ''}
+        ${S.tagline ? `<p class="tagline">${esc(S.tagline).split('\n').join('<br>')}</p>` : ''}
         <p class="lead">Scannez le <b>QR code de votre équipe</b> pour commencer.</p>
         ${picker}
         <a class="admin-link" href="admin.html">${A.icon('compass')} Espace organisateur</a>
@@ -161,10 +161,10 @@
     const hintCosts = (S.hintPenalties || []).map(A.minutes).join(' · ');
     $app.innerHTML = `
       <main class="card welcome anim">
-        <div class="hero">${HERO}<button class="textsize-btn" data-action="textsize" aria-label="Taille du texte">Aa</button></div>
+        <div class="hero">${S.welcomePhoto ? `<img class="welcome-photo" src="${esc(S.welcomePhoto)}" alt="">` : HERO}<button class="textsize-btn" data-action="textsize" aria-label="Taille du texte">Aa</button></div>
         <div class="team-badge"><span class="avatar big" id="my-avatar">${A.avatar(state.team)}</span>${esc(A.teamName(state.team))}</div>
         <h1 class="display">${esc(GAME.title)}</h1>
-        ${S.tagline ? `<p class="tagline">${esc(S.tagline)}</p>` : ''}
+        ${S.tagline ? `<p class="tagline">${esc(S.tagline).split('\n').join('<br>')}</p>` : ''}
         ${resume}
         ${S.intro ? `<div class="text">${S.intro}</div>` : ''}
         <details class="how">

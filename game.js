@@ -14,8 +14,9 @@ window.GAME = {
     "teamPicker": false,
     "showLeaderboard": true,
     "liveLocation": true,
-    "tagline": "7 équipes. 5 lieux. Une identité à retrouver.",
+    "tagline": "7 équipes. 5 lieux.\nUne identité à retrouver.",
     "credits": "Créé par Quentin BENDER & Solène PACE",
+    "welcomePhoto": "images/visuels/port-falaise.jpg",
     "storyPhoto": "images/visuels/port-falaise.jpg",
     "story": "<p>Il y a plusieurs années, un homme a parcouru Cassis à la recherche d'un secret.</p><p>Il voulait retrouver une saveur d'antan, liée aux souvenirs du Sud, puis la réinventer.</p><p>Au cours de son passage, il aurait laissé derrière lui des messages, des indices et des fragments.</p><p><b>Puis il a disparu.</b></p><p>Aujourd'hui, de nouvelles traces viennent d'être retrouvées. Votre mission consiste à les suivre.</p><p><b>5 lieux vous attendent.</b> Certaines découvertes vous permettront d'avancer. D'autres pourront sembler inutiles.</p><p class=\"keep\">CONSERVEZ TOUT CE QUE VOUS TROUVEZ.</p><p class=\"quote\">Retenez une chose : un secret n'est jamais confié à une seule personne.</p>",
     "rules": [
@@ -53,7 +54,7 @@ window.GAME = {
       "phone": "+33751617623",
       "label": "07 51 61 76 23"
     },
-    "rulesNote": "Un souci ou un blocage ? Écrivez à l'organisation avec le bouton de tchat, ou appelez Solène au <a href=\"tel:+33751617623\"><b>07 51 61 76 23</b></a>.",
+    "rulesNote": "Un souci ou un blocage ? Écrivez à l'organisation avec le bouton de tchat,<br>ou appelez Solène au <a href=\"tel:+33751617623\"><b>07 51 61 76 23</b></a>.",
     "masterHash": "c6106b91c2340efa"
   },
   "teams": {
@@ -560,7 +561,7 @@ window.GAME = {
         {
           "type": "zip",
           "title": "Le Zip",
-          "text": "<p>Vous devez tracer <b>un seul chemin continu</b>.</p><p>Votre chemin doit :</p><ul><li>se déplacer uniquement horizontalement ou verticalement</li><li>passer par les <b>49 cases</b>, chacune exactement une fois</li><li>ne jamais revenir sur une case déjà utilisée</li><li>respecter les murs</li><li>traverser les cinq pictogrammes dans cet ordre :<br><b>PORTAIL → BAIES → OCULUS → CROIX → CLOCHER</b></li></ul><p>Faites glisser votre doigt de case en case, <b>en partant du portail</b>. Les <b>lettres rencontrées</b> s'affichent sous la grille.</p>",
+          "text": "<p>Vous devez tracer <b>un seul chemin continu</b>.</p><p>Votre chemin doit :</p><ul><li>se déplacer uniquement horizontalement ou verticalement</li><li>passer par les <b>49 cases</b>, chacune exactement une fois</li><li>ne jamais revenir sur une case déjà utilisée</li><li>traverser les <b>lettres</b> dans l'ordre du mot à trouver</li><li>traverser les cinq pictogrammes dans cet ordre :<br><b>PORTAIL → BAIES → OCULUS → CROIX → CLOCHER</b></li></ul><p>Faites glisser votre doigt de case en case, <b>en partant du portail</b>. Les <b>lettres rencontrées</b> s'affichent sous la grille.</p>",
           "zip": {
             "size": 7,
             "marks": [
@@ -573,10 +574,45 @@ window.GAME = {
               },
               {
                 "at": [
+                  3,
+                  4
+                ],
+                "icon": "lettre"
+              },
+              {
+                "at": [
+                  3,
+                  6
+                ],
+                "icon": "lettre"
+              },
+              {
+                "at": [
                   6,
                   6
                 ],
                 "icon": "baies"
+              },
+              {
+                "at": [
+                  6,
+                  4
+                ],
+                "icon": "lettre"
+              },
+              {
+                "at": [
+                  5,
+                  5
+                ],
+                "icon": "lettre"
+              },
+              {
+                "at": [
+                  4,
+                  2
+                ],
+                "icon": "lettre"
               },
               {
                 "at": [
@@ -587,10 +623,52 @@ window.GAME = {
               },
               {
                 "at": [
+                  1,
+                  4
+                ],
+                "icon": "lettre"
+              },
+              {
+                "at": [
+                  0,
+                  5
+                ],
+                "icon": "lettre"
+              },
+              {
+                "at": [
+                  0,
+                  1
+                ],
+                "icon": "lettre"
+              },
+              {
+                "at": [
                   0,
                   0
                 ],
                 "icon": "croix"
+              },
+              {
+                "at": [
+                  2,
+                  0
+                ],
+                "icon": "lettre"
+              },
+              {
+                "at": [
+                  4,
+                  0
+                ],
+                "icon": "lettre"
+              },
+              {
+                "at": [
+                  5,
+                  1
+                ],
+                "icon": "lettre"
               },
               {
                 "at": [
@@ -600,58 +678,7 @@ window.GAME = {
                 "icon": "clocher"
               }
             ],
-            "walls": [
-              [
-                0,
-                2,
-                "D"
-              ],
-              [
-                1,
-                0,
-                "D"
-              ],
-              [
-                1,
-                3,
-                "D"
-              ],
-              [
-                1,
-                5,
-                "D"
-              ],
-              [
-                3,
-                5,
-                "D"
-              ],
-              [
-                4,
-                4,
-                "D"
-              ],
-              [
-                5,
-                5,
-                "D"
-              ],
-              [
-                3,
-                1,
-                "R"
-              ],
-              [
-                3,
-                2,
-                "R"
-              ],
-              [
-                6,
-                2,
-                "R"
-              ]
-            ],
+            "walls": [],
             "letters": [
               ".S...A.",
               "....C..",
@@ -676,10 +703,73 @@ window.GAME = {
                   },
                   {
                     "at": [
+                      1,
+                      2
+                    ],
+                    "icon": "lettre"
+                  },
+                  {
+                    "at": [
+                      2,
+                      2
+                    ],
+                    "icon": "lettre"
+                  },
+                  {
+                    "at": [
+                      0,
+                      0
+                    ],
+                    "icon": "lettre"
+                  },
+                  {
+                    "at": [
+                      1,
+                      0
+                    ],
+                    "icon": "lettre"
+                  },
+                  {
+                    "at": [
+                      2,
+                      0
+                    ],
+                    "icon": "lettre"
+                  },
+                  {
+                    "at": [
                       3,
                       0
                     ],
                     "icon": "baies"
+                  },
+                  {
+                    "at": [
+                      3,
+                      2
+                    ],
+                    "icon": "lettre"
+                  },
+                  {
+                    "at": [
+                      4,
+                      2
+                    ],
+                    "icon": "lettre"
+                  },
+                  {
+                    "at": [
+                      6,
+                      3
+                    ],
+                    "icon": "lettre"
+                  },
+                  {
+                    "at": [
+                      5,
+                      3
+                    ],
+                    "icon": "lettre"
                   },
                   {
                     "at": [
@@ -690,10 +780,66 @@ window.GAME = {
                   },
                   {
                     "at": [
+                      5,
+                      6
+                    ],
+                    "icon": "lettre"
+                  },
+                  {
+                    "at": [
+                      2,
+                      6
+                    ],
+                    "icon": "lettre"
+                  },
+                  {
+                    "at": [
+                      0,
+                      6
+                    ],
+                    "icon": "lettre"
+                  },
+                  {
+                    "at": [
+                      0,
+                      5
+                    ],
+                    "icon": "lettre"
+                  },
+                  {
+                    "at": [
                       0,
                       4
                     ],
                     "icon": "croix"
+                  },
+                  {
+                    "at": [
+                      2,
+                      3
+                    ],
+                    "icon": "lettre"
+                  },
+                  {
+                    "at": [
+                      3,
+                      3
+                    ],
+                    "icon": "lettre"
+                  },
+                  {
+                    "at": [
+                      3,
+                      4
+                    ],
+                    "icon": "lettre"
+                  },
+                  {
+                    "at": [
+                      3,
+                      5
+                    ],
+                    "icon": "lettre"
                   },
                   {
                     "at": [
@@ -703,43 +849,7 @@ window.GAME = {
                     "icon": "clocher"
                   }
                 ],
-                "walls": [
-                  [
-                    2,
-                    2,
-                    "R"
-                  ],
-                  [
-                    4,
-                    2,
-                    "R"
-                  ],
-                  [
-                    2,
-                    2,
-                    "D"
-                  ],
-                  [
-                    2,
-                    0,
-                    "R"
-                  ],
-                  [
-                    4,
-                    2,
-                    "D"
-                  ],
-                  [
-                    1,
-                    6,
-                    "D"
-                  ],
-                  [
-                    4,
-                    3,
-                    "D"
-                  ]
-                ],
+                "walls": [],
                 "letters": [
                   "R....AT",
                   "R.T....",
@@ -755,7 +865,7 @@ window.GAME = {
           "hints": [
             "Votre objectif n'est pas seulement de relier les cinq repères.<br>Toutes les cases doivent être utilisées.",
             "Avant de tracer une longue ligne, vérifiez que vous ne créez pas une zone impossible à rejoindre plus tard.",
-            "Les murs sont là pour vous aider autant que pour vous bloquer.<br>Observez les passages où vous n'aurez qu'une seule possibilité.",
+            "Les lettres se traversent dans l'ordre du mot à trouver : devinez-le pour savoir où aller.",
             "Vous devez arriver au clocher / horloge seulement après avoir parcouru les quatre autres repères."
           ]
         },
@@ -830,7 +940,7 @@ window.GAME = {
         {
           "type": "zip",
           "title": "Le Zip",
-          "text": "<p>Vous devez tracer <b>un seul chemin continu</b>.</p><p>Votre chemin doit :</p><ul><li>se déplacer uniquement horizontalement ou verticalement</li><li>passer par les <b>49 cases</b>, chacune exactement une fois</li><li>ne jamais revenir sur une case déjà utilisée</li><li>respecter les murs</li><li>traverser les cinq pictogrammes dans cet ordre :<br><b>PORTAIL → BAIES → OCULUS → CROIX → CLOCHER</b></li></ul><p>Faites glisser votre doigt de case en case, <b>en partant du portail</b>. Les <b>lettres rencontrées</b> s'affichent sous la grille.</p>",
+          "text": "<p>Vous devez tracer <b>un seul chemin continu</b>.</p><p>Votre chemin doit :</p><ul><li>se déplacer uniquement horizontalement ou verticalement</li><li>passer par les <b>49 cases</b>, chacune exactement une fois</li><li>ne jamais revenir sur une case déjà utilisée</li><li>traverser les <b>lettres</b> dans l'ordre du mot à trouver</li><li>traverser les cinq pictogrammes dans cet ordre :<br><b>PORTAIL → BAIES → OCULUS → CROIX → CLOCHER</b></li></ul><p>Faites glisser votre doigt de case en case, <b>en partant du portail</b>. Les <b>lettres rencontrées</b> s'affichent sous la grille.</p>",
           "zip": {
             "size": 7,
             "marks": [
@@ -843,10 +953,59 @@ window.GAME = {
               },
               {
                 "at": [
+                  0,
+                  0
+                ],
+                "icon": "lettre"
+              },
+              {
+                "at": [
+                  0,
+                  2
+                ],
+                "icon": "lettre"
+              },
+              {
+                "at": [
+                  2,
+                  1
+                ],
+                "icon": "lettre"
+              },
+              {
+                "at": [
+                  3,
+                  1
+                ],
+                "icon": "lettre"
+              },
+              {
+                "at": [
                   3,
                   2
                 ],
                 "icon": "baies"
+              },
+              {
+                "at": [
+                  4,
+                  4
+                ],
+                "icon": "lettre"
+              },
+              {
+                "at": [
+                  4,
+                  1
+                ],
+                "icon": "lettre"
+              },
+              {
+                "at": [
+                  6,
+                  0
+                ],
+                "icon": "lettre"
               },
               {
                 "at": [
@@ -857,10 +1016,66 @@ window.GAME = {
               },
               {
                 "at": [
+                  6,
+                  2
+                ],
+                "icon": "lettre"
+              },
+              {
+                "at": [
+                  5,
+                  4
+                ],
+                "icon": "lettre"
+              },
+              {
+                "at": [
+                  6,
+                  6
+                ],
+                "icon": "lettre"
+              },
+              {
+                "at": [
+                  4,
+                  5
+                ],
+                "icon": "lettre"
+              },
+              {
+                "at": [
                   3,
                   6
                 ],
                 "icon": "croix"
+              },
+              {
+                "at": [
+                  2,
+                  5
+                ],
+                "icon": "lettre"
+              },
+              {
+                "at": [
+                  0,
+                  6
+                ],
+                "icon": "lettre"
+              },
+              {
+                "at": [
+                  1,
+                  4
+                ],
+                "icon": "lettre"
+              },
+              {
+                "at": [
+                  1,
+                  3
+                ],
+                "icon": "lettre"
               },
               {
                 "at": [
@@ -870,48 +1085,7 @@ window.GAME = {
                 "icon": "clocher"
               }
             ],
-            "walls": [
-              [
-                0,
-                4,
-                "D"
-              ],
-              [
-                1,
-                0,
-                "D"
-              ],
-              [
-                3,
-                0,
-                "D"
-              ],
-              [
-                3,
-                2,
-                "D"
-              ],
-              [
-                4,
-                2,
-                "D"
-              ],
-              [
-                1,
-                3,
-                "R"
-              ],
-              [
-                6,
-                3,
-                "R"
-              ],
-              [
-                3,
-                4,
-                "R"
-              ]
-            ],
+            "walls": [],
             "letters": [
               "M.A...O",
               "...EP..",
@@ -1496,7 +1670,7 @@ window.GAME = {
       "text": "<p>Réunissez les 7 cartes mystères et assemblez leurs fragments, tous ensemble.</p><p><b>Qui est l'homme que vous suiviez depuis le début ?</b></p>",
       "wrong": "Ce n'est pas son nom.<br>Réunissez bien les 7 cartes et assemblez tous les fragments.",
       "revealPhoto": "images/visuels/monsieur-praline.jpg",
-      "reveal": "<h1 class=\"display\">MISSION ACCOMPLIE</h1><i class=\"rule\"></i><p>Vous avez retrouvé son identité.</p><p>L'homme que vous suiviez depuis le début.<br>Celui qui cherchait à retrouver une saveur d'antan pour la réinventer.</p><div class=\"destination\"><b>{{reponse}}</b></div><p>Votre mission était de retrouver son secret.</p><p>Il ne vous reste plus qu'à…</p><div class=\"destination\"><b>LE GOÛTER</b></div><p class=\"end\">L'INCONNU DE CASSIS — TERMINÉ</p>",
+      "reveal": "<p>Vous avez retrouvé son identité.</p><p>L'homme que vous suiviez depuis le début.<br>Celui qui cherchait à retrouver une saveur d'antan pour la réinventer.</p><p class=\"big-code\">{{reponse}}</p><p>Votre mission était de retrouver son secret.</p><p>Il ne vous reste plus qu'à…</p><p class=\"big-code\">LE GOÛTER</p><p class=\"end\">L'INCONNU DE CASSIS — TERMINÉ</p>",
       "h": [
         "79146382da27476f",
         "b7dcaaec1387b479",
@@ -1504,10 +1678,10 @@ window.GAME = {
       ]
     }
   },
-  "version": "2026.11.27-1532",
+  "version": "2026.11.30-1012",
   "answerBook": {
-    "salt": "hmSyMHW5QkYSCtkaVU4gmQ==",
-    "iv": "o0gmymm1f3HIFzEh",
-    "data": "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"
+    "salt": "ggiJjKG76nWZwnbH5Y/oqA==",
+    "iv": "lpjnZMym2ZiLQ1/o",
+    "data": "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"
   }
 };

@@ -71,9 +71,18 @@
         }
       }
       if (step.type === 'zip') {
+        // une seule solution, ou bien toutes les lettres sont des repères ordonnés (icon « lettre ») : le mot lu ne dépend pas du chemin
+        const unambiguous = (zip) => {
+          const sols = E.zipSolve(zip, 2);
+          if (sols.length === 1) return true;
+          if (!sols.length) return false;
+          const n = zip.size;
+          const marked = new Set((zip.marks || []).map((m) => m.at[0] * n + m.at[1]));
+          return (zip.letters || []).every((row, r) => row.split('').every((ch, c) => ch === '.' || marked.has(r * n + c)));
+        };
         Object.keys(step.after || {}).forEach((k) => {
           const az = step.after[k].zip;
-          if (az && E.zipSolve(az, 2).length !== 1) errors.push(`${where} : zip de after.${k} : il faut exactement une solution`);
+          if (az && !unambiguous(az)) errors.push(`${where} : zip de after.${k} : il faut une solution, et un seul mot lu quel que soit le chemin`);
         });
         const z = step.zip;
         if (!z || !z.size || !Array.isArray(z.marks) || z.marks.length < 2) errors.push(`${where} : zip { size, marks (au moins 2) } manquant`);
@@ -83,7 +92,7 @@
           else {
             const solutions = E.zipSolve(z, 2);
             if (!solutions.length) errors.push(`${where} : zip : la grille n'a aucune solution`);
-            else if (solutions.length > 1) warnings.push(`${where} : zip : plusieurs chemins possibles (les lettres peuvent différer)`);
+            else if (solutions.length > 1 && !unambiguous(z)) warnings.push(`${where} : zip : plusieurs chemins possibles (les lettres peuvent différer)`);
           }
         }
       }

@@ -167,7 +167,7 @@
       .split('{{reponse}}').join(esc(A.state.finaleAnswer || ''));
     $app.innerHTML = `
       ${F.revealPhoto ? `<div class="hero-photo unblur"><img src="${esc(F.revealPhoto)}" alt=""></div>` : ''}
-      <main class="card finished reveal${F.revealPhoto ? ' over-photo' : ''} anim">${CHECK}${reveal}</main>
+      <main class="puzzle-card card reveal${F.revealPhoto ? ' over-photo' : ''} anim">${A.PuzzleHeader('Mission finale', 'MISSION ACCOMPLIE')}<div class="text">${reveal}</div></main>
       <section class="card finished anim">
         <h2>Votre parcours en chiffres</h2>
         ${resultsHtml()}

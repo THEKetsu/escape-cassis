@@ -54,7 +54,8 @@
     const z = step.zip;
     const n = z.size;
     cells = load(step);
-    const markAt = new Map(z.marks.map((m) => [m.at[0] * n + m.at[1], m.icon]));
+    // icon « lettre » : repère à traverser dans l\'ordre, mais affiché comme une simple lettre (pas de pictogramme)
+    const markAt = new Map(z.marks.filter((m) => m.icon !== 'lettre').map((m) => [m.at[0] * n + m.at[1], m.icon]));
     const body = [];
     for (let r = 0; r < n; r++) {
       for (let c = 0; c < n; c++) {
@@ -76,7 +77,7 @@
           <polyline id="zip-path" points="${pointsOf(z)}"/>
         </svg>
       </div>
-      <ol class="zip-legend">${z.marks.map((m) => `<li>${icon(m.icon)}<span>${esc(LABELS[m.icon] || m.icon)}</span></li>`).join('')}</ol>
+      <ol class="zip-legend">${z.marks.filter((m) => m.icon !== 'lettre').map((m) => `<li>${icon(m.icon)}<span>${esc(LABELS[m.icon] || m.icon)}</span></li>`).join('')}</ol>
       <p class="zip-info"><span id="zip-count"></span> <span class="zip-letters">Lettres : <b id="zip-letters"></b></span></p>
       <p class="help">Glissez le doigt de case en case, depuis le bout de votre chemin. Il est gardé sur ce téléphone. « Annuler » recule d\'une case.</p>
       <div class="zip-actions">

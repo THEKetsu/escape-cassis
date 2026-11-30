@@ -14,10 +14,6 @@
     ].filter(Boolean);
   }
 
-  function storyHtml() {
-    return `${S.storyPhoto ? `<div class="story-photo"><img src="${esc(S.storyPhoto)}" alt=""></div>` : ''}<p class="mission-kicker">${esc(GAME.title)}</p><div class="text story-text">${S.story}</div>`;
-  }
-
   function rulesHtml() {
     return `<h1 class="display">RÈGLES DE LA MISSION</h1>
       <ol class="mission-rules">${S.rules.map((r) => `<li><b>${esc(r.title)}</b><span>${r.text}</span></li>`).join('')}</ol>
@@ -31,12 +27,12 @@
       return A.render();
     }
     A.setTheme(FINAL_COLOR);
-    $app.innerHTML = `
-      <main class="card prelude prelude-${screen.kind} anim">
-        ${screen.kind === 'story' ? storyHtml() : rulesHtml()}
-        <button class="btn primary big" data-action="prelude-next">${esc(screen.button)}</button>
-        <button class="link" data-action="prelude-back">${A.icon('undo')} Retour</button>
-      </main>`;
+    const buttons = `<button class="btn primary big" data-action="prelude-next">${esc(screen.button)}</button>
+        <button class="link" data-action="prelude-back">${A.icon('undo')} Retour</button>`;
+    $app.innerHTML = screen.kind === 'story'
+      ? A.PuzzleCard({ photo: S.storyPhoto, className: 'prelude prelude-story', header: A.PuzzleHeader('', esc(GAME.title)),
+        body: `<div class="text story-text">${S.story}</div>${buttons}` })
+      : `<main class="card prelude prelude-rules anim">${rulesHtml()}${buttons}</main>`;
   }
 
   // « COMMENCER LA MISSION » (accueil), puis le bouton de chaque écran : le dernier inscrit l'équipe (salle d'attente)
