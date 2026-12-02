@@ -162,7 +162,7 @@ test('distance GPS', () => {
   assert.ok(d > 95 && d < 105);
 });
 
-test('tchat : messages non lus de l\'autre côté', () => {
+test('chat : messages non lus de l\'autre côté', () => {
   const msgs = [
     { id: 1, sender: 'team' }, { id: 2, sender: 'admin' }, { id: 3, sender: 'team' }, { id: 5, sender: 'team' },
   ];

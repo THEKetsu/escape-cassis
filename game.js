@@ -54,7 +54,7 @@ window.GAME = {
       "phone": "+33751617623",
       "label": "07 51 61 76 23"
     },
-    "rulesNote": "Un souci ou un blocage ? Écrivez à l'organisation avec le bouton de tchat,<br>ou appelez Solène au <a href=\"tel:+33751617623\"><b>07 51 61 76 23</b></a>.",
+    "rulesNote": "Un souci ou un blocage ? Écrivez à l'organisation avec le bouton de chat,<br>ou appelez Solène au <a href=\"tel:+33751617623\"><b>07 51 61 76 23</b></a>.",
     "masterHash": "c6106b91c2340efa"
   },
   "teams": {
@@ -386,10 +386,7 @@ window.GAME = {
           ],
           "wrong": "Ne vous fiez pas à votre mémoire.<br>Placez-vous réellement dans le même sens que Calendal, regardez là où il regarde et comparez avec les propositions.<br>Réessayez.",
           "hints": [
-            "Vous cherchez une statue en pierre située sur la promenade du port.",
-            "Il s'agit de Calendal.",
-            "Ne vous placez pas face à lui.<br>Placez-vous comme lui, en regardant dans la même direction.",
-            "Regardez là où il regarde : la bonne proposition montre exactement ce qu'il a devant lui.<br>Une seule proposition correspond à la réalité."
+            "Ne vous placez pas face à lui.<br>Placez-vous comme lui, en regardant dans la même direction."
           ],
           "success": {
             "title": "✅ ÉTAPE VALIDÉE",
@@ -1358,11 +1355,12 @@ window.GAME = {
         {
           "type": "text",
           "title": "La réserve de lettres",
-          "text": "<p>Dans la réserve suivante, retirez <b>exactement</b> toutes les lettres nécessaires pour écrire :</p><p class=\"big-code\">CROSSE<br>POISSON<br>POISSON</p><p>Voici votre réserve :</p><p class=\"big-code\">S S S P C I C S O S N S I E N S O A S R O O I O S P</p><p>Une fois toutes les lettres du blason retirées, il vous restera certaines lettres.<br>Réorganisez-les : elles forment un mot en rapport avec le blason.</p>",
+          "text": "<p>Dans la réserve suivante, retirez <b>exactement</b> toutes les lettres nécessaires pour écrire :</p><p class=\"reserve-cible\">CROSSE POISSON POISSON</p><p>Voici votre réserve :</p><p class=\"reserve\">S S S P C I C S O S N S I E N S O A S R O O I O S P</p><p>Une fois toutes les lettres du blason retirées, il vous restera certaines lettres.<br>Réorganisez-les : elles forment un mot en rapport avec le blason.</p>",
+          "hintPenalties": [
+            600
+          ],
           "wrong": "Vérifiez d'abord que vous avez retiré exactement :<br>1 × CROSSE<br>2 × POISSON<br>Ensuite, utilisez toutes les lettres restantes.",
           "hints": [
-            "Commencez par barrer les lettres de :<br><b>C R O S S E</b>",
-            "Retirez ensuite deux fois :<br><b>P O I S S O N</b>",
             "Ce sont les armes de la ville : le mot commence par <b>CA…</b>"
           ],
           "success": {
@@ -1372,10 +1370,8 @@ window.GAME = {
           },
           "after": {
             "1": {
-              "text": "<p>Dans la réserve suivante, retirez <b>exactement</b> toutes les lettres nécessaires pour écrire :</p><p class=\"big-code\">CROSSE<br>POISSON<br>POISSON</p><p>Voici votre réserve :</p><p class=\"big-code\">O A S S R S P R N E L A I I O A C E S G S O P P N O C N S O O B N</p><p>Une fois toutes les lettres du blason retirées, il vous restera certaines lettres.<br>Réorganisez-les : elles forment le nom de votre prochaine destination.</p>",
+              "text": "<p>Dans la réserve suivante, retirez <b>exactement</b> toutes les lettres nécessaires pour écrire :</p><p class=\"reserve-cible\">CROSSE POISSON POISSON</p><p>Voici votre réserve :</p><p class=\"reserve\">O A S S R S P R N E L A I I O A C E S G S O P P N O C N S O O B N</p><p>Une fois toutes les lettres du blason retirées, il vous restera certaines lettres.<br>Réorganisez-les : elles forment le nom de votre prochaine destination.</p>",
               "hints": [
-                "Commencez par barrer les lettres de :<br><b>C R O S S E</b>",
-                "Retirez ensuite deux fois :<br><b>P O I S S O N</b>",
                 "Les lettres restantes commencent par former :<br><b>PLACE…</b>"
               ],
               "success": {
@@ -1390,10 +1386,8 @@ window.GAME = {
               ]
             },
             "2": {
-              "text": "<p>Dans la réserve suivante, retirez <b>exactement</b> toutes les lettres nécessaires pour écrire :</p><p class=\"big-code\">CROSSE<br>POISSON<br>POISSON</p><p>Voici votre réserve :</p><p class=\"big-code\">S I O P A E S N E O O P S D R S S T I S S O C S O P I N C O R S</p><p>Une fois toutes les lettres du blason retirées, il vous restera certaines lettres.<br>Réorganisez-les : elles forment le nom de votre prochaine destination.</p>",
+              "text": "<p>Dans la réserve suivante, retirez <b>exactement</b> toutes les lettres nécessaires pour écrire :</p><p class=\"reserve-cible\">CROSSE POISSON POISSON</p><p>Voici votre réserve :</p><p class=\"reserve\">S I O P A E S N E O O P S D R S S T I S S O C S O P I N C O R S</p><p>Une fois toutes les lettres du blason retirées, il vous restera certaines lettres.<br>Réorganisez-les : elles forment le nom de votre prochaine destination.</p>",
               "hints": [
-                "Commencez par barrer les lettres de :<br><b>C R O S S E</b>",
-                "Retirez ensuite deux fois :<br><b>P O I S S O N</b>",
                 "Les lettres restantes commencent par former :<br><b>PORT…</b>"
               ],
               "success": {
@@ -1410,10 +1404,8 @@ window.GAME = {
               ]
             },
             "3": {
-              "text": "<p>Dans la réserve suivante, retirez <b>exactement</b> toutes les lettres nécessaires pour écrire :</p><p class=\"big-code\">CROSSE<br>POISSON<br>POISSON</p><p>Voici votre réserve :</p><p class=\"big-code\">S O S E I E G I S O O C P E T R S I I A N O M S C O S I E L P S H N S N L</p><p>Une fois toutes les lettres du blason retirées, il vous restera certaines lettres.<br>Réorganisez-les : elles forment le nom de votre prochaine destination.</p>",
+              "text": "<p>Dans la réserve suivante, retirez <b>exactement</b> toutes les lettres nécessaires pour écrire :</p><p class=\"reserve-cible\">CROSSE POISSON POISSON</p><p>Voici votre réserve :</p><p class=\"reserve\">S O S E I E G I S O O C P E T R S I I A N O M S C O S I E L P S H N S N L</p><p>Une fois toutes les lettres du blason retirées, il vous restera certaines lettres.<br>Réorganisez-les : elles forment le nom de votre prochaine destination.</p>",
               "hints": [
-                "Commencez par barrer les lettres de :<br><b>C R O S S E</b>",
-                "Retirez ensuite deux fois :<br><b>P O I S S O N</b>",
                 "Les lettres restantes commencent par former :<br><b>ÉGLISE…</b>"
               ],
               "success": {
@@ -1428,10 +1420,8 @@ window.GAME = {
               ]
             },
             "4": {
-              "text": "<p>Dans la réserve suivante, retirez <b>exactement</b> toutes les lettres nécessaires pour écrire :</p><p class=\"big-code\">CROSSE<br>POISSON<br>POISSON</p><p>Voici votre réserve :</p><p class=\"big-code\">P O S L E S I N S C O S N O A S D E I O S S A S R I S P U O C E</p><p>Une fois toutes les lettres du blason retirées, il vous restera certaines lettres.<br>Réorganisez-les : elles forment le nom de votre prochaine destination.</p>",
+              "text": "<p>Dans la réserve suivante, retirez <b>exactement</b> toutes les lettres nécessaires pour écrire :</p><p class=\"reserve-cible\">CROSSE POISSON POISSON</p><p>Voici votre réserve :</p><p class=\"reserve\">P O S L E S I N S C O S N O A S D E I O S S A S R I S P U O C E</p><p>Une fois toutes les lettres du blason retirées, il vous restera certaines lettres.<br>Réorganisez-les : elles forment le nom de votre prochaine destination.</p>",
               "hints": [
-                "Commencez par barrer les lettres de :<br><b>C R O S S E</b>",
-                "Retirez ensuite deux fois :<br><b>P O I S S O N</b>",
                 "Les lettres restantes commencent par former :<br><b>L'EAU…</b>"
               ],
               "success": {
@@ -1447,10 +1437,8 @@ window.GAME = {
               ]
             },
             "final": {
-              "text": "<p>Dans la réserve suivante, retirez <b>exactement</b> toutes les lettres nécessaires pour écrire :</p><p class=\"big-code\">CROSSE<br>POISSON<br>POISSON</p><p>Voici votre réserve :</p><p class=\"big-code\">O N E P P Q O I A C I S S R S A S T T S E N R P O S O E R E O D N E I N U</p><p>Une fois toutes les lettres du blason retirées, il vous restera certaines lettres.<br>Réorganisez-les : elles forment le nom de votre destination finale.</p>",
+              "text": "<p>Dans la réserve suivante, retirez <b>exactement</b> toutes les lettres nécessaires pour écrire :</p><p class=\"reserve-cible\">CROSSE POISSON POISSON</p><p>Voici votre réserve :</p><p class=\"reserve\">O N E P P Q O I A C I S S R S A S T T S E N R P O S O E R E O D N E I N U</p><p>Une fois toutes les lettres du blason retirées, il vous restera certaines lettres.<br>Réorganisez-les : elles forment le nom de votre destination finale.</p>",
               "hints": [
-                "Commencez par barrer les lettres de :<br><b>C R O S S E</b>",
-                "Retirez ensuite deux fois :<br><b>P O I S S O N</b>",
                 "Les lettres restantes commencent par former :<br><b>TERRAIN…</b>"
               ],
               "h": [
@@ -1522,11 +1510,12 @@ window.GAME = {
         {
           "type": "text",
           "title": "La réserve de lettres",
-          "text": "<p>Dans la réserve suivante, retirez <b>exactement</b> toutes les lettres nécessaires pour écrire :</p><p class=\"big-code\">CROSSE<br>POISSON<br>POISSON</p><p>Voici votre réserve :</p><p class=\"big-code\">R O S S I P I S P N C S E S S N O O I O S C S A S O</p><p>Une fois toutes les lettres du blason retirées, il vous restera certaines lettres.<br>Réorganisez-les : elles forment le nom de un mot en rapport avec le blason.</p>",
+          "text": "<p>Dans la réserve suivante, retirez <b>exactement</b> toutes les lettres nécessaires pour écrire :</p><p class=\"reserve-cible\">CROSSE POISSON POISSON</p><p>Voici votre réserve :</p><p class=\"reserve\">R O S S I P I S P N C S E S S N O O I O S C S A S O</p><p>Une fois toutes les lettres du blason retirées, il vous restera certaines lettres.<br>Réorganisez-les : elles forment le nom de un mot en rapport avec le blason.</p>",
+          "hintPenalties": [
+            600
+          ],
           "wrong": "Vérifiez d'abord que vous avez retiré exactement :<br>1 × CROSSE<br>2 × POISSON<br>Ensuite, utilisez toutes les lettres restantes.",
           "hints": [
-            "Commencez par barrer les lettres de :<br><b>C R O S S E</b>",
-            "Retirez ensuite deux fois :<br><b>P O I S S O N</b>",
             "Les lettres restantes commencent par former :<br><b>CA…</b>"
           ],
           "success": {
@@ -1536,10 +1525,8 @@ window.GAME = {
           },
           "after": {
             "1": {
-              "text": "<p>Dans la réserve suivante, retirez <b>exactement</b> toutes les lettres nécessaires pour écrire :</p><p class=\"big-code\">CROSSE<br>POISSON<br>POISSON</p><p>Voici votre réserve :</p><p class=\"big-code\">G N A S P R O I C A P R N N N E S S A C O I L S O S O S O P O E B</p><p>Une fois toutes les lettres du blason retirées, il vous restera certaines lettres.<br>Réorganisez-les : elles forment le nom de votre prochaine destination.</p>",
+              "text": "<p>Dans la réserve suivante, retirez <b>exactement</b> toutes les lettres nécessaires pour écrire :</p><p class=\"reserve-cible\">CROSSE POISSON POISSON</p><p>Voici votre réserve :</p><p class=\"reserve\">G N A S P R O I C A P R N N N E S S A C O I L S O S O S O P O E B</p><p>Une fois toutes les lettres du blason retirées, il vous restera certaines lettres.<br>Réorganisez-les : elles forment le nom de votre prochaine destination.</p>",
               "hints": [
-                "Commencez par barrer les lettres de :<br><b>C R O S S E</b>",
-                "Retirez ensuite deux fois :<br><b>P O I S S O N</b>",
                 "Les lettres restantes commencent par former :<br><b>PLACE…</b>"
               ],
               "success": {
@@ -1554,10 +1541,8 @@ window.GAME = {
               ]
             },
             "2": {
-              "text": "<p>Dans la réserve suivante, retirez <b>exactement</b> toutes les lettres nécessaires pour écrire :</p><p class=\"big-code\">CROSSE<br>POISSON<br>POISSON</p><p>Voici votre réserve :</p><p class=\"big-code\">P I S P S O T C O O S S E S S D C O E A I N O N R O S R S I S P</p><p>Une fois toutes les lettres du blason retirées, il vous restera certaines lettres.<br>Réorganisez-les : elles forment le nom de votre prochaine destination.</p>",
+              "text": "<p>Dans la réserve suivante, retirez <b>exactement</b> toutes les lettres nécessaires pour écrire :</p><p class=\"reserve-cible\">CROSSE POISSON POISSON</p><p>Voici votre réserve :</p><p class=\"reserve\">P I S P S O T C O O S S E S S D C O E A I N O N R O S R S I S P</p><p>Une fois toutes les lettres du blason retirées, il vous restera certaines lettres.<br>Réorganisez-les : elles forment le nom de votre prochaine destination.</p>",
               "hints": [
-                "Commencez par barrer les lettres de :<br><b>C R O S S E</b>",
-                "Retirez ensuite deux fois :<br><b>P O I S S O N</b>",
                 "Les lettres restantes commencent par former :<br><b>PORT…</b>"
               ],
               "success": {
@@ -1574,10 +1559,8 @@ window.GAME = {
               ]
             },
             "3": {
-              "text": "<p>Dans la réserve suivante, retirez <b>exactement</b> toutes les lettres nécessaires pour écrire :</p><p class=\"big-code\">CROSSE<br>POISSON<br>POISSON</p><p>Voici votre réserve :</p><p class=\"big-code\">L O N E G E S C O S C I S S S N I S E T R I E S O P I I L S O O N P H M A</p><p>Une fois toutes les lettres du blason retirées, il vous restera certaines lettres.<br>Réorganisez-les : elles forment le nom de votre prochaine destination.</p>",
+              "text": "<p>Dans la réserve suivante, retirez <b>exactement</b> toutes les lettres nécessaires pour écrire :</p><p class=\"reserve-cible\">CROSSE POISSON POISSON</p><p>Voici votre réserve :</p><p class=\"reserve\">L O N E G E S C O S C I S S S N I S E T R I E S O P I I L S O O N P H M A</p><p>Une fois toutes les lettres du blason retirées, il vous restera certaines lettres.<br>Réorganisez-les : elles forment le nom de votre prochaine destination.</p>",
               "hints": [
-                "Commencez par barrer les lettres de :<br><b>C R O S S E</b>",
-                "Retirez ensuite deux fois :<br><b>P O I S S O N</b>",
                 "Les lettres restantes commencent par former :<br><b>ÉGLISE…</b>"
               ],
               "success": {
@@ -1592,10 +1575,8 @@ window.GAME = {
               ]
             },
             "4": {
-              "text": "<p>Dans la réserve suivante, retirez <b>exactement</b> toutes les lettres nécessaires pour écrire :</p><p class=\"big-code\">CROSSE<br>POISSON<br>POISSON</p><p>Voici votre réserve :</p><p class=\"big-code\">A C S S O S O S U O I S E R C A O E E P S N L I N D I S O S P S</p><p>Une fois toutes les lettres du blason retirées, il vous restera certaines lettres.<br>Réorganisez-les : elles forment le nom de votre prochaine destination.</p>",
+              "text": "<p>Dans la réserve suivante, retirez <b>exactement</b> toutes les lettres nécessaires pour écrire :</p><p class=\"reserve-cible\">CROSSE POISSON POISSON</p><p>Voici votre réserve :</p><p class=\"reserve\">A C S S O S O S U O I S E R C A O E E P S N L I N D I S O S P S</p><p>Une fois toutes les lettres du blason retirées, il vous restera certaines lettres.<br>Réorganisez-les : elles forment le nom de votre prochaine destination.</p>",
               "hints": [
-                "Commencez par barrer les lettres de :<br><b>C R O S S E</b>",
-                "Retirez ensuite deux fois :<br><b>P O I S S O N</b>",
                 "Les lettres restantes commencent par former :<br><b>L'EAU…</b>"
               ],
               "success": {
@@ -1611,10 +1592,8 @@ window.GAME = {
               ]
             },
             "final": {
-              "text": "<p>Dans la réserve suivante, retirez <b>exactement</b> toutes les lettres nécessaires pour écrire :</p><p class=\"big-code\">CROSSE<br>POISSON<br>POISSON</p><p>Voici votre réserve :</p><p class=\"big-code\">O P A P E R N O I R O E O S T E N I P O S S E S T A S S U D Q N N C E R I</p><p>Une fois toutes les lettres du blason retirées, il vous restera certaines lettres.<br>Réorganisez-les : elles forment le nom de votre destination finale.</p>",
+              "text": "<p>Dans la réserve suivante, retirez <b>exactement</b> toutes les lettres nécessaires pour écrire :</p><p class=\"reserve-cible\">CROSSE POISSON POISSON</p><p>Voici votre réserve :</p><p class=\"reserve\">O P A P E R N O I R O E O S T E N I P O S S E S T A S S U D Q N N C E R I</p><p>Une fois toutes les lettres du blason retirées, il vous restera certaines lettres.<br>Réorganisez-les : elles forment le nom de votre destination finale.</p>",
               "hints": [
-                "Commencez par barrer les lettres de :<br><b>C R O S S E</b>",
-                "Retirez ensuite deux fois :<br><b>P O I S S O N</b>",
                 "Les lettres restantes commencent par former :<br><b>TERRAIN…</b>"
               ],
               "h": [
@@ -1678,10 +1657,10 @@ window.GAME = {
       ]
     }
   },
-  "version": "2026.11.30-1012",
+  "version": "2026.12.02-1527",
   "answerBook": {
-    "salt": "ggiJjKG76nWZwnbH5Y/oqA==",
-    "iv": "lpjnZMym2ZiLQ1/o",
-    "data": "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"
+    "salt": "eJ4OB2CtHGygrLizw/tRdw==",
+    "iv": "HLgv32oY52SK+3+1",
+    "data": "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"
   }
 };

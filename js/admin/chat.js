@@ -1,4 +1,4 @@
-/* Tchat avec les équipes : pastille de non-lus, panneau de conversation, envoi. */
+/* Chat avec les équipes : pastille de non-lus, panneau de conversation, envoi. */
 (function () {
   const A = window.EscapeAdmin;
   if (!A) return;

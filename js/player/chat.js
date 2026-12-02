@@ -1,4 +1,4 @@
-/* Tchat avec l'organisation. */
+/* Chat avec l'organisation. */
 (function () {
   const A = window.EscapePlayer;
   if (!A) return;
@@ -22,7 +22,7 @@
   }
 
   function chatButton() {
-    return `<button class="pill icon chat-btn" data-action="chat" aria-label="Tchat avec l'organisation">${chatButtonContent()}</button>`;
+    return `<button class="pill icon chat-btn" data-action="chat" aria-label="Chat avec l'organisation">${chatButtonContent()}</button>`;
   }
 
   function updateChatBadge() {

@@ -1,4 +1,4 @@
-/* Message à toutes les équipes (tchat : un message par équipe, avec la notification habituelle sur leur téléphone). */
+/* Message à toutes les équipes (chat : un message par équipe, avec la notification habituelle sur leur téléphone). */
 (function () {
   const A = window.EscapeAdmin;
   if (!A) return;
@@ -11,7 +11,7 @@
     overlay.innerHTML = `
       <div class="qr-panel broadcast">
         <header><h2>📣 Message à toutes les équipes</h2><button data-close>✕ Fermer</button></header>
-        <p class="muted">Le message arrive dans le tchat de chaque équipe, avec la notification habituelle.</p>
+        <p class="muted">Le message arrive dans le chat de chaque équipe, avec la notification habituelle.</p>
         <form>
           <textarea rows="4" maxlength="1000" placeholder="Votre message à toutes les équipes…"></textarea>
           <label class="check-only"><input type="checkbox" ${connected.length ? 'checked' : ''}> Seulement les équipes déjà connectées (${connected.length}/${teamIds.length})</label>

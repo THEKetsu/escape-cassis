@@ -127,7 +127,7 @@
       <section>
         <h2>Équipes <small>cliquez une ligne pour le détail</small></h2>
         <div class="table-wrap"><table class="teams">
-          <tr><th>Équipe</th><th>Statut</th><th>Circuit</th><th>Position</th><th>Sur l'étape</th><th>Indices</th><th>Pénalités</th><th>Total</th><th>Signal</th><th>Tchat</th></tr>
+          <tr><th>Équipe</th><th>Statut</th><th>Circuit</th><th>Position</th><th>Sur l'étape</th><th>Indices</th><th>Pénalités</th><th>Total</th><th>Signal</th><th>Chat</th></tr>
           ${infos.map(teamRow).join('')}
         </table></div>
       </section>

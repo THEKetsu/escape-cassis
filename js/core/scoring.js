@@ -54,7 +54,7 @@
       .sort((a, b) => (b.done - a.done) || (a.done ? a.total - b.total : (b.progress - a.progress) || (a.total - b.total)));
   }
 
-  // Tchat : messages de l'autre côté (sender = 'team' ou 'admin') arrivés après le dernier lu
+  // Chat : messages de l'autre côté (sender = 'team' ou 'admin') arrivés après le dernier lu
   function unreadCount(messages, readId, sender) {
     return (messages || []).filter((m) => m.sender === sender && m.id > (readId || 0)).length;
   }

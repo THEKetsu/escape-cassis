@@ -151,7 +151,7 @@ window.Sync = (function () {
     ]);
   }
 
-  // ---------- tchat (table "messages") ----------
+  // ---------- chat (table "messages") ----------
 
   // Renvoie le message enregistré (avec son id), pour l'afficher sans attendre la prochaine lecture
   async function sendMessage(msg) {

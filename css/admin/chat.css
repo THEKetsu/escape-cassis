@@ -1,6 +1,6 @@
-/* Dashboard : tchat avec les équipes */
+/* Dashboard : chat avec les équipes */
 
-/* ---------- tchat ---------- */
+/* ---------- chat ---------- */
 
 .chat-cell { background: none; padding: 4px 10px; white-space: nowrap; }
 .chat-cell.unread, button.unread { background: var(--red); color: #fff; font-weight: 700; animation: ping 1.4s infinite; }

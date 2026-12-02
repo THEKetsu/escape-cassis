@@ -36,7 +36,7 @@ test('ancienne clé anon (JWT) : envoyée aussi en Bearer', async () => {
   assert.strictEqual(calls[0].options.headers.Authorization, 'Bearer eyJabc');
 });
 
-test('tchat : envoi, lecture depuis un id, effacement', async () => {
+test('chat : envoi, lecture depuis un id, effacement', async () => {
   const { Sync, calls } = loadSync(() => ({ json: [{ id: 7, team: 'E1' }] }));
   const msg = await Sync.sendMessage({ team: 'E1', sender: 'team', body: 'salut' });
   assert.strictEqual(msg.id, 7);
