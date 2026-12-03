@@ -46,3 +46,5 @@
 /* La carte mystère, à garder : mise en avant dans la liste du contenu de l'enveloppe */
 .env-item.keep { background: #fff4d6; box-shadow: inset 0 0 0 2px var(--gold); }
 .env-item .keep-note { margin-top: 8px; color: var(--ink); font-weight: 700; }
+.envelope-line { margin: 12px 0; text-align: center; font-size: 18px; }
+.envelope-line b { font-family: var(--display); letter-spacing: .04em; color: var(--navy); }
