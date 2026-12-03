@@ -15,3 +15,4 @@
 
 .foot { text-align: center; margin-top: 10px; }
 .credits { margin: 18px 0 0; text-align: center; font-size: 10px; letter-spacing: .04em; opacity: .45; }
+.hints h2 small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; opacity: .85; }

@@ -45,8 +45,8 @@ test('la version publiée valide les mêmes réponses sans les contenir', async 
   assert.ok(!file.includes('"answers"'));
   assert.ok(!file.includes('"masterCode"'));
   assert.ok(!file.includes(game.settings.adminCode));
-  assert.ok(!file.includes('CALANQUE"')); // masterCode
-  assert.ok(E.codeMatches('calanque', undefined, pub.settings.masterHash, pub.settings.salt));
+  assert.ok(!file.includes('SKIP1512"')); // masterCode
+  assert.ok(E.codeMatches('skip1512', undefined, pub.settings.masterHash, pub.settings.salt));
   // le code d'accès au dashboard n'est publié ni en clair ni haché : aucun moyen de le tester hors ligne sans déchiffrer le carnet
   assert.strictEqual(pub.settings.adminHash, undefined);
   assert.ok(!file.includes('adminHash'));
@@ -59,7 +59,7 @@ test('carnet de réponses : chiffré dans game.js, lisible avec le code admin se
   assert.deepStrictEqual(book.answers['z3-A-3'], ["L'EAU DE CASSIS", 'EAU DE CASSIS', "BOUTIQUE L'EAU DE CASSIS", "LA BOUTIQUE L'EAU DE CASSIS"]);
   assert.deepStrictEqual(book.answers['final-1'], ['TOP']);
   assert.strictEqual(book.answers['z3-B-2'], undefined); // étape info : pas de réponse
-  assert.strictEqual(book.masterCode, 'CALANQUE');
+  assert.strictEqual(book.masterCode, 'SKIP1512');
   const sandbox = { window: {} };
   vm.runInNewContext(await E.publishedFile(game), sandbox);
   const box = sandbox.window.GAME.answerBook;

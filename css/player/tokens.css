@@ -23,7 +23,7 @@
   --space-lg: 24px;
   --space-xl: 32px;
 
-  --font: Inter, Arial, sans-serif;
+  --font: "Century Gothic", CenturyGothic, "Apple Gothic", "URW Gothic", "Avant Garde", Futura, "Trebuchet MS", sans-serif;
 
   /* Alias historiques : les règles existantes les utilisent encore */
   --zone: var(--navy);

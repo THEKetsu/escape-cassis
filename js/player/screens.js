@@ -34,10 +34,10 @@
     return [
       S.briefing && { title: 'Votre mission', text: S.briefing, button: 'C\'est compris' },
       first && {
-        photo: (A.path[0] && A.path[0].photo) || first.photo,
+        photo: (S.start && S.start.photo) || (A.path[0] && A.path[0].photo) || first.photo,
         title: 'ÉQUIPE {{numero}}',
         text: `<p class="lead">Votre parcours vient d'être activé.</p>
-          <p>Vous devez maintenant rejoindre votre premier lieu :</p>${A.destinationHtml(first, true)}
+          ${S.start && S.start.text ? S.start.text : `<p>Vous devez maintenant rejoindre votre premier lieu :</p>${A.destinationHtml(first, true)}`}
           <p class="mission-go">Votre chrono commence maintenant.</p>`,
         button: 'LANCER LA MISSION',
       },
@@ -255,7 +255,7 @@
     const hints = step.hints || [];
     if (!hints.length) return '';
     const shown = A.state.hints[step.key] || 0;
-    let html = '<section class="hints" id="hints"><h2>Besoin d\'aide ?</h2>';
+    let html = '<section class="hints" id="hints"><h2>🔍 Besoin d\'aide ?<small>Cela déclenche des pénalités sur votre chrono !</small></h2>';
     for (let i = 0; i < shown; i++) html += A.HintCard(i + 1, hints[i]);
     if (shown < hints.length) {
       html += `<button class="btn hint-btn" data-action="hint">Indice ${shown + 1}/${hints.length}
