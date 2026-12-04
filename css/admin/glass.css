@@ -3,11 +3,9 @@
 /* ---------- verre dépoli ---------- */
 
 .glass {
-  background: rgba(255, 255, 255, .62);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, .7);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, .1), inset 0 1px 0 rgba(255, 255, 255, .8);
+  background: #fff;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
 }
 
 /* ---------- boutons (capsules) ---------- */
@@ -18,13 +16,13 @@ button {
   background: var(--fill); color: var(--label);
   transition: transform .15s, background .2s, box-shadow .2s;
 }
-button:hover { background: rgba(120, 120, 128, .2); }
+button:hover { background: var(--pink-soft); }
 button:active { transform: scale(.96); }
 button:disabled { opacity: .35; cursor: default; transform: none; }
-button.primary { background: var(--blue); color: #fff; font-weight: 600; box-shadow: 0 4px 14px rgba(0, 122, 255, .3); }
-button.primary:hover { background: #0a84ff; }
-button.dark { background: var(--label); color: #fff; font-weight: 600; box-shadow: 0 4px 14px rgba(0, 0, 0, .2); }
-button.dark:hover { background: #3a3a3c; }
+button.primary { background: var(--navy); color: #fff; font-weight: 600; }
+button.primary:hover { background: #24476a; }
+button.dark { background: var(--coral); color: var(--navy); font-weight: 600; }
+button.dark:hover { background: #f4a0a0; }
 button.icon { width: 36px; height: 36px; padding: 0; font-size: 17px; }
-.danger { background: rgba(255, 59, 48, .1); color: var(--red); }
+.danger { background: var(--pink-faint); color: var(--red); }
 .danger:hover { background: rgba(255, 59, 48, .18); }

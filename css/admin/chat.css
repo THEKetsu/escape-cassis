@@ -25,7 +25,7 @@
   font: inherit; padding: 11px 14px; border: 0; border-radius: 18px; resize: none; outline: none;
   background: rgba(255, 255, 255, .9); box-shadow: inset 0 0 0 1px var(--sep);
 }
-.chat-panel textarea:focus { box-shadow: inset 0 0 0 1px var(--blue), 0 0 0 4px rgba(0, 122, 255, .15); }
+.chat-panel textarea:focus { box-shadow: inset 0 0 0 1px var(--blue), 0 0 0 4px rgba(47, 143, 163, .15); }
 .chat-panel form button { background: var(--blue); color: #fff; font-weight: 600; padding: 10px; }
 .chat-panel .err { margin: 0; font-size: 13px; }
 /* bulles façon Messages */

@@ -55,7 +55,7 @@
 .map-team.live.stuck::after { color: var(--red); }
 .map-team.live.offline::after { color: var(--orange); }
 @keyframes halo { from { transform: scale(1); opacity: .7; } to { transform: scale(1.9); opacity: 0; } }
-.map-team.sel { z-index: 3; transform: translate(-50%, -50%) scale(1.3); box-shadow: 0 0 0 5px rgba(0, 122, 255, .3), 0 6px 18px rgba(0, 0, 0, .3); }
+.map-team.sel { z-index: 3; transform: translate(-50%, -50%) scale(1.3); box-shadow: 0 0 0 5px rgba(47, 143, 163, .3), 0 6px 18px rgba(0, 0, 0, .3); }
 
 /* commandes, légende et crédits posés sur la carte */
 .map-ctrl { position: absolute; top: 14px; right: 14px; z-index: 4; display: grid; border-radius: 18px; overflow: hidden; padding: 0; }
@@ -66,7 +66,7 @@
 .map-legend span { display: flex; align-items: center; gap: 6px; }
 .lg { width: 12px; height: 12px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 2px #fff; }
 .lg.route { background: #fff; border: 2px dashed var(--blue); box-shadow: none; }
-.lg.live { box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(0, 122, 255, .35); }
+.lg.live { box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(47, 143, 163, .35); }
 .map-credit {
   position: absolute; right: 14px; bottom: 14px; z-index: 4; padding: 3px 9px; border-radius: 999px;
   background: rgba(255, 255, 255, .7); color: var(--muted); font-size: 10.5px; text-decoration: none;
@@ -82,7 +82,7 @@
   padding: 7px 8px; border-radius: 14px; background: none;
 }
 .map-row:hover { background: rgba(0, 0, 0, .05); }
-.map-row.sel { background: rgba(0, 122, 255, .12); }
+.map-row.sel { background: rgba(47, 143, 163, .12); }
 .map-row.off { opacity: .45; }
 .row-text { flex: 1; min-width: 0; display: grid; }
 .row-text b { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -95,7 +95,7 @@
 .dot.stuck { background: var(--red); }
 .dot.offline { background: var(--orange); }
 .dot.done { background: var(--green); }
-.dot.live { box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(0, 122, 255, .35); }
+.dot.live { box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(47, 143, 163, .35); }
 .row-badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--red); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
 
 /* plein écran */

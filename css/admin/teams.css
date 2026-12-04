@@ -2,7 +2,7 @@
 
 /* ---------- tableau des équipes ---------- */
 
-.table-wrap { overflow-x: auto; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid rgba(255, 255, 255, .8); }
+.table-wrap { overflow-x: auto; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--border); }
 table { border-collapse: collapse; width: 100%; }
 th, td { padding: 12px 12px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--sep); }
 tr:last-child > td { border-bottom: 0; }
@@ -10,7 +10,7 @@ th { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: upp
 td:first-child, th:first-child { padding-left: 20px; }
 .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 tr.team { cursor: pointer; transition: background .15s; }
-tr.team:hover { background: rgba(0, 122, 255, .04); }
+tr.team:hover { background: var(--pink-faint); }
 tr.team.stuck { background: rgba(255, 59, 48, .06); }
 tr.team.offline { background: rgba(255, 149, 0, .07); }
 tr.team.done { background: rgba(52, 199, 89, .06); }
@@ -20,7 +20,7 @@ tr.detail td { background: var(--fill-2); }
 
 .status {
   display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-size: 13px; font-weight: 600;
-  padding: 4px 10px; border-radius: 999px; background: rgba(0, 122, 255, .1); color: var(--blue);
+  padding: 4px 10px; border-radius: 999px; background: rgba(47, 143, 163, .1); color: var(--blue);
 }
 .status.stuck { background: rgba(255, 59, 48, .12); color: var(--red); }
 .status.offline { background: rgba(255, 149, 0, .14); color: #c26a00; }
@@ -31,7 +31,7 @@ tr.detail td { background: var(--fill-2); }
 .chips i { color: var(--faint); font-style: normal; font-size: 11px; }
 .chip { min-width: 24px; height: 24px; padding: 0 4px; border-radius: 12px; display: inline-grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--fill); color: var(--muted); }
 .chip.ok { background: var(--green); color: #fff; }
-.chip.cur { background: var(--blue); color: #fff; box-shadow: 0 0 0 3px rgba(0, 122, 255, .22); }
+.chip.cur { background: var(--blue); color: #fff; box-shadow: 0 0 0 3px rgba(47, 143, 163, .22); }
 
 /* ---------- zones et classement ---------- */
 

@@ -9,7 +9,7 @@
   font-size: 13px; font-weight: 700; background: var(--fill); color: var(--muted);
 }
 .pc.ok { background: var(--green); color: #fff; }
-.pc.cur { background: var(--blue); color: #fff; box-shadow: 0 0 0 3px rgba(0, 122, 255, .22); }
+.pc.cur { background: var(--blue); color: #fff; box-shadow: 0 0 0 3px rgba(47, 143, 163, .22); }
 .pc.bad { outline: 3px solid var(--red); outline-offset: 1px; }
 
 /* équipes connectées : un chiffre et une pastille par équipe */
@@ -18,9 +18,9 @@
 .ck-count.all { color: var(--green); }
 .tp-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .tp { min-width: 38px; height: 30px; padding: 0 8px; border-radius: 15px; display: inline-grid; place-items: center; font-size: 13px; font-weight: 700; background: var(--fill); color: var(--faint); }
-.tp.on { background: rgba(0, 122, 255, .14); color: var(--blue); }
+.tp.on { background: rgba(47, 143, 163, .14); color: var(--blue); }
 .tp.ready { background: var(--green); color: #fff; }
-.tp.play { background: var(--blue); color: #fff; box-shadow: 0 0 0 3px rgba(0, 122, 255, .2); }
+.tp.play { background: var(--blue); color: #fff; box-shadow: 0 0 0 3px rgba(47, 143, 163, .2); }
 .ck-notes { list-style: none; margin: -4px 0 14px; padding: 0; display: grid; gap: 6px; font-size: 13.5px; }
 .ck-notes li { padding: 8px 12px; border-radius: 12px; background: rgba(255, 149, 0, .10); color: #7a4700; }
 .ck-notes li.err { background: rgba(255, 59, 48, .10); color: var(--red); font-weight: 600; }

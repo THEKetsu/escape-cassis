@@ -123,7 +123,7 @@
         <div class="${count('offline') ? 'warnk' : ''}"><span class="kpi-icon orange">📵</span><b>${count('offline')}</b><small>sans signal</small></div>
         <div><span class="kpi-icon green">🏁</span><b>${count('done')}<i>/${infos.filter((i) => i.st && i.st.startedAt).length}</i></b><small>arrivées</small></div>
       </section>
-      <section><h2>Carte</h2>${A.map(infos)}</section>
+      <section><h2>Classement</h2>${ranking(infos)}</section>
       <section>
         <h2>Équipes <small>cliquez une ligne pour le détail</small></h2>
         <div class="table-wrap"><table class="teams">
@@ -131,14 +131,12 @@
           ${infos.map(teamRow).join('')}
         </table></div>
       </section>
+      <section><h2>Zones en ce moment</h2>${occupancy(infos)}</section>
       <section>
         <h2>Parcours <small>zone + variante de chaque équipe à chaque étape</small></h2>
         ${A.parcoursHtml(infos)}
       </section>
-      <div class="cols">
-        <section><h2>Zones en ce moment</h2>${occupancy(infos)}</section>
-        <section><h2>Classement</h2>${ranking(infos)}</section>
-      </div>
+      <section><h2>Carte</h2>${A.map(infos)}</section>
       <footer>
         <span>Code organisation pour débloquer une équipe : ${A.book && A.book.masterCode ? `<b>${esc(A.book.masterCode)}</b>` : 'voir 🔑 Réponses'}</span>
       </footer>`;

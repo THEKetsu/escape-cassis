@@ -1,28 +1,29 @@
-/* Dashboard : variables de couleur (style « Liquid Glass ») */
+/* Dashboard : variables, alignées sur la direction artistique du jeu (css/player/tokens.css) */
 
-/*
- * Dashboard organisation, dans l'esprit des interfaces Apple récentes (« Liquid Glass ») :
- * surfaces en verre dépoli, grands rayons, couleurs système, typographie SF.
- */
 :root {
-  --blue: #007aff;
-  --green: #34c759;
-  --orange: #ff9500;
-  --red: #ff3b30;
-  --indigo: #5856d6;
-  --label: #1d1d1f;
-  --muted: #6e6e73;
-  --faint: #aeaeb2;
-  --fill: rgba(120, 120, 128, .12);   /* fond des contrôles */
-  --fill-2: rgba(120, 120, 128, .08);
-  --sep: rgba(60, 60, 67, .12);       /* filets */
-  --card: rgba(255, 255, 255, .78);
-  --shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 28px rgba(0, 0, 0, .07);
-  --radius: 22px;
-  /* anciens noms, encore utilisés par quelques règles */
-  --navy: var(--label);
-  --sea: var(--blue);
-  --coral: var(--red);
+  --navy: #17324D;
+  --pink-soft: #F6E3E7;
+  --pink-faint: #FDF3F5;
+  --coral: #F28C8C;
+  --sea: #2F8FA3;
+  --bg: #F7F8FA;
+  --border: #E5E7EB;
+  --font: "Century Gothic", CenturyGothic, "Apple Gothic", "URW Gothic", "Avant Garde", Futura, "Trebuchet MS", sans-serif;
+
+  --blue: var(--sea);
+  --green: #22a06b;
+  --orange: #e8a13a;
+  --red: #d9534f;
+  --indigo: var(--navy);
+  --label: #172A3A;
+  --muted: #667085;
+  --faint: #98A2B3;
+  --fill: rgba(23, 50, 77, .07);      /* fond des contrôles */
+  --fill-2: var(--pink-faint);
+  --sep: var(--border);               /* filets */
+  --card: #fff;
+  --shadow: 0 2px 10px rgba(23, 50, 77, .06);
+  --radius: 28px;
   --amber: var(--orange);
   --sand: var(--fill);
 }
