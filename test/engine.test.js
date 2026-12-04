@@ -301,10 +301,10 @@ test('zip : une seule solution par grille, lettres dans l\'ordre du chemin, règ
     assert.deepStrictEqual(E.zipCheck(z, sols[0]), { ok: true });
     assert.strictEqual(E.zipCheck(z, sols[0].slice(0, 30)).reason, 'incomplete');
     assert.strictEqual(E.zipCheck(z, sols[0].slice().reverse()).reason, 'start');
-    // on ne démarre qu'au premier repère, puis on ne peut ni traverser un mur ni sauter un repère
+    // on ne démarre qu'au premier repère ; le tracé est libre (même hors ordre des repères), sans mur ni case déjà prise
     const start = z.marks[0].at[0] * z.size + z.marks[0].at[1];
     assert.ok(E.zipMoves(z, [start]).length >= 1);
-    assert.ok(!E.zipMoves(z, [start]).includes(z.marks[z.marks.length - 1].at[0] * z.size + z.marks[z.marks.length - 1].at[1]));
+    assert.ok(!E.zipMoves(z, [start]).includes(start));
   });
   // grille impossible : refusée à la validation du contenu
   game.zones[3].A[2].zip.walls = game.zones[3].A[2].zip.walls.concat([[3, 3, 'R'], [3, 3, 'D'], [2, 3, 'D'], [3, 2, 'R']]);

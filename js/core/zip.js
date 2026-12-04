@@ -70,21 +70,13 @@
     return { ok: true };
   }
 
-  // Cases où le chemin en cours a le droit d'aller : pas de case déjà prise, pas de mur, repères dans l'ordre,
-  // dernier repère seulement en toute dernière case
+  // Cases où le chemin en cours a le droit d'aller : pas de case déjà prise, pas de mur. L'ordre des repères n'est pas
+  // imposé au tracé (un mauvais chemin reste possible, il est refusé à la validation par zipCheck)
   function zipMoves(zip, cells) {
     const m = zipModel(zip);
     const seen = new Set(cells);
     const last = cells[cells.length - 1];
-    let nextMark = 1;
-    cells.forEach((cell) => { if (m.markIndex.has(cell) && cell !== m.marks[0]) nextMark++; });
-    return m.neighbours[last].filter((cell) => {
-      if (seen.has(cell)) return false;
-      const mi = m.markIndex.get(cell);
-      if (mi !== undefined && mi !== nextMark) return false;
-      if (cell === m.marks[m.marks.length - 1] && cells.length !== m.total - 1) return false;
-      return true;
-    });
+    return m.neighbours[last].filter((cell) => !seen.has(cell));
   }
 
   // Cherche les chemins valides (au plus `limit`) : sert à vérifier une grille et à donner la solution à l'organisation
