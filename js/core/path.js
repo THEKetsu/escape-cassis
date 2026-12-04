@@ -41,6 +41,9 @@
         const afterKey = zoneIndex === team.circuit.length - 1 ? 'final' : String(team.circuit[zoneIndex + 1]);
         if (step.after && step.after[afterKey]) Object.assign(built, step.after[afterKey], { afterOverride: afterKey });
         delete built.after;
+        // step.first : texte propre aux équipes dont c'est la première zone (ex. « début » plutôt que « fin » du parcours)
+        if (step.first && zoneIndex === 0) Object.assign(built, step.first);
+        delete built.first;
         if (built.photo) photo = built.photo; else if (photo) built.photo = photo;
         // {{zone}} : rang de la zone dans le circuit de l'équipe (« Mission 1 », « Mission 2 »…), pas son numéro dans contenu.js
         ['title', 'text'].forEach((f) => { if (typeof built[f] === 'string') built[f] = built[f].split('{{zone}}').join(String(zoneIndex + 1)); });
