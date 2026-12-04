@@ -5,7 +5,7 @@
 .chat-cell { background: none; padding: 4px 10px; white-space: nowrap; }
 .chat-cell.unread, button.unread { background: var(--red); color: #fff; font-weight: 700; animation: ping 1.4s infinite; }
 .chat-cell.unread b { color: #fff; }
-@keyframes ping { 50% { box-shadow: 0 0 0 6px rgba(255, 59, 48, .2); } }
+@keyframes ping { 50% { box-shadow: 0 0 0 6px rgba(180, 35, 24, .2); } }
 .chat-panel {
   position: fixed; top: 12px; right: 12px; bottom: 12px; z-index: 48; width: min(400px, calc(100vw - 24px)); /* au-dessus de la carte plein écran */
   display: flex; flex-direction: column; padding: 16px; border-radius: 28px;

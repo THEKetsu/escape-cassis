@@ -22,8 +22,8 @@
 .tp.ready { background: var(--green); color: #fff; }
 .tp.play { background: var(--blue); color: #fff; box-shadow: 0 0 0 3px rgba(47, 143, 163, .2); }
 .ck-notes { list-style: none; margin: -4px 0 14px; padding: 0; display: grid; gap: 6px; font-size: 13.5px; }
-.ck-notes li { padding: 8px 12px; border-radius: 12px; background: rgba(255, 149, 0, .10); color: #7a4700; }
-.ck-notes li.err { background: rgba(255, 59, 48, .10); color: var(--red); font-weight: 600; }
+.ck-notes li { padding: 8px 12px; border-radius: 12px; background: rgba(180, 83, 9, .10); color: #7a4700; }
+.ck-notes li.err { background: rgba(180, 35, 24, .10); color: var(--red); font-weight: 600; }
 
 button.go { background: var(--green); color: #fff; font-weight: 700; box-shadow: 0 6px 18px rgba(52, 199, 89, .4); }
 button.go:hover { background: #2fb350; }

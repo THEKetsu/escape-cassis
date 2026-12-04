@@ -16,13 +16,13 @@ button {
   background: var(--fill); color: var(--label);
   transition: transform .15s, background .2s, box-shadow .2s;
 }
-button:hover { background: var(--pink-soft); }
+button:hover { background: rgba(23, 50, 77, .14); }
 button:active { transform: scale(.96); }
 button:disabled { opacity: .35; cursor: default; transform: none; }
 button.primary { background: var(--navy); color: #fff; font-weight: 600; }
 button.primary:hover { background: #24476a; }
-button.dark { background: var(--coral); color: var(--navy); font-weight: 600; }
-button.dark:hover { background: #f4a0a0; }
+button.dark { background: var(--navy); color: #fff; font-weight: 600; }
+button.dark:hover { background: #24476a; }
 button.icon { width: 36px; height: 36px; padding: 0; font-size: 17px; }
-.danger { background: var(--pink-faint); color: var(--red); }
-.danger:hover { background: rgba(255, 59, 48, .18); }
+.danger { background: rgba(180, 35, 24, .1); color: var(--red); }
+.danger:hover { background: rgba(180, 35, 24, .18); }

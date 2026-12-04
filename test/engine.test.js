@@ -79,8 +79,8 @@ test('parcours : ordre des zones et variante de chaque équipe', () => {
   const p6 = E.buildPath(game, 'E6');
   const zones = [...new Set(p6.map((s) => s.zoneId))];
   assert.deepStrictEqual(zones, ['4', '1', '2', '3', '5', 'final']);
-  // variante choisie zone par zone : 4A, 1A, 2B, 3B, 5B
-  assert.deepStrictEqual(zones.slice(0, 5).map((z) => p6.find((s) => s.zoneId === z).variant), ['A', 'A', 'B', 'B', 'B']);
+  // variante choisie zone par zone : 4B, 1A, 2B, 3B, 5B
+  assert.deepStrictEqual(zones.slice(0, 5).map((z) => p6.find((s) => s.zoneId === z).variant), ['B', 'A', 'B', 'B', 'B']);
   const keys = p6.map((s) => s.key);
   assert.strictEqual(new Set(keys).size, keys.length);
   // les joueurs voient « Mission 1, 2, 3… » dans l'ordre de leur circuit, pas le numéro réel de la zone

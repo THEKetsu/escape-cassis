@@ -12,10 +12,10 @@
 .kpis small { font-size: 14px; }
 .kpi-icon { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-size: 17px; }
 .kpi-icon.blue { background: rgba(47, 143, 163, .14); }
-.kpi-icon.red { background: rgba(255, 59, 48, .12); }
-.kpi-icon.orange { background: rgba(255, 149, 0, .14); }
+.kpi-icon.red { background: rgba(180, 35, 24, .12); }
+.kpi-icon.orange { background: rgba(180, 83, 9, .14); }
 .kpi-icon.green { background: rgba(52, 199, 89, .14); }
-.kpis .alert { background: var(--red); border-color: transparent; box-shadow: 0 10px 30px rgba(255, 59, 48, .35); }
+.kpis .alert { background: var(--red); border-color: transparent; box-shadow: 0 10px 30px rgba(180, 35, 24, .35); }
 .kpis .alert b, .kpis .alert small { color: #fff; }
 .kpis .alert .kpi-icon { background: rgba(255, 255, 255, .25); }
-.kpis .warnk { background: var(--pink-faint); }
+.kpis .warnk { background: rgba(23, 50, 77, .05); }
