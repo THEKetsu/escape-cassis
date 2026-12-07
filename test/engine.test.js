@@ -527,3 +527,22 @@ test('zone 6 (étape « verdict ») : abandon chiffré, jamais en première ni e
   game.teams.E1.circuit = [1, 2, 3, 4, 5, 6];
   assert.ok(E.validate(game).errors.some((e) => /zone 6 ne peut pas être la dernière/.test(e)));
 });
+
+test('notes d\'un parfum : plusieurs notes séparées par une virgule comptent chacune, une seule note par morceau', () => {
+  const game = loadGame();
+  const salt = game.settings.salt;
+  const step = E.buildPath(game, 'E1').find((s) => s.zoneId === '4' && s.groups); // 4A
+  const one = (t, found) => E.groupStep(t, step, salt, found || []);
+  const both = one('cassis, pamplemousse rose');
+  assert.strictEqual(both.status, 'new');
+  assert.strictEqual(both.items.length, 2);
+  assert.ok(both.done); // 2 notes suffisent
+  assert.strictEqual(one('mûre,framboise,rose').items.length, 3);
+  // « pamplemousse rose » ne vaut qu'une note, pas aussi « rose »
+  assert.strictEqual(one('pamplemousse rose').items.length, 1);
+  // une note déjà trouvée ne compte pas deux fois, même répétée dans la même saisie
+  assert.strictEqual(one('cassis, cassis').items.length, 1);
+  assert.strictEqual(one('cassis', [0]).status, 'already');
+  assert.strictEqual(one('banane, kiwi').status, 'wrong');
+  assert.strictEqual(one('banane, cassis').items.length, 1);
+});

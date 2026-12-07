@@ -86,12 +86,24 @@
   // step.oneByOne (avec groups) : une réponse à la fois. Classe la saisie d'après les groupes déjà trouvés (indices) :
   // { status: 'new', groups } (nouveaux groupes trouvés), 'already' (rien de neuf) ou 'wrong' ; done : assez de groupes
   function groupStep(input, step, salt, found) {
-    const matched = groupsMatched(input, step, salt);
-    // une saisie ne compte que pour une seule note : « pamplemousse rose » ne vaut pas aussi « rose », « pain d'épices » pas aussi « épices »
-    const fresh = matched.filter((i) => !(found || []).includes(i)).slice(0, 1);
-    const total = (found || []).length + fresh.length;
-    const status = fresh.length ? 'new' : matched.length ? 'already' : 'wrong';
-    return { status, groups: fresh, done: total >= (step.atLeast || groupHashes(step, salt).length) };
+    // plusieurs notes séparées par une virgule (ou « ; », retour à la ligne) comptent chacune ;
+    // chaque morceau ne vaut qu'une seule note : « pamplemousse rose » ne vaut pas aussi « rose », « pain d'épices » pas aussi « épices »
+    const typed = String(input == null ? '' : input);
+    const parts = typed.split(/[,;\n]+/).map((p) => p.trim()).filter(Boolean);
+    const taken = (found || []).slice();
+    const items = [];
+    let anyMatch = false;
+    (parts.length ? parts : [typed]).forEach((part) => {
+      const matched = groupsMatched(part, step, salt);
+      if (matched.length) anyMatch = true;
+      const fresh = matched.find((i) => !taken.includes(i));
+      if (fresh !== undefined) {
+        taken.push(fresh);
+        items.push({ g: [fresh], text: part.slice(0, 40) });
+      }
+    });
+    const status = items.length ? 'new' : anyMatch ? 'already' : 'wrong';
+    return { status, groups: items.map((it) => it.g[0]), items, done: taken.length >= (step.atLeast || groupHashes(step, salt).length) };
   }
 
   function checkAnswer(input, step, salt) {

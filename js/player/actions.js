@@ -34,7 +34,7 @@
     const r = E.groupStep(value, step, SALT, [].concat(...found.map((f) => f.g)));
     if (r.status === 'wrong') return wrongAnswer();
     if (r.status === 'already') return A.feedback('Vous avez déjà trouvé celle-ci : cherchez-en une autre.', 'bad');
-    state.found[step.key] = found.concat({ g: r.groups, text: String(value).trim().slice(0, 40) });
+    state.found[step.key] = found.concat(r.items); // une coche par note, même si plusieurs sont saisies d'un coup (séparées par une virgule)
     if (r.done) return solve(step, false);
     A.save();
     A.vibrate(60);
