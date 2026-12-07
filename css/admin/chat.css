@@ -40,8 +40,16 @@
 .photo-overlay { display: grid; place-items: center; cursor: zoom-out; }
 .photo-overlay img { max-width: 94vw; max-height: 92vh; border-radius: 18px; background: #fff; }
 
-/* verdict du Maître du jeu */
-.verdict-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
-.verdict-bar button { padding: 5px 11px; font-weight: 600; }
-.verdict-bar .verdict-ok { background: rgba(34, 160, 107, .16); color: #137a4e; }
-.verdict-bar .verdict-ko { background: rgba(180, 35, 24, .12); color: var(--red); }
+/* verdict du Maître du jeu : rappel dans le tableau, boutons sous chaque photo du chat */
+.verdict-bar { display: grid; gap: 4px; justify-items: start; margin-top: 6px; }
+.verdict-link { padding: 5px 11px; font-weight: 600; background: rgba(47, 143, 163, .14); color: var(--navy); }
+.verdict-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 4px; }
+.verdict-actions button { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 10px; font-size: 14px; font-weight: 700; color: #fff; border-radius: 14px; box-shadow: none; }
+.verdict-actions button span { font-size: 16px; line-height: 1; }
+.verdict-actions .verdict-ok { background: #1c8a5c; }
+.verdict-actions .verdict-ok:hover { background: #15704a; }
+.verdict-actions .verdict-ko { background: var(--red); }
+.verdict-actions .verdict-ko:hover { background: #8f1c12; }
+.photo-verdict { margin: 6px 0 2px; font-size: 13px; font-weight: 700; }
+.photo-verdict.ok { color: #137a4e; }
+.photo-verdict.ko { color: var(--red); }
