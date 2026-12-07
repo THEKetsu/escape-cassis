@@ -94,6 +94,25 @@ create policy "session_select" on public.game_session for select to anon using (
 create policy "session_update" on public.game_session for update to anon using (id = 1) with check (id = 1);
 grant select, update on public.game_session to anon;
 
+-- ---------- écran en direct ----------
+-- Une ligne par équipe : copie de l'écran du téléphone (JSON), envoyée seulement pendant que l'organisation regarde
+-- cette équipe. La ligne 'WATCH' dit quelle équipe est observée (valeur « E3|12 », vide = personne).
+create table if not exists public.live_screen (
+  team text primary key check (team in ('E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'WATCH')),  -- comme progress_team_known
+  html text not null check (char_length(html) <= 120000),
+  updated_at timestamptz not null default now()
+);
+alter table public.live_screen enable row level security;
+drop policy if exists "live_select" on public.live_screen;
+drop policy if exists "live_insert" on public.live_screen;
+drop policy if exists "live_update" on public.live_screen;
+drop policy if exists "live_delete" on public.live_screen;
+create policy "live_select" on public.live_screen for select to anon using (true);
+create policy "live_insert" on public.live_screen for insert to anon with check (true);
+create policy "live_update" on public.live_screen for update to anon using (true) with check (true);
+create policy "live_delete" on public.live_screen for delete to anon using (true);
+grant select, insert, update, delete on public.live_screen to anon;
+
 -- ---------- retour au mode simple (à garder, sans danger si l'ancien mode n'a jamais été installé) ----------
 -- Retire le compte organisateur et les clés d'équipe de l'ancien mode : plus de fonctions team_*, plus de tables
 -- team_secrets / organiser_book. L'accès au dashboard est un simple code secret vérifié dans le navigateur.

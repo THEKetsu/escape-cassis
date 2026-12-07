@@ -8,6 +8,7 @@ window.Sync = (function () {
   const rest = enabled ? cfg.url.replace(/\/+$/, '') + '/rest/v1/' : '';
   const base = rest + 'progress';
   const msgBase = rest + 'messages';
+  const liveBase = rest + 'live_screen';
   const MSG_FIELDS = 'select=id,team,sender,body,step,created_at';
 
   function headers(extra) {
@@ -148,6 +149,8 @@ window.Sync = (function () {
     return Promise.all([
       request(base + '?team=not.is.null', { method: 'DELETE', headers: headers() }),
       request(msgBase + '?id=gt.0', { method: 'DELETE', headers: headers() }),
+      // écrans en direct : la table n'existe pas toujours (supabase.sql pas relancé)
+      request(liveBase + '?team=not.is.null', { method: 'DELETE', headers: headers() }).catch(() => null),
     ]);
   }
 
@@ -180,5 +183,23 @@ window.Sync = (function () {
     return res.json();
   }
 
-  return { enabled, saveState, loadTeam, loadAll, loadEpoch, loadSession, startGame, loadFinale, launchFinale, newSession, resetAll, deleteAll, sendMessage, sendMessages, loadMessages };
+  // ---------- écran en direct (table "live_screen") : voir supabase.sql ----------
+
+  function saveLive(team, text) {
+    return request(liveBase + '?on_conflict=team', {
+      method: 'POST',
+      headers: headers({ Prefer: 'resolution=merge-duplicates,return=minimal' }),
+      body: JSON.stringify({ team, html: text, updated_at: new Date().toISOString() }),
+      keepalive: true,
+    });
+  }
+
+  // { html, updatedAt } ou null ; lève une erreur contenant « 404 » si la table n'existe pas
+  async function loadLive(team) {
+    const res = await request(`${liveBase}?team=eq.${encodeURIComponent(team)}&select=html,updated_at`, { headers: headers() });
+    const rows = await res.json();
+    return rows[0] ? { html: rows[0].html, updatedAt: Date.parse(rows[0].updated_at) } : null;
+  }
+
+  return { enabled, saveLive, loadLive, saveState, loadTeam, loadAll, loadEpoch, loadSession, startGame, loadFinale, launchFinale, newSession, resetAll, deleteAll, sendMessage, sendMessages, loadMessages };
 })();

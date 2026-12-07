@@ -45,13 +45,14 @@
         <td class="num"><b>${st && st.startedAt ? E.formatDuration(info.total) : '–'}</b></td>
         <td class="num"><small>${lastSeen == null ? '–' : lastSeen < 60 ? lastSeen + ' s' : Math.round(lastSeen / 60) + ' min'}</small></td>
         <td>${A.chatCell(info.t)}</td>
+        <td><button class="live-team-btn" data-action="live" data-team="${esc(info.t)}" title="Voir l'écran de cette équipe en direct">👁</button></td>
       </tr>`;
     if (!A.open.has(info.t) || !st) return main;
     const log = (st.log || []).map((l) => `
       <tr><td>${new Date(l.at).toLocaleTimeString('fr-FR')}</td><td>${esc(l.zoneName)}</td><td>${esc(l.title)}</td>
       <td class="num">${E.formatDuration(l.sec)}</td><td class="num">${l.hints}</td><td class="num">${l.wrong || 0}</td><td>${l.skipped ? '🔑 passée' : ''}</td></tr>`).join('');
     return main + `
-      <tr class="detail"><td colspan="10">
+      <tr class="detail"><td colspan="11">
         ${A.book && info.step && !st.finishedAt ? `<p class="answer-line">🔑 Étape en cours : ${A.stepSolution(info.step)}</p>` : ''}
         ${log ? `<table class="log"><tr><th>Heure</th><th>Zone</th><th>Étape</th><th>Durée</th><th>Indices</th><th>Erreurs</th><th></th></tr>${log}</table>` : '<p>Aucune étape validée.</p>'}
       </td></tr>`;
@@ -127,7 +128,7 @@
       <section>
         <h2>Équipes <small>cliquez une ligne pour le détail</small></h2>
         <div class="table-wrap"><table class="teams">
-          <tr><th>Équipe</th><th>Statut</th><th>Circuit</th><th>Position</th><th>Sur l'étape</th><th>Indices</th><th>Pénalités</th><th>Total</th><th>Signal</th><th>Chat</th></tr>
+          <tr><th>Équipe</th><th>Statut</th><th>Circuit</th><th>Position</th><th>Sur l'étape</th><th>Indices</th><th>Pénalités</th><th>Total</th><th>Signal</th><th>Chat</th><th>Écran</th></tr>
           ${infos.map(teamRow).join('')}
         </table></div>
       </section>

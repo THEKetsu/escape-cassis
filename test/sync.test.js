@@ -43,7 +43,7 @@ test('chat : envoi, lecture depuis un id, effacement', async () => {
   await Sync.loadMessages('E1', 5);
   assert.ok(calls[1].url.includes('team=eq.E1&id=gt.5'));
   await Sync.deleteAll();
-  assert.deepStrictEqual(calls.slice(2).map((c) => c.options.method), ['DELETE', 'DELETE']);
+  assert.deepStrictEqual(calls.slice(2).map((c) => c.options.method), ['DELETE', 'DELETE', 'DELETE']);
 });
 
 test('sans configuration Supabase : désactivé', () => {
@@ -165,13 +165,13 @@ test('organisateur : « effacer » change d\'abord le numéro de session, puis s
   await Sync.resetAll();
   assert.ok(calls[0].url.includes('game_session?id=eq.1') && calls[0].options.method === 'PATCH');
   assert.ok(calls[0].body.epoch.length > 5);
-  assert.deepStrictEqual(calls.slice(1).map((c) => c.options.method), ['DELETE', 'DELETE']);
+  assert.deepStrictEqual(calls.slice(1).map((c) => c.options.method), ['DELETE', 'DELETE', 'DELETE']);
 });
 
 test('organisateur : sans table game_session, les lignes sont quand même effacées et l\'avertissement est remonté', async () => {
   const { Sync, calls } = loadSync((url, options) => (options.method === 'PATCH' ? { json: [] } : { json: [] }));
   await assert.rejects(Sync.resetAll(), /ne seront pas remis à zéro/);
-  assert.strictEqual(calls.filter((c) => c.options.method === 'DELETE').length, 2);
+  assert.strictEqual(calls.filter((c) => c.options.method === 'DELETE').length, 3);
 });
 
 test('téléphone : table game_session absente (404) = ancien comportement, pas d\'erreur', async () => {
@@ -246,4 +246,16 @@ test('mission finale : lecture (lancée, pas encore, colonne absente) et lanceme
   assert.strictEqual(go.calls[0].options.method, 'PATCH');
   assert.ok(Date.now() - Date.parse(at) < 5000);
   await assert.rejects(loadSync(() => ({ status: 400, json: {} })).Sync.launchFinale(), /colonne finale_at absente/);
+});
+
+test('écran en direct : envoi sur live_screen (clé = équipe ou WATCH) et lecture', async () => {
+  const { Sync, calls } = loadSync(() => ({ json: [{ html: '{"h":"x"}', updated_at: '2026-12-07T10:00:00Z' }] }));
+  await Sync.saveLive('WATCH', 'E3|4');
+  assert.ok(calls[0].url.includes('live_screen?on_conflict=team'));
+  assert.strictEqual(calls[0].body.team, 'WATCH');
+  assert.strictEqual(calls[0].body.html, 'E3|4');
+  const row = await Sync.loadLive('E3');
+  assert.ok(calls[1].url.includes('live_screen?team=eq.E3'));
+  assert.strictEqual(row.html, '{"h":"x"}');
+  assert.strictEqual(row.updatedAt, Date.parse('2026-12-07T10:00:00Z'));
 });

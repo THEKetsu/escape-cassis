@@ -1,0 +1,10 @@
+/* Dashboard : écran en direct d'une équipe (copie de son téléphone, en lecture seule) */
+
+.live-panel { max-width: 560px; }
+.live-panel header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.live-panel header h2 { margin: 0; }
+.live-status { margin: 6px 0 14px; font-size: 14px; color: var(--muted); }
+.live-status.err { color: var(--red); }
+.live-stage { position: relative; margin: 0 auto; overflow: hidden; border-radius: 28px; border: 6px solid var(--navy); background: var(--bg); box-sizing: content-box; }
+.live-stage iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: none; background: #fff; }
+.live-team-btn { padding: 6px 10px; }
