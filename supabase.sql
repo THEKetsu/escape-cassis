@@ -74,6 +74,32 @@ create policy "messages_delete" on public.messages for delete to anon using (tru
 
 grant select, insert, delete on public.messages to anon;
 
+-- Photo jointe à un message (preuve envoyée au Maître du jeu) : image JPEG réduite par le téléphone, en data URL
+alter table public.messages add column if not exists image text;
+alter table public.messages drop constraint if exists messages_image_size;
+alter table public.messages add constraint messages_image_size
+  check (image is null or (char_length(image) <= 700000 and image like 'data:image/%')) not valid;
+
+-- ---------- verdicts du Maître du jeu ----------
+-- Étape « verdict » (photo à faire valider) : une ligne par équipe, écrite par le dashboard (Valider / Refuser).
+-- step = clé de l'étape concernée : un verdict ne vaut que pour l'étape en cours de l'équipe.
+create table if not exists public.verdicts (
+  team text primary key check (team in ('E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7')),  -- comme progress_team_known
+  status text not null check (status in ('ok', 'ko')),
+  step text not null check (char_length(step) <= 100),
+  updated_at timestamptz not null default now()
+);
+alter table public.verdicts enable row level security;
+drop policy if exists "verdicts_select" on public.verdicts;
+drop policy if exists "verdicts_insert" on public.verdicts;
+drop policy if exists "verdicts_update" on public.verdicts;
+drop policy if exists "verdicts_delete" on public.verdicts;
+create policy "verdicts_select" on public.verdicts for select to anon using (true);
+create policy "verdicts_insert" on public.verdicts for insert to anon with check (true);
+create policy "verdicts_update" on public.verdicts for update to anon using (true) with check (true);
+create policy "verdicts_delete" on public.verdicts for delete to anon using (true);
+grant select, insert, update, delete on public.verdicts to anon;
+
 -- ---------- session de jeu ----------
 -- Une seule ligne : le numéro de la session en cours. Le dashboard le change à chaque « Terminer la partie » :
 -- les téléphones qui ont un autre numéro repartent de zéro.

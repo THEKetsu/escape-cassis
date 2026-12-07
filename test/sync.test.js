@@ -43,7 +43,7 @@ test('chat : envoi, lecture depuis un id, effacement', async () => {
   await Sync.loadMessages('E1', 5);
   assert.ok(calls[1].url.includes('team=eq.E1&id=gt.5'));
   await Sync.deleteAll();
-  assert.deepStrictEqual(calls.slice(2).map((c) => c.options.method), ['DELETE', 'DELETE', 'DELETE']);
+  assert.deepStrictEqual(calls.slice(2).map((c) => c.options.method), ['DELETE', 'DELETE', 'DELETE', 'DELETE']);
 });
 
 test('sans configuration Supabase : désactivé', () => {
@@ -165,13 +165,13 @@ test('organisateur : « effacer » change d\'abord le numéro de session, puis s
   await Sync.resetAll();
   assert.ok(calls[0].url.includes('game_session?id=eq.1') && calls[0].options.method === 'PATCH');
   assert.ok(calls[0].body.epoch.length > 5);
-  assert.deepStrictEqual(calls.slice(1).map((c) => c.options.method), ['DELETE', 'DELETE', 'DELETE']);
+  assert.deepStrictEqual(calls.slice(1).map((c) => c.options.method), ['DELETE', 'DELETE', 'DELETE', 'DELETE']);
 });
 
 test('organisateur : sans table game_session, les lignes sont quand même effacées et l\'avertissement est remonté', async () => {
   const { Sync, calls } = loadSync((url, options) => (options.method === 'PATCH' ? { json: [] } : { json: [] }));
   await assert.rejects(Sync.resetAll(), /ne seront pas remis à zéro/);
-  assert.strictEqual(calls.filter((c) => c.options.method === 'DELETE').length, 3);
+  assert.strictEqual(calls.filter((c) => c.options.method === 'DELETE').length, 4);
 });
 
 test('téléphone : table game_session absente (404) = ancien comportement, pas d\'erreur', async () => {
@@ -258,4 +258,24 @@ test('écran en direct : envoi sur live_screen (clé = équipe ou WATCH) et lect
   assert.ok(calls[1].url.includes('live_screen?team=eq.E3'));
   assert.strictEqual(row.html, '{"h":"x"}');
   assert.strictEqual(row.updatedAt, Date.parse('2026-12-07T10:00:00Z'));
+});
+
+test('verdict du Maître du jeu : écriture par équipe, lecture d\'une équipe ou de toutes', async () => {
+  const { Sync, calls } = loadSync(() => ({ json: [{ team: 'E3', status: 'ko', step: 'z6-A-2', updated_at: '2026-12-07T10:00:00Z' }] }));
+  await Sync.saveVerdict('E3', 'ko', 'z6-A-2');
+  assert.ok(calls[0].url.includes('verdicts?on_conflict=team'));
+  assert.deepStrictEqual([calls[0].body.team, calls[0].body.status, calls[0].body.step], ['E3', 'ko', 'z6-A-2']);
+  const one = await Sync.loadVerdicts('E3');
+  assert.ok(calls[1].url.includes('verdicts?team=eq.E3'));
+  assert.strictEqual(one.length, 1);
+  assert.deepStrictEqual([one[0].team, one[0].status, one[0].step, one[0].updatedAt], ['E3', 'ko', 'z6-A-2', '2026-12-07T10:00:00Z']);
+  await Sync.loadVerdicts();
+  assert.ok(calls[2].url.includes('verdicts?select='));
+});
+
+test('messages : repli sans la colonne image si supabase.sql n\'est pas relancé', async () => {
+  const { Sync, calls } = loadSync((url) => (url.includes(',image') ? { status: 400, json: {} } : { json: [{ id: 1 }] }));
+  const list = await Sync.loadMessages('E1', 0);
+  assert.strictEqual(list.length, 1);
+  assert.ok(calls[0].url.includes(',image') && !calls[1].url.includes(',image'));
 });

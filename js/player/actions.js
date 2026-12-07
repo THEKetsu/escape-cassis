@@ -287,6 +287,7 @@
     document.body.appendChild(overlay);
   }
 
+  A.zoom = zoom;     // photos du chat (chat.js)
   A.submit = submit; // appelé par l'écran d'étape pour un QR scanné
   A.begin = begin;   // appelé par la salle d'attente quand l'organisation donne le départ
   A.start = start;   // appelé par le dernier écran avant le départ (règles, mission.js)

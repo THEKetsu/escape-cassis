@@ -30,7 +30,7 @@
     if (st && st.startedAt) {
       position = st.finishedAt
         ? `Arrivée à ${new Date(st.finishedAt).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}`
-        : `<b>${esc(info.step.zoneName)}</b> <small>${info.step.variant ? '(' + info.step.variant + ') ' : ''}étape ${info.step.zoneStep + 1}/${info.step.zoneSteps}</small><br><small>${esc(info.step.title || '')}</small>`;
+        : `<b>${esc(info.step.zoneName)}</b> <small>${info.step.variant ? '(' + info.step.variant + ') ' : ''}étape ${info.step.zoneStep + 1}/${info.step.zoneSteps}</small><br><small>${esc(info.step.title || '')}</small>${A.verdictHtml(info)}`;
     }
     const lastSeen = info.row ? Math.round((Date.now() - info.row.updatedAt) / 1000) : null;
     const main = `

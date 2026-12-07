@@ -35,6 +35,9 @@
     } else if (!A.fetchError && A.session && A.session.startedAt !== undefined && A.finale === undefined) {
       list.push(['err', '🚨 Mission finale impossible à lancer : relancez <code>supabase.sql</code> (colonne <code>finale_at</code>).']);
     }
+    // équipes qui attendent le verdict du Maître du jeu (étape « verdict ») : elles sont bloquées tant qu'on ne répond pas
+    const waiting = A.teamIds.filter((t) => A.verdictWaiting(A.teamInfo(t)));
+    if (waiting.length) list.push(['err', `📸 ${waiting.map(esc).join(', ')} : photo à valider (Maître du jeu). Voir la colonne Position ou le chat de l'équipe.`]);
     return list;
   }
 

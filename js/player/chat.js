@@ -83,9 +83,57 @@
     const box = chatSheet.el.querySelector('.chat-list');
     box.innerHTML = chat.msgs.map((m) => `
       <div class="msg ${m.sender === 'team' ? 'me' : ''}">
-        <p>${esc(m.body)}</p><small>${m.sender === 'admin' ? 'Organisation · ' : ''}${timeOf(m.created_at)}</small>
+        ${m.image ? `<img class="msg-img" src="${esc(m.image)}" alt="Photo envoyée">` : ''}<p>${esc(m.body)}</p><small>${m.sender === 'admin' ? 'Organisation · ' : ''}${timeOf(m.created_at)}</small>
       </div>`).join('') || '<p class="help">Une question, un souci ? Écrivez ici, l\'organisation vous répond dans cette fenêtre.</p>';
     box.scrollTop = box.scrollHeight;
+  }
+
+  const PHOTO_MAX_SIDE = 1280;
+  const PHOTO_MAX_CHARS = 600000; // la table accepte 700 000 caractères (supabase.sql)
+
+  // Photo réduite (côté le plus long 1280 px) et recompressée en JPEG jusqu'à tenir dans la limite
+  function compressPhoto(file) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        const k = Math.min(1, PHOTO_MAX_SIDE / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * k);
+        canvas.height = Math.round(img.height * k);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        let quality = 0.7;
+        let out = canvas.toDataURL('image/jpeg', quality);
+        while (out.length > PHOTO_MAX_CHARS && quality > 0.3) {
+          quality -= 0.1;
+          out = canvas.toDataURL('image/jpeg', quality);
+        }
+        out.length > PHOTO_MAX_CHARS ? reject(new Error('trop lourde')) : resolve(out);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('illisible')); };
+      img.src = url;
+    });
+  }
+
+  async function sendPhoto(form, file) {
+    const err = form.querySelector('.feedback');
+    err.textContent = 'Envoi de la photo…';
+    try {
+      const image = await compressPhoto(file);
+      const step = A.state.startedAt && !A.state.finishedAt ? A.current() : null;
+      const input = form.querySelector('textarea');
+      const msg = await Sync.sendMessage({
+        team: A.state.team, sender: 'team', body: input.value.trim().slice(0, 1000) || '📷 Photo', image,
+        step: step ? [step.zoneName, step.title].filter(Boolean).join(' · ') : null,
+      });
+      input.value = '';
+      err.textContent = '';
+      addMessages([msg], false);
+      if (A.photoSent) A.photoSent();
+    } catch (e) {
+      err.textContent = 'Photo non envoyée : vérifiez la connexion et réessayez.';
+    }
   }
 
   async function sendChat(form) {
@@ -125,6 +173,7 @@
       <form class="chat-form">
         <textarea rows="2" maxlength="1000" placeholder="Votre message…"></textarea>
         <button class="btn primary">Envoyer</button>
+        <label class="btn chat-photo">📷 Envoyer une photo<input type="file" accept="image/*" hidden></label>
         <p class="feedback bad"></p>
       </form>
       ${emergencyHtml()}
@@ -134,10 +183,24 @@
       e.preventDefault();
       sendChat(form);
     });
+    form.querySelector('input[type=file]').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      e.target.value = '';
+      if (file) sendPhoto(form, file);
+    });
+    chatSheet.el.addEventListener('click', (e) => {
+      if (e.target.classList.contains('msg-img')) A.zoom(e.target.src);
+    });
     renderChat();
     markChatRead();
     pollChat();
   }
 
-  Object.assign(A, { chatButtonContent, chatButton, pollChat, showChat });
+  // Ouvre le chat et le sélecteur de photo (à appeler depuis un geste du joueur : le navigateur l'exige)
+  function chatPhoto() {
+    showChat();
+    chatSheet.el.querySelector('input[type=file]').click();
+  }
+
+  Object.assign(A, { chatButtonContent, chatButton, pollChat, showChat, chatPhoto });
 })();

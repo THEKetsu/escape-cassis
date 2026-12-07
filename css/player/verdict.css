@@ -1,0 +1,11 @@
+/* Jeu : étape « verdict » (photo à faire valider par le Maître du jeu) et photos du chat */
+
+.verdict { display: grid; gap: var(--space-sm, 12px); }
+.verdict-box { border-radius: 18px; padding: 12px 14px; text-align: center; }
+.verdict-box p { margin: 6px 0 0; }
+.verdict-box.wait { background: var(--pink-faint, #FDF3F5); color: var(--navy, #17324D); }
+.verdict-box.ko { background: var(--pink-soft, #F6E3E7); color: var(--navy, #17324D); border: 1px solid var(--coral, #F28C8C); }
+.verdict-abandon { background: transparent; color: var(--muted, #667085); border: 1px solid var(--border, #E5E7EB); }
+
+.chat-photo { display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.msg .msg-img { display: block; max-width: 100%; max-height: 220px; border-radius: 12px; margin-bottom: 6px; cursor: zoom-in; }

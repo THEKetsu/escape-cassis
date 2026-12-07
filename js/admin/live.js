@@ -10,7 +10,7 @@
   const POLL_MS = 2000;
 
   // Mêmes feuilles de style que index.html (dans le même ordre)
-  const CSS = ['tokens', 'base', 'story', 'cards', 'buttons', 'zip', 'map', 'lobby', 'hints', 'finish', 'mission', 'sheet', 'chat', 'toast', 'components']
+  const CSS = ['tokens', 'base', 'story', 'cards', 'buttons', 'zip', 'map', 'lobby', 'hints', 'finish', 'mission', 'sheet', 'chat', 'toast', 'verdict', 'components']
     .map((f) => `<link rel="stylesheet" href="css/player/${f}.css">`).join('');
   // Le cadre est isolé (sandbox : aucun accès au dashboard) ; un petit script y remplace le contenu à chaque copie reçue
   const FRAME = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><base href="${esc(new URL('./', location.href).href)}">${CSS}

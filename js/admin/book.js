@@ -27,7 +27,7 @@
     return !!A.book;
   }
 
-  const TYPE_ICONS = { info: 'ℹ️', text: '✏️', number: '🔢', qcm: '☑️', 'image-choice': '🖼️', qr: '📷', gps: '📡', tap: '👆' };
+  const TYPE_ICONS = { info: 'ℹ️', text: '✏️', number: '🔢', qcm: '☑️', 'image-choice': '🖼️', qr: '📷', gps: '📡', tap: '👆', verdict: '📸' };
 
   // Ce qu'il faut répondre / faire à une étape, en clair
   function solution(step, key) {
@@ -37,6 +37,7 @@
       : '';
     if (step.atLeast && answers.length) return `au moins <b>${step.atLeast}</b> parmi : ${answers.map(esc).join(', ')}`;
     switch (step.type) {
+      case 'verdict': return `<small>photo validée par le Maître du jeu (boutons du dashboard) · abandon possible : +${Math.round((step.abandonPenalty === undefined ? 720 : step.abandonPenalty) / 60)} min</small>`;
       case 'info': return `<small>pas de réponse : bouton « ${esc(step.button || 'Continuer')} »</small>`;
       case 'zip': {
         const found = E.zipSolve(step.zip, 1)[0];

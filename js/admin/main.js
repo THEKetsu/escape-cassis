@@ -105,6 +105,7 @@ Lancer la mission finale quand même ?`
         A.selected = A.selected === action.dataset.team ? null : action.dataset.team;
         return A.render();
       }
+      if (action && action.dataset.action === 'verdict') return A.setVerdict(action.dataset.team, action.dataset.status);
       if (action && action.dataset.action === 'live') return A.openLive(action.dataset.team);
       if (action && action.dataset.action === 'chat') return A.openChat(action.dataset.team);
       if (action && action.dataset.action === 'chat-next') return A.openChat(teamIds.find((t) => A.unread(t)));

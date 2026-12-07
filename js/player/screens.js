@@ -234,6 +234,8 @@
             form('text', 'Code de secours') + '</details>' : '');
       case 'text':
         return step.oneByOne ? oneByOneHtml(step, form) : form('text', 'Votre réponse');
+      case 'verdict':
+        return A.verdictHtml(step);
       case 'tap':
         return `<div class="tap" data-action="tap"><img src="${esc(step.image)}" alt="Touchez la bonne zone"></div>
           <p class="help">Touchez l'image à l'endroit choisi.</p>`;
@@ -298,7 +300,8 @@
     const circuit = GAME.teams[state.team].circuit;
     // Dernière zone du circuit de l'équipe : écran propre à la zone (« rendez-vous à la finale »), au lieu d'annoncer un lieu déjà visité
     const lastZone = zoneDone && step.zoneIndex === circuit.length - 1;
-    const s = lastZone && GAME.zones[step.zoneId].lastSuccess ? GAME.zones[step.zoneId].lastSuccess : (step.success || {});
+    const abandoned = state.abandoned === step.key && step.abandon; // étape « verdict » abandonnée contre pénalité
+    const s = abandoned ? step.abandon : lastZone && GAME.zones[step.zoneId].lastSuccess ? GAME.zones[step.zoneId].lastSuccess : (step.success || {});
     // la destination suivante n'est pas annoncée ici : l'écran « ZONE VALIDÉE » qui suit s'en charge (mission.js)
     $app.innerHTML = `
       ${header()}

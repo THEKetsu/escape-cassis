@@ -66,6 +66,7 @@ window.GAME = {
       "name": "Équipe 1",
       "circuit": [
         1,
+        6,
         2,
         3,
         4,
@@ -76,7 +77,8 @@ window.GAME = {
         "2": "B",
         "3": "A",
         "4": "A",
-        "5": "A"
+        "5": "A",
+        "6": "A"
       }
     },
     "E2": {
@@ -86,6 +88,7 @@ window.GAME = {
         3,
         4,
         5,
+        6,
         2
       ],
       "variant": {
@@ -93,7 +96,8 @@ window.GAME = {
         "2": "A",
         "3": "A",
         "4": "A",
-        "5": "A"
+        "5": "A",
+        "6": "A"
       }
     },
     "E3": {
@@ -102,6 +106,7 @@ window.GAME = {
         2,
         3,
         5,
+        6,
         4,
         1
       ],
@@ -110,7 +115,8 @@ window.GAME = {
         "2": "B",
         "3": "B",
         "4": "C",
-        "5": "A"
+        "5": "A",
+        "6": "A"
       }
     },
     "E4": {
@@ -120,6 +126,7 @@ window.GAME = {
         4,
         3,
         5,
+        6,
         1
       ],
       "variant": {
@@ -127,7 +134,8 @@ window.GAME = {
         "2": "A",
         "3": "B",
         "4": "A",
-        "5": "B"
+        "5": "B",
+        "6": "B"
       }
     },
     "E5": {
@@ -136,6 +144,7 @@ window.GAME = {
         3,
         4,
         5,
+        6,
         1,
         2
       ],
@@ -144,7 +153,8 @@ window.GAME = {
         "2": "B",
         "3": "A",
         "4": "C",
-        "5": "B"
+        "5": "B",
+        "6": "B"
       }
     },
     "E6": {
@@ -152,6 +162,7 @@ window.GAME = {
       "circuit": [
         4,
         1,
+        6,
         2,
         3,
         5
@@ -161,13 +172,15 @@ window.GAME = {
         "2": "B",
         "3": "B",
         "4": "B",
-        "5": "B"
+        "5": "B",
+        "6": "A"
       }
     },
     "E7": {
       "name": "Équipe 7",
       "circuit": [
         5,
+        6,
         2,
         4,
         1,
@@ -178,7 +191,8 @@ window.GAME = {
         "2": "A",
         "3": "A",
         "4": "B",
-        "5": "A"
+        "5": "A",
+        "6": "B"
       }
     }
   },
@@ -237,6 +251,27 @@ window.GAME = {
             "Le message complet comporte trois mots :<p class=\"big-code\">_ _ _ _ &nbsp; _ _ &nbsp; _ _ _ _ _ _</p>"
           ],
           "after": {
+            "6": {
+              "title": "Le rendez-vous de l'Inconnu",
+              "text": "<p><b>UNE NOUVELLE TRACE</b></p>\n    <p>Cette fois, ce n'est ni un message ni un objet que l'Inconnu a laissé derrière lui.<br>C'est une <b>habitude</b>.</p>\n    <p>Un témoin se souvient qu'il aimait s'accorder une pause dans Cassis : il s'installait face au port, observait les bateaux… et prenait simplement un café.<br>\n    Il semblait apprécier particulièrement un établissement. À vous de le retrouver.</p>\n    <p class=\"quote\">Depuis près d'un siècle,<br>j'observe les bateaux entrer et sortir du port.<br>Mon nom évoque ceux dont la vie est intimement liée à la mer.<br>\n    On peut venir chez moi dès le matin,<br>s'installer face à l'eau<br>et prendre le temps d'un café.<br>L'Inconnu en avait fait l'un de ses repaires.</p>\n    <p><b>Quel est ce lieu ?</b></p><p>Lorsque vous pensez l'avoir identifié, rendez-vous sur place.<br>Quelqu'un vous y attend.</p>",
+              "wrong": "Cherchez un établissement du quai, face au port, où l'on peut prendre un café dès le matin.<br>Son nom évoque la mer et ceux qui y travaillent.",
+              "hints": [
+                "Il s'agit d'un bar situé sur le quai, face aux bateaux.",
+                "Son nom commence par <b>BAR</b> et se termine par un mot qui évoque la mer."
+              ],
+              "success": {
+                "title": "✅ DESTINATION IDENTIFIÉE",
+                "text": "<p>Vous avez trouvé :</p><p class=\"big-code\">BAR DE LA MARINE</p><p>Votre prochaine destination est le <b>Bar de la Marine</b>, 5 quai des Baux.<br>Rendez-vous sur place : quelqu'un vous y attend.</p>",
+                "button": "Continuer la mission"
+              },
+              "h": [
+                "e73039fd8d069672",
+                "0582828a258f78d9",
+                "bc2669a2eacbc723",
+                "f96f707d62768312",
+                "50b76905a367dc88"
+              ]
+            },
             "final": {
               "text": "<p>Un dernier message a été intercepté.</p><p class=\"big-code\">FQDDMUZ PQ BQFMZCGQ</p><p>Il a été chiffré à l'aide d'un <b>code César</b>, avec la même clé.</p><p>Décryptez maintenant le message.</p><p><b>Quelle destination obtenez-vous ?</b></p>",
               "wrong": "Votre clé est bien 12. Pour chaque lettre du message, comptez 12 lettres en arrière dans l'alphabet.<br>Essayez de nouveau.",
@@ -314,6 +349,27 @@ window.GAME = {
             "Le message complet comporte deux mots :<p class=\"big-code\">_ _ _ _ _ &nbsp; _ _ _ _ _ _</p>"
           ],
           "after": {
+            "6": {
+              "title": "Le rendez-vous de l'Inconnu",
+              "text": "<p><b>UNE NOUVELLE TRACE</b></p>\n    <p>Cette fois, ce n'est ni un message ni un objet que l'Inconnu a laissé derrière lui.<br>C'est une <b>habitude</b>.</p>\n    <p>Un témoin se souvient qu'il aimait s'accorder une pause dans Cassis : il s'installait face au port, observait les bateaux… et prenait simplement un café.<br>\n    Il semblait apprécier particulièrement un établissement. À vous de le retrouver.</p>\n    <p class=\"quote\">Depuis près d'un siècle,<br>j'observe les bateaux entrer et sortir du port.<br>Mon nom évoque ceux dont la vie est intimement liée à la mer.<br>\n    On peut venir chez moi dès le matin,<br>s'installer face à l'eau<br>et prendre le temps d'un café.<br>L'Inconnu en avait fait l'un de ses repaires.</p>\n    <p><b>Quel est ce lieu ?</b></p><p>Lorsque vous pensez l'avoir identifié, rendez-vous sur place.<br>Quelqu'un vous y attend.</p>",
+              "wrong": "Cherchez un établissement du quai, face au port, où l'on peut prendre un café dès le matin.<br>Son nom évoque la mer et ceux qui y travaillent.",
+              "hints": [
+                "Il s'agit d'un bar situé sur le quai, face aux bateaux.",
+                "Son nom commence par <b>BAR</b> et se termine par un mot qui évoque la mer."
+              ],
+              "success": {
+                "title": "✅ DESTINATION IDENTIFIÉE",
+                "text": "<p>Vous avez trouvé :</p><p class=\"big-code\">BAR DE LA MARINE</p><p>Votre prochaine destination est le <b>Bar de la Marine</b>, 5 quai des Baux.<br>Rendez-vous sur place : quelqu'un vous y attend.</p>",
+                "button": "Continuer la mission"
+              },
+              "h": [
+                "e73039fd8d069672",
+                "0582828a258f78d9",
+                "bc2669a2eacbc723",
+                "f96f707d62768312",
+                "50b76905a367dc88"
+              ]
+            },
             "final": {
               "text": "<p>Un dernier message a été intercepté :</p><p class=\"big-code\">ZKXXGOT JK VKZGTWAK</p><p>Il a été chiffré à l'aide d'un <b>code César</b>, avec la même clé.</p><p>Décryptez maintenant le message.</p><p><b>Quelle destination obtenez-vous ?</b></p>",
               "wrong": "Votre clé est bien 6. Pour chaque lettre du message, reculez de 6 positions dans l'alphabet.<br>Essayez de nouveau.",
@@ -412,6 +468,27 @@ window.GAME = {
           "text": "<p>Votre prochaine destination se trouve dans le vieux Cassis, rue Saint-Clair.</p><p>Depuis 1851, une maison de parfum y met en flacon les senteurs de la ville. Son nom sonne comme celui d'un parfum… qui porterait le nom de Cassis.</p><p><b>Quel lieu devez-vous rejoindre ?</b></p>",
           "wrong": "Cherchez une boutique de parfums du vieux Cassis.<br>Son nom contient le mot : <b>EAU</b>",
           "after": {
+            "6": {
+              "title": "Le rendez-vous de l'Inconnu",
+              "text": "<p><b>UNE NOUVELLE TRACE</b></p>\n    <p>Cette fois, ce n'est ni un message ni un objet que l'Inconnu a laissé derrière lui.<br>C'est une <b>habitude</b>.</p>\n    <p>Un témoin se souvient qu'il aimait s'accorder une pause dans Cassis : il s'installait face au port, observait les bateaux… et prenait simplement un café.<br>\n    Il semblait apprécier particulièrement un établissement. À vous de le retrouver.</p>\n    <p class=\"quote\">Depuis près d'un siècle,<br>j'observe les bateaux entrer et sortir du port.<br>Mon nom évoque ceux dont la vie est intimement liée à la mer.<br>\n    On peut venir chez moi dès le matin,<br>s'installer face à l'eau<br>et prendre le temps d'un café.<br>L'Inconnu en avait fait l'un de ses repaires.</p>\n    <p><b>Quel est ce lieu ?</b></p><p>Lorsque vous pensez l'avoir identifié, rendez-vous sur place.<br>Quelqu'un vous y attend.</p>",
+              "wrong": "Cherchez un établissement du quai, face au port, où l'on peut prendre un café dès le matin.<br>Son nom évoque la mer et ceux qui y travaillent.",
+              "hints": [
+                "Il s'agit d'un bar situé sur le quai, face aux bateaux.",
+                "Son nom commence par <b>BAR</b> et se termine par un mot qui évoque la mer."
+              ],
+              "success": {
+                "title": "✅ DESTINATION IDENTIFIÉE",
+                "text": "<p>Vous avez trouvé :</p><p class=\"big-code\">BAR DE LA MARINE</p><p>Votre prochaine destination est le <b>Bar de la Marine</b>, 5 quai des Baux.<br>Rendez-vous sur place : quelqu'un vous y attend.</p>",
+                "button": "Continuer la mission"
+              },
+              "h": [
+                "e73039fd8d069672",
+                "0582828a258f78d9",
+                "bc2669a2eacbc723",
+                "f96f707d62768312",
+                "50b76905a367dc88"
+              ]
+            },
             "final": {
               "text": "<p>Votre prochaine destination est la <b>dernière</b> de votre parcours.</p><p>Sur le port, on s'y retrouve pour jouer en lançant des boules.</p><p><b>Quel lieu devez-vous rejoindre ?</b></p>",
               "wrong": "Cherchez un lieu du port où l'on joue avec des boules.<br>Son nom contient le mot : <b>PÉTANQUE</b>",
@@ -480,6 +557,27 @@ window.GAME = {
           "text": "<p>Il reste maintenant un seul nom :</p><p class=\"big-code\">SAINT-MICHEL</p><p>Ce nom n'était pas là par hasard.<br>Il vous donne un indice sur votre prochaine destination.</p><p><b>Quel lieu devez-vous rejoindre ?</b></p>",
           "wrong": "Ce lieu n'est pas votre « prochaine » destination.<br>Reprenez la liste initiale :<br>Saint-Pierre, Frédéric Mistral, Saint-Michel<br>Vous avez déjà identifié les deux premiers.<br>Quel nom reste-t-il ?",
           "after": {
+            "6": {
+              "title": "Le rendez-vous de l'Inconnu",
+              "text": "<p><b>UNE NOUVELLE TRACE</b></p>\n    <p>Cette fois, ce n'est ni un message ni un objet que l'Inconnu a laissé derrière lui.<br>C'est une <b>habitude</b>.</p>\n    <p>Un témoin se souvient qu'il aimait s'accorder une pause dans Cassis : il s'installait face au port, observait les bateaux… et prenait simplement un café.<br>\n    Il semblait apprécier particulièrement un établissement. À vous de le retrouver.</p>\n    <p class=\"quote\">Depuis près d'un siècle,<br>j'observe les bateaux entrer et sortir du port.<br>Mon nom évoque ceux dont la vie est intimement liée à la mer.<br>\n    On peut venir chez moi dès le matin,<br>s'installer face à l'eau<br>et prendre le temps d'un café.<br>L'Inconnu en avait fait l'un de ses repaires.</p>\n    <p><b>Quel est ce lieu ?</b></p><p>Lorsque vous pensez l'avoir identifié, rendez-vous sur place.<br>Quelqu'un vous y attend.</p>",
+              "wrong": "Cherchez un établissement du quai, face au port, où l'on peut prendre un café dès le matin.<br>Son nom évoque la mer et ceux qui y travaillent.",
+              "hints": [
+                "Il s'agit d'un bar situé sur le quai, face aux bateaux.",
+                "Son nom commence par <b>BAR</b> et se termine par un mot qui évoque la mer."
+              ],
+              "success": {
+                "title": "✅ DESTINATION IDENTIFIÉE",
+                "text": "<p>Vous avez trouvé :</p><p class=\"big-code\">BAR DE LA MARINE</p><p>Votre prochaine destination est le <b>Bar de la Marine</b>, 5 quai des Baux.<br>Rendez-vous sur place : quelqu'un vous y attend.</p>",
+                "button": "Continuer la mission"
+              },
+              "h": [
+                "e73039fd8d069672",
+                "0582828a258f78d9",
+                "bc2669a2eacbc723",
+                "f96f707d62768312",
+                "50b76905a367dc88"
+              ]
+            },
             "final": {
               "text": "<p>Vous avez identifié les deux témoins : <b>Saint-Pierre</b>, le patron des pêcheurs, et <b>Frédéric Mistral</b>, le poète de la Provence.</p><p>Le troisième nom, Saint-Michel, vous l'avez déjà rencontré : votre parcours touche à sa fin.</p><p>Il vous reste à rejoindre l'endroit du port où l'on se retrouve pour un jeu provençal né en 1907 tout près d'ici, à La Ciotat, et que l'on joue « les pieds tanqués ».</p><p><b>Quel lieu devez-vous rejoindre ?</b></p>",
               "wrong": "« Pieds tanqués » : c'est l'origine du nom de ce jeu de boules.<br>Où y joue-t-on sur le port ?",
@@ -880,6 +978,27 @@ window.GAME = {
           "text": "<p>Lorsque le chemin est terminé, lisez les lettres dans l'ordre où vous les avez rencontrées.</p><p>Elles forment le nom de votre prochaine destination.</p><p><b>Quelle destination avez-vous trouvée ?</b></p>",
           "wrong": "Vérifiez votre chemin.<br>Si le Zip est correctement résolu, les lettres doivent former un lieu de Cassis.",
           "after": {
+            "6": {
+              "title": "Le rendez-vous de l'Inconnu",
+              "text": "<p><b>UNE NOUVELLE TRACE</b></p>\n    <p>Cette fois, ce n'est ni un message ni un objet que l'Inconnu a laissé derrière lui.<br>C'est une <b>habitude</b>.</p>\n    <p>Un témoin se souvient qu'il aimait s'accorder une pause dans Cassis : il s'installait face au port, observait les bateaux… et prenait simplement un café.<br>\n    Il semblait apprécier particulièrement un établissement. À vous de le retrouver.</p>\n    <p class=\"quote\">Depuis près d'un siècle,<br>j'observe les bateaux entrer et sortir du port.<br>Mon nom évoque ceux dont la vie est intimement liée à la mer.<br>\n    On peut venir chez moi dès le matin,<br>s'installer face à l'eau<br>et prendre le temps d'un café.<br>L'Inconnu en avait fait l'un de ses repaires.</p>\n    <p><b>Quel est ce lieu ?</b></p><p>Lorsque vous pensez l'avoir identifié, rendez-vous sur place.<br>Quelqu'un vous y attend.</p>",
+              "wrong": "Cherchez un établissement du quai, face au port, où l'on peut prendre un café dès le matin.<br>Son nom évoque la mer et ceux qui y travaillent.",
+              "hints": [
+                "Il s'agit d'un bar situé sur le quai, face aux bateaux.",
+                "Son nom commence par <b>BAR</b> et se termine par un mot qui évoque la mer."
+              ],
+              "success": {
+                "title": "✅ DESTINATION IDENTIFIÉE",
+                "text": "<p>Vous avez trouvé :</p><p class=\"big-code\">BAR DE LA MARINE</p><p>Votre prochaine destination est le <b>Bar de la Marine</b>, 5 quai des Baux.<br>Rendez-vous sur place : quelqu'un vous y attend.</p>",
+                "button": "Continuer la mission"
+              },
+              "h": [
+                "e73039fd8d069672",
+                "0582828a258f78d9",
+                "bc2669a2eacbc723",
+                "f96f707d62768312",
+                "50b76905a367dc88"
+              ]
+            },
             "final": {
               "text": "<p>Lorsque le chemin est terminé, lisez les lettres dans l'ordre où vous les avez rencontrées.</p><p>Elles forment le nom de votre <b>dernière</b> destination.</p><p><b>Quelle destination avez-vous trouvée ?</b></p>",
               "wrong": "Vérifiez votre chemin.<br>Si le Zip est correctement résolu, les lettres forment le lieu de la finale.",
@@ -1466,6 +1585,27 @@ window.GAME = {
                 "8da9a3e5b218c30f"
               ]
             },
+            "6": {
+              "title": "Le rendez-vous de l'Inconnu",
+              "text": "<p><b>UNE NOUVELLE TRACE</b></p>\n    <p>Cette fois, ce n'est ni un message ni un objet que l'Inconnu a laissé derrière lui.<br>C'est une <b>habitude</b>.</p>\n    <p>Un témoin se souvient qu'il aimait s'accorder une pause dans Cassis : il s'installait face au port, observait les bateaux… et prenait simplement un café.<br>\n    Il semblait apprécier particulièrement un établissement. À vous de le retrouver.</p>\n    <p class=\"quote\">Depuis près d'un siècle,<br>j'observe les bateaux entrer et sortir du port.<br>Mon nom évoque ceux dont la vie est intimement liée à la mer.<br>\n    On peut venir chez moi dès le matin,<br>s'installer face à l'eau<br>et prendre le temps d'un café.<br>L'Inconnu en avait fait l'un de ses repaires.</p>\n    <p><b>Quel est ce lieu ?</b></p><p>Lorsque vous pensez l'avoir identifié, rendez-vous sur place.<br>Quelqu'un vous y attend.</p>",
+              "wrong": "Cherchez un établissement du quai, face au port, où l'on peut prendre un café dès le matin.<br>Son nom évoque la mer et ceux qui y travaillent.",
+              "hints": [
+                "Il s'agit d'un bar situé sur le quai, face aux bateaux.",
+                "Son nom commence par <b>BAR</b> et se termine par un mot qui évoque la mer."
+              ],
+              "success": {
+                "title": "✅ DESTINATION IDENTIFIÉE",
+                "text": "<p>Vous avez trouvé :</p><p class=\"big-code\">BAR DE LA MARINE</p><p>Votre prochaine destination est le <b>Bar de la Marine</b>, 5 quai des Baux.<br>Rendez-vous sur place : quelqu'un vous y attend.</p>",
+                "button": "Continuer la mission"
+              },
+              "h": [
+                "e73039fd8d069672",
+                "0582828a258f78d9",
+                "bc2669a2eacbc723",
+                "f96f707d62768312",
+                "50b76905a367dc88"
+              ]
+            },
             "final": {
               "text": "<p>Dans la réserve suivante, retirez <b>exactement</b> toutes les lettres nécessaires pour écrire :</p><p class=\"reserve-cible\">CROSSE POISSON POISSON</p><p>Voici votre réserve :</p><p class=\"reserve\">O N E P P Q O I A C I S S R S A S T T S E N R P O S O E R E O D N E I N U</p><p>Une fois toutes les lettres du blason retirées, il vous restera certaines lettres.<br>Réorganisez-les : elles forment le nom de votre destination finale.</p>",
               "hints": [
@@ -1627,6 +1767,27 @@ window.GAME = {
                 "8da9a3e5b218c30f"
               ]
             },
+            "6": {
+              "title": "Le rendez-vous de l'Inconnu",
+              "text": "<p><b>UNE NOUVELLE TRACE</b></p>\n    <p>Cette fois, ce n'est ni un message ni un objet que l'Inconnu a laissé derrière lui.<br>C'est une <b>habitude</b>.</p>\n    <p>Un témoin se souvient qu'il aimait s'accorder une pause dans Cassis : il s'installait face au port, observait les bateaux… et prenait simplement un café.<br>\n    Il semblait apprécier particulièrement un établissement. À vous de le retrouver.</p>\n    <p class=\"quote\">Depuis près d'un siècle,<br>j'observe les bateaux entrer et sortir du port.<br>Mon nom évoque ceux dont la vie est intimement liée à la mer.<br>\n    On peut venir chez moi dès le matin,<br>s'installer face à l'eau<br>et prendre le temps d'un café.<br>L'Inconnu en avait fait l'un de ses repaires.</p>\n    <p><b>Quel est ce lieu ?</b></p><p>Lorsque vous pensez l'avoir identifié, rendez-vous sur place.<br>Quelqu'un vous y attend.</p>",
+              "wrong": "Cherchez un établissement du quai, face au port, où l'on peut prendre un café dès le matin.<br>Son nom évoque la mer et ceux qui y travaillent.",
+              "hints": [
+                "Il s'agit d'un bar situé sur le quai, face aux bateaux.",
+                "Son nom commence par <b>BAR</b> et se termine par un mot qui évoque la mer."
+              ],
+              "success": {
+                "title": "✅ DESTINATION IDENTIFIÉE",
+                "text": "<p>Vous avez trouvé :</p><p class=\"big-code\">BAR DE LA MARINE</p><p>Votre prochaine destination est le <b>Bar de la Marine</b>, 5 quai des Baux.<br>Rendez-vous sur place : quelqu'un vous y attend.</p>",
+                "button": "Continuer la mission"
+              },
+              "h": [
+                "e73039fd8d069672",
+                "0582828a258f78d9",
+                "bc2669a2eacbc723",
+                "f96f707d62768312",
+                "50b76905a367dc88"
+              ]
+            },
             "final": {
               "text": "<p>Dans la réserve suivante, retirez <b>exactement</b> toutes les lettres nécessaires pour écrire :</p><p class=\"reserve-cible\">CROSSE POISSON POISSON</p><p>Voici votre réserve :</p><p class=\"reserve\">O P A P E R N O I R O E O S T E N I P O S S E S T A S S U D Q N N C E R I</p><p>Une fois toutes les lettres du blason retirées, il vous restera certaines lettres.<br>Réorganisez-les : elles forment le nom de votre destination finale.</p>",
               "hints": [
@@ -1649,6 +1810,69 @@ window.GAME = {
           "h": [
             "53ff32eaedcb23cc"
           ]
+        }
+      ]
+    },
+    "6": {
+      "name": "Bar de la Marine",
+      "notFirstNorLast": true,
+      "lat": 43.21455,
+      "lng": 5.53905,
+      "where": "le Bar de la Marine, 5 quai des Baux",
+      "A": [
+        {
+          "type": "info",
+          "title": "Mission {{zone}} — Vous n'êtes pas seuls à chercher",
+          "text": "<p class=\"big-code\">VOUS AVEZ RETROUVÉ SON REPAIRE</p>\n      <p>Vous êtes au bon endroit. L'Inconnu venait bien ici.</p>\n      <p>Mais vous n'êtes pas les premiers à vous intéresser à lui.</p>\n      <p><b>Le Maître du jeu vous attend sur place.</b><br>Il détient de nouveaux témoignages.<br>Et pour la première fois depuis le début de votre enquête… ils décrivent peut-être l'homme que vous recherchez.</p>\n      <p>Sept témoins affirment avoir aperçu l'Inconnu. Le problème ?<br>Leurs descriptions ne concordent pas. L'une d'elles pourrait pourtant correspondre à l'homme recherché depuis le début.</p>\n      <p><b>Rejoignez le Maître du jeu.</b><br>Chaque équipe pioche un papier au hasard, sans regarder : le signalement obtenu devient celui de l'équipe.</p>",
+          "button": "J'AI MON SIGNALEMENT"
+        },
+        {
+          "type": "verdict",
+          "title": "Votre signalement",
+          "text": "<p class=\"big-code\">VOTRE SIGNALEMENT EST ENTRE VOS MAINS</p>\n      <p>Vous détenez maintenant l'un des témoignages concernant l'Inconnu.<br>Quelque part dans Cassis se trouve peut-être une personne correspondant à cette description.</p>\n      <p><b>Votre mission : retrouvez-la.</b></p>\n      <p>Lorsque vous pensez tenir votre suspect :</p>\n      <ul><li>obtenez son accord pour participer ;</li><li>réunissez toute votre équipe autour d'elle ;</li><li>prenez une photographie ;</li><li>envoyez-la au Maître du jeu via la messagerie.</li></ul>\n      <p>⚠️ La photographie doit permettre de vérifier clairement les deux caractéristiques de votre signalement.<br>Toute l'équipe doit être visible.</p>",
+          "waiting": "<b>Une fois la photo envoyée</b><br>Attendez le verdict du Maître du jeu.",
+          "refused": "<b>LE SIGNALEMENT NE CORRESPOND PAS</b>\n      <p>Votre photographie ne permet pas de confirmer le témoignage.<br>Quelque chose ne correspond pas aux deux caractéristiques recherchées.</p>\n      <p>Poursuivez vos recherches dans Cassis.<br>Vous pouvez envoyer une nouvelle photographie dès que vous pensez avoir trouvé le bon profil.</p>",
+          "success": {
+            "title": "✅ SIGNALEMENT CONFIRMÉ",
+            "text": "<p>La personne retrouvée correspond bien au témoignage.</p>\n        <p>Mais est-ce réellement l'homme que vous recherchez depuis le début ?<br>Impossible de l'affirmer.</p>\n        <p>Vous venez néanmoins d'écarter une nouvelle zone d'ombre de votre enquête.</p>"
+          },
+          "abandonPenalty": 720,
+          "abandonButton": "ABANDONNER LA RECHERCHE",
+          "abandonTitle": "VOUS VOULEZ RENONCER ?",
+          "abandonText": "L'Inconnu ne se laissera peut-être pas retrouver aussi facilement.<br>\n      Vous pouvez abandonner ce signalement et poursuivre votre parcours sans rapporter de photographie valide.<br>\n      Mais renoncer à une piste a un prix : <b>+12 MINUTES</b>.<br>Ces 12 minutes de pénalité seront ajoutées au temps total de votre équipe et auront un impact direct sur le classement.",
+          "abandonOk": "ABANDONNER LE SIGNALEMENT — +12 MIN",
+          "abandon": {
+            "title": "PISTE ABANDONNÉE",
+            "text": "<p>Vous avez choisi de mettre fin à vos recherches.</p><p><b>+12 minutes</b> ont été ajoutées à votre temps.</p>\n        <p>Vous ne saurez jamais si la personne décrite dans votre témoignage pouvait réellement être l'Inconnu…</p><p>Votre enquête continue.</p>\n        <p class=\"mission-alert\">ZONE PASSÉE AVEC PÉNALITÉ</p>"
+          }
+        }
+      ],
+      "B": [
+        {
+          "type": "info",
+          "title": "Mission {{zone}} — Vous n'êtes pas seuls à chercher",
+          "text": "<p class=\"big-code\">VOUS AVEZ RETROUVÉ SON REPAIRE</p>\n      <p>Vous êtes au bon endroit. L'Inconnu venait bien ici.</p>\n      <p>Mais vous n'êtes pas les premiers à vous intéresser à lui.</p>\n      <p><b>Le Maître du jeu vous attend sur place.</b><br>Il détient de nouveaux témoignages.<br>Et pour la première fois depuis le début de votre enquête… ils décrivent peut-être l'homme que vous recherchez.</p>\n      <p>Sept témoins affirment avoir aperçu l'Inconnu. Le problème ?<br>Leurs descriptions ne concordent pas. L'une d'elles pourrait pourtant correspondre à l'homme recherché depuis le début.</p>\n      <p><b>Rejoignez le Maître du jeu.</b><br>Chaque équipe pioche un papier au hasard, sans regarder : le signalement obtenu devient celui de l'équipe.</p>",
+          "button": "J'AI MON SIGNALEMENT"
+        },
+        {
+          "type": "verdict",
+          "title": "Votre signalement",
+          "text": "<p class=\"big-code\">VOTRE SIGNALEMENT EST ENTRE VOS MAINS</p>\n      <p>Vous détenez maintenant l'un des témoignages concernant l'Inconnu.<br>Quelque part dans Cassis se trouve peut-être une personne correspondant à cette description.</p>\n      <p><b>Votre mission : retrouvez-la.</b></p>\n      <p>Lorsque vous pensez tenir votre suspect :</p>\n      <ul><li>obtenez son accord pour participer ;</li><li>réunissez toute votre équipe autour d'elle ;</li><li>prenez une photographie ;</li><li>envoyez-la au Maître du jeu via la messagerie.</li></ul>\n      <p>⚠️ La photographie doit permettre de vérifier clairement les deux caractéristiques de votre signalement.<br>Toute l'équipe doit être visible.</p>",
+          "waiting": "<b>Une fois la photo envoyée</b><br>Attendez le verdict du Maître du jeu.",
+          "refused": "<b>LE SIGNALEMENT NE CORRESPOND PAS</b>\n      <p>Votre photographie ne permet pas de confirmer le témoignage.<br>Quelque chose ne correspond pas aux deux caractéristiques recherchées.</p>\n      <p>Poursuivez vos recherches dans Cassis.<br>Vous pouvez envoyer une nouvelle photographie dès que vous pensez avoir trouvé le bon profil.</p>",
+          "success": {
+            "title": "✅ SIGNALEMENT CONFIRMÉ",
+            "text": "<p>La personne retrouvée correspond bien au témoignage.</p>\n        <p>Mais est-ce réellement l'homme que vous recherchez depuis le début ?<br>Impossible de l'affirmer.</p>\n        <p>Vous venez néanmoins d'écarter une nouvelle zone d'ombre de votre enquête.</p>"
+          },
+          "abandonPenalty": 720,
+          "abandonButton": "ABANDONNER LA RECHERCHE",
+          "abandonTitle": "VOUS VOULEZ RENONCER ?",
+          "abandonText": "L'Inconnu ne se laissera peut-être pas retrouver aussi facilement.<br>\n      Vous pouvez abandonner ce signalement et poursuivre votre parcours sans rapporter de photographie valide.<br>\n      Mais renoncer à une piste a un prix : <b>+12 MINUTES</b>.<br>Ces 12 minutes de pénalité seront ajoutées au temps total de votre équipe et auront un impact direct sur le classement.",
+          "abandonOk": "ABANDONNER LE SIGNALEMENT — +12 MIN",
+          "abandon": {
+            "title": "PISTE ABANDONNÉE",
+            "text": "<p>Vous avez choisi de mettre fin à vos recherches.</p><p><b>+12 minutes</b> ont été ajoutées à votre temps.</p>\n        <p>Vous ne saurez jamais si la personne décrite dans votre témoignage pouvait réellement être l'Inconnu…</p><p>Votre enquête continue.</p>\n        <p class=\"mission-alert\">ZONE PASSÉE AVEC PÉNALITÉ</p>"
+          }
         }
       ]
     }
@@ -1693,10 +1917,10 @@ window.GAME = {
       ]
     }
   },
-  "version": "2026.12.07-1033",
+  "version": "2026.12.07-1448",
   "answerBook": {
-    "salt": "WA3h5kpOtcVNIMMgBQMYHA==",
-    "iv": "N21hETS4xfXtoRW6",
-    "data": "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"
+    "salt": "lf3Zx/U4jxDvFXeHPpw+hw==",
+    "iv": "ur81knz8Du8MceQH",
+    "data": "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"
   }
 };

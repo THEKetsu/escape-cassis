@@ -9,7 +9,9 @@ window.Sync = (function () {
   const base = rest + 'progress';
   const msgBase = rest + 'messages';
   const liveBase = rest + 'live_screen';
-  const MSG_FIELDS = 'select=id,team,sender,body,step,created_at';
+  const MSG_FIELDS = 'select=id,team,sender,body,step,created_at,image';
+  const MSG_FIELDS_OLD = 'select=id,team,sender,body,step,created_at'; // table messages sans colonne image (supabase.sql pas relancé)
+  const verdictBase = rest + 'verdicts';
 
   function headers(extra) {
     const h = Object.assign({ apikey: cfg.key, 'Content-Type': 'application/json' }, extra);
@@ -151,6 +153,7 @@ window.Sync = (function () {
       request(msgBase + '?id=gt.0', { method: 'DELETE', headers: headers() }),
       // écrans en direct : la table n'existe pas toujours (supabase.sql pas relancé)
       request(liveBase + '?team=not.is.null', { method: 'DELETE', headers: headers() }).catch(() => null),
+      request(verdictBase + '?team=not.is.null', { method: 'DELETE', headers: headers() }).catch(() => null),
     ]);
   }
 
@@ -179,8 +182,12 @@ window.Sync = (function () {
   // Messages postérieurs à afterId, d'une équipe ou de toutes (team omis)
   async function loadMessages(team, afterId) {
     const filter = (team ? `team=eq.${encodeURIComponent(team)}&` : '') + `id=gt.${afterId || 0}`;
-    const res = await request(`${msgBase}?${filter}&order=id.asc&${MSG_FIELDS}`, { headers: headers() });
-    return res.json();
+    try {
+      return await (await request(`${msgBase}?${filter}&order=id.asc&${MSG_FIELDS}`, { headers: headers() })).json();
+    } catch (e) {
+      if (!e.message.includes(' 400')) throw e;
+      return (await request(`${msgBase}?${filter}&order=id.asc&${MSG_FIELDS_OLD}`, { headers: headers() })).json();
+    }
   }
 
   // ---------- écran en direct (table "live_screen") : voir supabase.sql ----------
@@ -201,5 +208,22 @@ window.Sync = (function () {
     return rows[0] ? { html: rows[0].html, updatedAt: Date.parse(rows[0].updated_at) } : null;
   }
 
-  return { enabled, saveLive, loadLive, saveState, loadTeam, loadAll, loadEpoch, loadSession, startGame, loadFinale, launchFinale, newSession, resetAll, deleteAll, sendMessage, sendMessages, loadMessages };
+  // ---------- verdicts du Maître du jeu (table "verdicts") : voir supabase.sql ----------
+
+  function saveVerdict(team, status, step) {
+    return request(verdictBase + '?on_conflict=team', {
+      method: 'POST',
+      headers: headers({ Prefer: 'resolution=merge-duplicates,return=minimal' }),
+      body: JSON.stringify({ team, status, step, updated_at: new Date().toISOString() }),
+    });
+  }
+
+  // Liste de { team, status, step, updatedAt } (une équipe, ou toutes) ; lève une erreur contenant « 404 » si la table n'existe pas
+  async function loadVerdicts(team) {
+    const filter = team ? `?team=eq.${encodeURIComponent(team)}&` : '?';
+    const res = await request(`${verdictBase}${filter}select=team,status,step,updated_at`, { headers: headers() });
+    return (await res.json()).map((r) => ({ team: r.team, status: r.status, step: r.step, updatedAt: r.updated_at }));
+  }
+
+  return { enabled, saveVerdict, loadVerdicts, saveLive, loadLive, saveState, loadTeam, loadAll, loadEpoch, loadSession, startGame, loadFinale, launchFinale, newSession, resetAll, deleteAll, sendMessage, sendMessages, loadMessages };
 })();

@@ -34,3 +34,14 @@
 .msg p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.35; }
 .msg small { display: block; font-size: 11px; margin-top: 3px; }
 .msg.me small { color: rgba(255, 255, 255, .75); text-align: right; }
+
+/* photos envoyées par les équipes */
+.msg .msg-img { display: block; max-width: 100%; max-height: 220px; border-radius: 12px; margin-bottom: 6px; cursor: zoom-in; }
+.photo-overlay { display: grid; place-items: center; cursor: zoom-out; }
+.photo-overlay img { max-width: 94vw; max-height: 92vh; border-radius: 18px; background: #fff; }
+
+/* verdict du Maître du jeu */
+.verdict-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+.verdict-bar button { padding: 5px 11px; font-weight: 600; }
+.verdict-bar .verdict-ok { background: rgba(34, 160, 107, .16); color: #137a4e; }
+.verdict-bar .verdict-ko { background: rgba(180, 35, 24, .12); color: var(--red); }

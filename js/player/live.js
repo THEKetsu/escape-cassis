@@ -15,6 +15,7 @@
   function snapshot() {
     const clone = document.body.cloneNode(true);
     clone.querySelectorAll('script, iframe, video, audio').forEach((n) => n.remove());
+    clone.querySelectorAll('img[src^="data:"]').forEach((n) => n.removeAttribute('src')); // photos du chat : trop lourdes
     const live = document.body.querySelectorAll('input, textarea, select');
     const copy = clone.querySelectorAll('input, textarea, select');
     live.forEach((el, i) => {

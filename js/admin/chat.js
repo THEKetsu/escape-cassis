@@ -81,6 +81,9 @@
       document.body.appendChild(panel);
       panel.addEventListener('click', (e) => {
         if (e.target.closest('[data-close]')) closeChat();
+        if (e.target.classList.contains('msg-img')) A.showPhoto(e.target.src);
+        const v = e.target.closest('[data-action="verdict"]');
+        if (v) A.setVerdict(v.dataset.team, v.dataset.status);
       });
       panel.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -117,13 +120,13 @@
     panel.querySelector('h2').textContent = `💬 ${(info.st && info.st.teamName) || info.team.name || chatTeam}`;
     const playing = info.step && !info.st.finishedAt;
     panel.querySelector('.chat-where').innerHTML = playing
-      ? `En ce moment : ${esc(info.step.zoneName)} · ${esc(info.step.title || '')}${A.book ? `<br>🔑 ${A.stepSolution(info.step)}` : ''}`
+      ? `En ce moment : ${esc(info.step.zoneName)} · ${esc(info.step.title || '')}${A.book ? `<br>🔑 ${A.stepSolution(info.step)}` : ''}${A.verdictHtml(info)}`
       : STATUS[info.status][1];
     const box = panel.querySelector('.chat-list');
     const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
     box.innerHTML = (A.msgs[chatTeam] || []).map((m) => `
       <div class="msg ${m.sender === 'admin' ? 'me' : ''}">
-        <p>${esc(m.body)}</p>
+        ${m.image ? `<img class="msg-img" src="${esc(m.image)}" alt="Photo envoyée par l'équipe">` : ''}<p>${esc(m.body)}</p>
         <small>${new Date(m.created_at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}${m.step ? ' · 📍 ' + esc(m.step) : ''}</small>
       </div>`).join('') || '<p class="muted">Aucun message. Vous pouvez écrire à l\'équipe la première.</p>';
     if (atBottom || !box.dataset.ready) box.scrollTop = box.scrollHeight;

@@ -32,6 +32,13 @@
         if (!zone) errors.push(`Équipe ${t} : zone ${z} inexistante`);
         else if (!zone[v] || !zone[v].length) errors.push(`Équipe ${t} : zone ${z} n'a pas de variante ${v}`);
       });
+      // zone avec notFirstNorLast (ex. le Maître du jeu) : jamais en première ni en dernière position du circuit
+      team.circuit.forEach((z, i) => {
+        const zone = game.zones[String(z)];
+        if (zone && zone.notFirstNorLast && (i === 0 || i === team.circuit.length - 1)) {
+          errors.push(`Équipe ${t} : la zone ${z} ne peut pas être ${i === 0 ? 'la première' : 'la dernière'} de son circuit`);
+        }
+      });
       const missing = zoneIds.filter((z) => !seen.has(z));
       if (missing.length) warnings.push(`Équipe ${t} ne visite pas la/les zone(s) ${missing.join(', ')}`);
     });
