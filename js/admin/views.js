@@ -95,10 +95,40 @@
   }
   A.gameStatus = gameStatus;
 
+  // Met à jour le DOM existant au lieu de le recréer : pas de scintillement ni de saut de défilement au rafraîchissement,
+  // les animations en cours (point « en direct », pastille de chat) ne repartent pas de zéro.
+  function syncAttributes(from, to) {
+    [...from.attributes].forEach((a) => { if (!to.hasAttribute(a.name)) from.removeAttribute(a.name); });
+    [...to.attributes].forEach((a) => { if (from.getAttribute(a.name) !== a.value) from.setAttribute(a.name, a.value); });
+  }
+
+  function morphChildren(from, to) {
+    const olds = [...from.childNodes];
+    const news = [...to.childNodes];
+    news.forEach((nw, i) => {
+      const old = olds[i];
+      if (nw.nodeType === 1 && nw.id === 'map-tiles') { // fonds de carte : créés une fois par niveau de zoom (map.js)
+        const tiles = A.tiles();
+        if (old !== tiles) old ? old.replaceWith(tiles) : from.appendChild(tiles);
+        return;
+      }
+      if (!old) return from.appendChild(nw);
+      const sameKind = old.nodeType === nw.nodeType && old.nodeName === nw.nodeName && !(old.classList && old.classList.contains('map-tiles'));
+      if (!sameKind) return old.replaceWith(nw);
+      if (nw.nodeType !== 1) {
+        if (old.nodeValue !== nw.nodeValue) old.nodeValue = nw.nodeValue;
+        return;
+      }
+      syncAttributes(old, nw);
+      morphChildren(old, nw);
+    });
+    for (let i = olds.length - 1; i >= news.length; i--) olds[i].remove();
+  }
+
   function render() {
     const infos = teamIds.map(A.teamInfo);
     const count = (s) => infos.filter((i) => i.status === s).length;
-    $root.innerHTML = `
+    const html = `
       <header class="bar glass">
         <div class="title">
           <h1>${esc(GAME.title)}</h1>
@@ -116,7 +146,7 @@
           <button data-action="wipe" class="danger">🏁 Terminer la partie</button>
         </div>
       </header>
-      <div id="warn"></div>
+      <div id="warn">${A.leaked ? '<p class="leak">🚨 contenu.js est en ligne : les réponses sont lisibles par tous. Supprimez-le du dépôt GitHub !</p>' : ''}</div>
       ${A.checksHtml(infos)}
       <section class="kpis">
         <div><span class="kpi-icon blue">🏃</span><b>${count('playing') + count('stuck') + count('offline')}</b><small>en jeu</small></div>
@@ -141,8 +171,9 @@
       <footer>
         <span>Code organisation pour débloquer une équipe : ${A.book && A.book.masterCode ? `<b>${esc(A.book.masterCode)}</b>` : 'voir 🔑 Réponses'}</span>
       </footer>`;
-    const slot = document.getElementById('map-tiles');
-    if (slot) slot.replaceWith(A.tiles());
+    const next = document.createElement('template');
+    next.innerHTML = html;
+    morphChildren($root, next.content);
     document.title = (A.unreadTotal() ? `(${A.unreadTotal()}) ` : '') + A.baseTitle;
     A.checkLeak();
   }
