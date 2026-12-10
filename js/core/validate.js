@@ -134,5 +134,12 @@
     return result;
   }
 
-  return { validate, simulate };
+  // Limites d'occupation d'une zone : `capacite` équipes en même temps (2 par défaut), et `variantesLibres`
+  // si les équipes peuvent y avoir la même variante (ex. le Bar de la Marine, où attend le maître du jeu).
+  function zoneLimits(game, zoneId) {
+    const zone = (game.zones || {})[String(zoneId)] || {};
+    return { max: zone.capacite || 2, distinct: !zone.variantesLibres };
+  }
+
+  return { validate, simulate, zoneLimits };
 });

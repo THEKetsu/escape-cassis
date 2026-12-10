@@ -77,7 +77,7 @@
       .concat({ id: 'final', name: (GAME.final && GAME.final.name) || 'Final' });
     return '<div class="zones">' + zones.map((z) => {
       const here = infos.filter((i) => i.st && i.st.startedAt && !i.st.finishedAt && i.step.zoneId === z.id);
-      return `<div class="zone ${here.length > 2 ? 'crowded' : ''}"><b>${z.id === 'final' ? '🏁' : esc(z.id)} · ${esc(z.name)}</b>
+      return `<div class="zone ${here.length > E.zoneLimits(GAME, z.id).max ? 'crowded' : ''}"><b>${z.id === 'final' ? '🏁' : esc(z.id)} · ${esc(z.name)}</b>
         <div>${here.map((i) => `<span class="tag">${esc(i.t)}${i.step.variant ? ' ' + i.step.variant : ''}</span>`).join('') || '<small>—</small>'}</div></div>`;
     }).join('') + '</div>';
   }

@@ -5,12 +5,13 @@
   const { E, GAME, teamIds } = A;
   const { esc } = window.Util;
 
-  // Conflit : plus de 2 équipes dans la même zone à la même étape, ou deux équipes avec la même variante
+  // Conflit : trop d'équipes (2 par défaut) dans la même zone à la même étape, ou deux équipes avec la même variante
   const conflicts = [];
   E.simulate(GAME).forEach((byZone, slot) => {
     Object.keys(byZone).forEach((z) => {
       const here = byZone[z];
-      if (here.length > 2 || new Set(here.map((h) => h.variant)).size < here.length) conflicts.push({ slot, zone: z, teams: here });
+      const lim = E.zoneLimits(GAME, z);
+      if (here.length > lim.max || (lim.distinct && new Set(here.map((h) => h.variant)).size < here.length)) conflicts.push({ slot, zone: z, teams: here });
     });
   });
   const inConflict = new Set(conflicts.flatMap((c) => c.teams.map((h) => c.slot + ':' + h.team)));

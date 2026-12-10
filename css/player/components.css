@@ -18,6 +18,8 @@
 .card.over-photo { margin-top: -28px; position: relative; }
 .card .text, .card .lead { font-size: 17px; line-height: 1.55; color: var(--text); text-align: left; }
 .card .text p { margin: 0 0 var(--space-sm); }
+/* pas de mot ou de caractère seul (veuf) sur la dernière ligne d'un paragraphe */
+.card .text p, .card .lead, .card h1, .card h2, .card h3 { text-wrap: pretty; }
 .card .text ul { margin: 0 0 var(--space-sm); padding-left: 20px; }
 .interaction { margin-top: var(--space-lg); }
 

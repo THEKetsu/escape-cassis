@@ -89,9 +89,10 @@ test('parcours : ordre des zones et variante de chaque équipe', () => {
 
 test('circuits : au plus 2 équipes par zone, jamais la même variante ensemble', () => {
   E.simulate(loadGame()).forEach((byZone) => {
-    Object.values(byZone).forEach((here) => {
-      assert.ok(here.length <= 2);
-      assert.strictEqual(new Set(here.map((h) => h.variant)).size, here.length);
+    Object.entries(byZone).forEach(([z, here]) => {
+      const lim = E.zoneLimits(loadGame(), z);
+      assert.ok(here.length <= lim.max, `zone ${z} : ${here.length} équipes`);
+      if (lim.distinct) assert.strictEqual(new Set(here.map((h) => h.variant)).size, here.length);
     });
   });
 });
@@ -361,14 +362,14 @@ test('routage : dernière zone de chaque équipe = écran « finale » ; après 
   });
   const next = (t) => { const c = game.teams[t].circuit; const i = c.indexOf(5); return i === c.length - 1 ? 'finale' : c[i + 1]; };
   // table de routage après la Maison de l'Europe
-  assert.deepStrictEqual(Object.keys(game.teams).map(next), ['finale', 6, 6, 6, 6, 'finale', 6]); // 6 = Bar de la Marine
+  assert.deepStrictEqual(Object.keys(game.teams).map(next), ['finale', 2, 6, 1, 6, 'finale', 2]); // 6 = Bar de la Marine
   // dernière zone de chaque équipe
   assert.deepStrictEqual(Object.keys(game.teams).map((t) => game.teams[t].circuit.slice(-1)[0]), [5, 2, 1, 1, 2, 5, 3]);
 });
 
 test('carte du joueur : les lieux se dévoilent au fil des énigmes résolues', () => {
   const game = loadGame();
-  const team = 'E2'; // circuit 1, 3, 4, 5, 6, 2
+  const team = 'E2'; // circuit 1, 3, 6, 4, 5, 2
   const path = E.buildPath(game, team);
   const first = (zone) => path.findIndex((s) => s.zoneId === String(zone));
   const last = (zone) => path.map((s, i) => (s.zoneId === String(zone) ? i : -1)).filter((i) => i >= 0).pop();
@@ -378,8 +379,8 @@ test('carte du joueur : les lieux se dévoilent au fil des énigmes résolues', 
   assert.strictEqual(show({ stepIndex: last(1) }), '1:current'); // dernière énigme pas encore résolue : rien de plus
   assert.strictEqual(show({ stepIndex: last(1), phase: 'success' }), '1:done 3:next'); // résolue : la prochaine destination apparaît
   assert.strictEqual(show({ stepIndex: first(3) }), '1:done 3:current');
-  assert.strictEqual(show({ stepIndex: last(2), phase: 'success' }), '1:done 3:done 4:done 5:done 6:done 2:done final:next'); // dernière zone résolue : la finale
-  assert.strictEqual(show({ stepIndex: path.length - 1, finishedAt: 5, phase: 'done' }), '1:done 3:done 4:done 5:done 6:done 2:done final:done');
+  assert.strictEqual(show({ stepIndex: last(2), phase: 'success' }), '1:done 3:done 6:done 4:done 5:done 2:done final:next'); // dernière zone résolue : la finale
+  assert.strictEqual(show({ stepIndex: path.length - 1, finishedAt: 5, phase: 'done' }), '1:done 3:done 6:done 4:done 5:done 2:done final:done');
 });
 
 test('salle d\'attente : seule l\'organisation donne le départ (jamais de démarrage tout seul avec un serveur)', () => {
@@ -397,7 +398,7 @@ test('zone 5 : la réponse est la destination propre à chaque équipe (zone sui
   const letters = (t) => String(t).replace(/[^A-Z]/g, '').split('').sort().join('');
   const remove = (pool, rm) => { const p = letters(pool).split(''); letters(rm).split('').forEach((c) => p.splice(p.indexOf(c), 1)); return p.join(''); };
   const reserve = (s) => s.text.replace(/<[^>]+>/g, ' ').match(/(?:^|\s)((?:[A-Z] ){9,}[A-Z])(?=\s|$)/)[1];
-  const expected = { E1: 'TERRAIN DE PETANQUE', E2: 'BAR DE LA MARINE', E3: 'BAR DE LA MARINE', E4: 'BAR DE LA MARINE', E5: 'BAR DE LA MARINE', E6: 'TERRAIN DE PETANQUE', E7: 'BAR DE LA MARINE' };
+  const expected = { E1: 'TERRAIN DE PETANQUE', E2: 'PORT DE CASSIS', E3: 'BAR DE LA MARINE', E4: 'PLACE BARAGNON', E5: 'BAR DE LA MARINE', E6: 'TERRAIN DE PETANQUE', E7: 'PORT DE CASSIS' };
   Object.keys(expected).forEach((t) => {
     const variant = game.teams[t].variant[5];
     const zi = 1; // étape qui donne la destination : la réserve de lettres (5A et 5B)
@@ -417,14 +418,24 @@ test('zone 5 : la réponse est la destination propre à chaque équipe (zone sui
     assert.ok(!E.checkAnswer('cassis', ps, salt), t + ' : CASSIS ne doit plus être la réponse');
   });
   assert.ok(E.checkAnswer('le terrain de pétanque', E.buildPath(pub, 'E1').find((s) => s.zoneId === '5' && s.zoneStep === 1), salt));
-  // 2A : « Destination mystère » annonce la finale pour E2 (dernière zone), L'Eau de Cassis pour E7 (zone 4 ensuite)
+  // 2A : « Destination mystère » annonce la finale pour E2 (dernière zone), le Bar de la Marine pour E7 (zone 6 ensuite)
   const mystery = (g, t) => E.buildPath(g, t).find((s) => s.title === 'Destination mystère');
   assert.ok(E.checkAnswer('terrains de pétanque', mystery(pub, 'E2'), salt) && !E.checkAnswer("l'eau de cassis", mystery(pub, 'E2'), salt));
-  assert.ok(E.checkAnswer("l'eau de cassis", mystery(pub, 'E7'), salt) && !E.checkAnswer('pétanque', mystery(pub, 'E7'), salt));
-  // le blason : toute formulation avec une crosse (ou un bâton) ET des poissons
+  const rdv = E.buildPath(pub, 'E7').find((s) => s.title === "Le rendez-vous de l'Inconnu"); // E7 : zone 6 ensuite
+  assert.ok(E.checkAnswer('bar de la marine', rdv, salt) && !E.checkAnswer('pétanque', rdv, salt));
+  // le blason : deux objets à saisir un par un (une crosse ou un bâton, puis un poisson), dans n'importe quel ordre
   const blason = E.buildPath(pub, 'E1').find((s) => s.zoneId === '5' && s.zoneStep === 0);
-  ['1 crosse + 2 poissons', 'Une crosse et deux poissons', '2 poissons et 1 crosse', 'crosse et poissons', 'un bâton et des poissons', 'je vois une crosse, un poisson et un autre poisson'].forEach((v) => assert.ok(E.checkAnswer(v, blason, salt), v));
-  ['une crosse', 'deux poissons', 'trois étoiles', 'un chapeau et des fleurs'].forEach((v) => assert.ok(!E.checkAnswer(v, blason, salt), v));
+  assert.ok(blason.oneByOne);
+  const one = (t, found) => E.groupStep(t, blason, salt, found || []);
+  const crosse = one('crosse');
+  assert.strictEqual(crosse.status, 'new');
+  assert.ok(!crosse.done); // il reste le poisson
+  const fish = one('poissons', crosse.groups);
+  assert.strictEqual(fish.status, 'new');
+  assert.ok(fish.done);
+  assert.ok(one('un bâton').status === 'new' && one('poisson').status === 'new');
+  assert.strictEqual(one('crosse', crosse.groups).status, 'already'); // déjà trouvée : ne compte pas deux fois
+  ['trois étoiles', 'un chapeau'].forEach((v) => assert.strictEqual(one(v).status, 'wrong', v));
   // l'arrivée finale : le code est TOP
   assert.ok(E.checkAnswer('top', E.buildPath(pub, 'E1').find((s) => s.key === 'final-1'), salt));
 });
@@ -452,10 +463,10 @@ test('dernière zone : 1A, 1B, 2B et 3A mènent aux terrains de pétanque pour l
     assert.ok(E.checkAnswer('les terrains de pétanque', s, salt), `${t} zone ${zone} : pétanque refusé`);
     assert.ok(!E.checkAnswer(old, s, salt), `${t} zone ${zone} : l'ancienne destination est encore acceptée`);
   });
-  // les autres équipes gardent leur énigme : E1 en 1A trouve le Bar de la Marine, E2 en 3A L'Eau de Cassis, E6 en 2B Saint-Michel
-  assert.ok(E.checkAnswer('bar de la marine', at(pub, 'E1', 1, 2), salt)); // E1 : la zone 6 suit la zone 1
-  assert.ok(!E.checkAnswer('port de cassis', at(pub, 'E1', 1, 2), salt));
-  assert.ok(E.checkAnswer('eau de cassis', at(pub, 'E2', 3, 3), salt));
+  // les autres équipes gardent leur énigme : E1 en 1A trouve le Bar de la Marine, E2 en 3A le Bar de la Marine, E6 en 2B Saint-Michel
+  assert.ok(E.checkAnswer('port de cassis', at(pub, 'E1', 1, 2), salt)); // E1 : la zone 2 suit la zone 1
+  assert.ok(!E.checkAnswer('bar de la marine', at(pub, 'E1', 1, 2), salt));
+  assert.ok(E.checkAnswer('bar de la marine', at(pub, 'E2', 3, 3), salt)); // E2 : la zone 6 suit la zone 3
   assert.ok(E.checkAnswer('saint michel', at(pub, 'E6', 2, 2), salt));
   assert.notDeepStrictEqual(at(game, 'E2', 3, 2).zip, z);
 });
@@ -511,8 +522,8 @@ test('zone 6 (étape « verdict ») : abandon chiffré, jamais en première ni e
   // aucune réponse à publier pour une étape à verdict : le contrôle ne la réclame pas
   assert.strictEqual(E.validate(game).errors.length, 0);
 
-  // E1 : zone 6 en 2e position ; ses 2 étapes sont dans le parcours, après la zone 1
-  assert.strictEqual(game.teams.E1.circuit.join(), '1,6,2,3,4,5');
+  // E1 : zone 6 en 3e position ; ses 2 étapes sont dans le parcours, après les zones 1 et 2
+  assert.strictEqual(game.teams.E1.circuit.join(), '1,2,6,3,4,5');
   assert.strictEqual(E.validate(game).errors.length, 0);
   const path = E.buildPath(game, 'E1');
   assert.strictEqual(path.filter((s) => s.zoneId === '6').map((s) => s.type).join(), 'info,verdict');
@@ -526,6 +537,12 @@ test('zone 6 (étape « verdict ») : abandon chiffré, jamais en première ni e
   assert.ok(E.validate(game).errors.some((e) => /zone 6 ne peut pas être la première/.test(e)));
   game.teams.E1.circuit = [1, 2, 3, 4, 5, 6];
   assert.ok(E.validate(game).errors.some((e) => /zone 6 ne peut pas être la dernière/.test(e)));
+
+  // dans le jeu, la zone 6 est toujours en 3e ou 4e position, à 4 équipes au plus en même temps
+  const game2 = loadGame();
+  Object.keys(game2.teams).forEach((t) => assert.ok([2, 3].includes(game2.teams[t].circuit.indexOf(6)), t));
+  assert.strictEqual(E.zoneLimits(game2, 6).max, 4);
+  assert.strictEqual(E.zoneLimits(game2, 1).max, 2);
 });
 
 test('notes d\'un parfum : plusieurs notes séparées par une virgule comptent chacune, une seule note par morceau', () => {

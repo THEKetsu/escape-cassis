@@ -10,8 +10,9 @@
     const rows = slots.map((byZone, s) => `<tr><th>Créneau ${s + 1}</th>${zoneIds.map((z) => {
       const here = byZone[z] || [];
       const variants = here.map((h) => h.variant);
-      const clash = variants.length !== new Set(variants).size;
-      const cls = here.length > 2 ? 'bad' : clash ? 'mid' : '';
+      const lim = E.zoneLimits(GAME, z);
+      const clash = lim.distinct && variants.length !== new Set(variants).size;
+      const cls = here.length > lim.max ? 'bad' : clash ? 'mid' : '';
       return `<td class="${cls}">${here.map((h) => `<span class="tag">${esc(h.team)} ${h.variant}</span>`).join('')}</td>`;
     }).join('')}</tr>`).join('');
     return `
