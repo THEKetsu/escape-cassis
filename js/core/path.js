@@ -44,6 +44,9 @@
         // step.first : texte propre aux équipes dont c'est la première zone (ex. « début » plutôt que « fin » du parcours)
         if (step.first && zoneIndex === 0) Object.assign(built, step.first);
         delete built.first;
+        // step.last : texte propre aux équipes dont c'est la dernière zone (« fin du parcours » seulement quand c'est vrai)
+        if (step.last && zoneIndex === team.circuit.length - 1) Object.assign(built, step.last);
+        delete built.last;
         if (built.photo) photo = built.photo; else if (photo) built.photo = photo;
         // {{zone}} : rang de la zone dans le circuit de l'équipe (« Mission 1 », « Mission 2 »…), pas son numéro dans contenu.js
         ['title', 'text'].forEach((f) => { if (typeof built[f] === 'string') built[f] = built[f].split('{{zone}}').join(String(zoneIndex + 1)); });

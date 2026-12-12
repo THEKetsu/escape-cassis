@@ -405,7 +405,7 @@ test('zone 5 : la réponse est la destination propre à chaque équipe (zone sui
     const find = (g) => E.buildPath(g, t).find((s) => s.zoneId === '5' && s.zoneStep === zi);
     const st = find(game);
     assert.ok(st.afterOverride, t + ' : pas de contenu propre à la zone suivante');
-    if (expected[t] === 'BAR DE LA MARINE') { // zone 6 ensuite : l'énigme du rendez-vous de l'Inconnu remplace la réserve de lettres
+    if (expected[t] === 'BAR DE LA MARINE') { // zone 6 ensuite : la réserve de lettres donne BAR DE LA MARINE
       assert.strictEqual(st.afterOverride, '6', t);
       assert.ok(E.checkAnswer('le bar de la marine', find(pub), salt), t + ' : BAR DE LA MARINE refusé');
       assert.ok(!E.checkAnswer('cassis', find(pub), salt), t);
@@ -562,4 +562,42 @@ test('notes d\'un parfum : plusieurs notes séparées par une virgule comptent c
   assert.strictEqual(one('cassis', [0]).status, 'already');
   assert.strictEqual(one('banane, kiwi').status, 'wrong');
   assert.strictEqual(one('banane, cassis').items.length, 1);
+});
+
+test('Bar de la Marine : même mécanique que les autres routes (César, zip, réserve de lettres), textes selon la position de la zone', () => {
+  const game = loadGame();
+  const pub = E.publish(game);
+  const salt = game.settings.salt;
+  const decode = (text, key) => text.replace(/[A-Z]/g, (c) => String.fromCharCode(((c.charCodeAt(0) - 65 - key + 26) % 26) + 65));
+  const cipher = (s) => s.text.replace(/<[^>]+>/g, '|').split('|').find((x) => /^[A-Z ]{12,}$/.test(x.trim())).trim();
+  const at = (g, t, zone, i) => E.buildPath(g, t).find((s) => s.zoneId === String(zone) && s.zoneStep === i);
+  // E6 : zone 1A (clé 12) puis le Bar ; E4 : zone 3A puis le Bar, le zip lit BAR DE LA MARINE
+  assert.strictEqual(decode(cipher(at(game, 'E6', 1, 2)), 12), 'BAR DE LA MARINE');
+  assert.ok(E.checkAnswer('le bar de la marine', at(pub, 'E6', 1, 2), salt));
+  const z = at(game, 'E4', 3, 2).zip;
+  const sols = E.zipSolve(z, 3);
+  assert.ok(sols.length >= 1);
+  assert.strictEqual(E.zipLetters(z, sols[0]), 'BARDELAMARINE');
+  assert.ok(E.checkAnswer('bar de la marine', at(pub, 'E4', 3, 3), salt));
+  // E3 / E5 : réserve de lettres de la zone 5, une fois CROSSE POISSON POISSON retirés il reste BAR DE LA MARINE
+  ['E3', 'E5'].forEach((t) => {
+    const st = at(game, t, 5, 1);
+    const letters = (x) => String(x).replace(/[^A-Z]/g, '').split('').sort().join('');
+    const reserve = st.text.replace(/<[^>]+>/g, ' ').match(/(?:^|\s)((?:[A-Z] ){9,}[A-Z])(?=\s|$)/)[1];
+    const left = letters(reserve).split('');
+    letters('CROSSE POISSON POISSON').split('').forEach((c) => left.splice(left.indexOf(c), 1));
+    assert.strictEqual(left.join(''), letters('BAR DE LA MARINE'), t);
+    assert.ok(E.checkAnswer('bar de la marine', at(pub, t, 5, 1), salt), t);
+  });
+  // texte de la zone 5 : « fin du parcours » seulement pour la dernière zone, « commence ici » pour la première
+  assert.ok(/fin de votre parcours/.test(at(game, 'E1', 5, 0).text)); // E1 finit en zone 5
+  assert.ok(!/fin de votre parcours|fin approche/.test(at(game, 'E3', 5, 0).text)); // E3 : 3e zone
+  assert.ok(/commence ici/.test(at(game, 'E7', 5, 0).text) && /Maison de l'Europe/.test(at(game, 'E7', 5, 0).text));
+  // zone 4 : l'équipe qui commence là (E6) est accueillie dans la boutique
+  assert.ok(/commence dans la boutique/.test(at(game, 'E6', 4, 0).text));
+  assert.ok(!/commence dans la boutique/.test(at(game, 'E5', 4, 0).text));
+  // zone 3 : mêmes 3 indices pour l'ordre des repères, variantes A et B
+  const order = (v) => game.zones[3][v][1].hints.join('|');
+  assert.strictEqual(order('A'), order('B'));
+  assert.strictEqual(game.zones[3].A[1].hints.length, 3);
 });

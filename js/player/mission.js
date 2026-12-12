@@ -57,6 +57,8 @@
   function destinationHtml(zone, masque) {
     if (!zone) return '';
     if (masque && zone.badge) return `<div class="destination"><b>${esc(zone.badge)}</b></div>`;
+    // nomAnnonce : nom montré aux joueurs à la place du vrai (lieu à trouver, sans donner la réponse aux autres équipes)
+    if (zone.nomAnnonce) return `<div class="destination"><b>${esc(zone.nomAnnonce)}</b></div>`;
     const name = zone.name || '';
     const where = zone.where || '';
     const extra = where && !E.normalize(where).endsWith(E.normalize(name));

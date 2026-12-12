@@ -24,7 +24,7 @@
     const accuracy = pos && pos.acc ? `<span class="pmap-acc" style="${at(pos)};width:${pct(2 * pos.acc / view.metersPerPixel(pos.lat), W)};aspect-ratio:1"></span>` : '';
     const circuit = GAME.teams[state.team].circuit.map(String);
     const pins = zones.map((z) => {
-      const name = z.id === 'final' ? (GAME.final.name || 'Final') : GAME.zones[z.id].name;
+      const name = z.id === 'final' ? (GAME.final.name || 'Final') : (GAME.zones[z.id].nomAnnonce || GAME.zones[z.id].name);
       // rang de la zone dans le circuit de l'équipe, comme dans le bandeau
       return `<div class="pmap-pin ${z.status}" style="${at(z.point)}">
         <b>${z.id === 'final' ? A.icon('flag') : z.status === 'done' ? '✓' : circuit.indexOf(z.id) + 1}</b><small>${esc(name)}</small><i>${LABEL[z.status]}</i></div>`;

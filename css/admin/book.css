@@ -18,3 +18,5 @@
 @media (max-width: 800px) { .book-variants { grid-template-columns: 1fr; } }
 
 footer { margin-top: 32px; display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+.hints-line { margin-top: 4px; font-size: 13px; }
+.hints-line ol { margin: 2px 0 0; padding-left: 20px; }

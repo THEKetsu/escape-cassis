@@ -53,13 +53,24 @@
     return step ? solution(step, step.afterOverride ? `${step.key}~after-${step.afterOverride}` : step.key) : '';
   }
 
+  // Indices disponibles à une étape : numéro, texte et pénalité de chrono (visibles directement, pas repliés)
+  function hintsHtml(hints, step, label) {
+    if (!(hints || []).length) return '';
+    const cost = (n) => { const sec = E.hintPenalty(GAME, step, n); return sec ? ` <small>(+${E.formatDuration(sec)})</small>` : ''; };
+    return `<div class="hints-line"><b>💡 ${label || ''}${hints.length} indice${hints.length > 1 ? 's' : ''}</b><ol>${hints.map((h, n) => `<li>${h}${cost(n)}</li>`).join('')}</ol></div>`;
+  }
+
   function bookHtml() {
     const stepRow = (step, key, i) => `
       <li><span class="step-no">${i + 1}</span><div>
         <div>${TYPE_ICONS[step.type] || ''} <b>${esc((step.title || '').split('{{zone}}').join('N'))}</b>${i === 0 && key.startsWith('z') ? ' <small>(mène à la zone)</small>' : ''}</div>
         <div class="answer-line">${solution(step, key)}</div>
-        ${Object.keys(step.after || {}).map((k) => `<div class="answer-line">si la zone suivante est ${k === 'final' ? 'la finale' : 'la zone ' + esc(k)} : ${solution(Object.assign({}, step, step.after[k]), `${key}~after-${k}`)}</div>`).join('')}
-        ${(step.hints || []).length ? `<details><summary>${step.hints.length} indice(s)</summary><ol>${step.hints.map((h) => `<li>${h}</li>`).join('')}</ol></details>` : ''}
+        ${hintsHtml(step.hints, step)}
+        ${Object.keys(step.after || {}).map((k) => {
+          const alt = Object.assign({}, step, step.after[k]);
+          const where = k === 'final' ? 'la finale' : 'la zone ' + esc(k);
+          return `<div class="answer-line">si la zone suivante est ${where} : ${solution(alt, `${key}~after-${k}`)}</div>${step.after[k].hints ? hintsHtml(step.after[k].hints, alt, `vers ${where} : `) : ''}`;
+        }).join('')}
       </div></li>`;
     const zones = Object.keys(GAME.zones).map((z) => {
       const zone = GAME.zones[z];
