@@ -7,7 +7,8 @@
   function load() {
     try {
       const s = JSON.parse(localStorage.getItem(STORE));
-      return s && GAME.teams[s.team] ? s : null;
+      // champs absents (progression écrite par une version plus ancienne) : valeurs par défaut d'une nouvelle partie
+      return s && GAME.teams[s.team] ? Object.assign(newState(s.team), s) : null;
     } catch (e) {
       return null;
     }
