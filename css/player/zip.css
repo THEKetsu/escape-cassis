@@ -1,14 +1,19 @@
 /* Étape zip : plateau tactile, murs, chemin tracé */
 .zip-board {
-  position: relative; display: grid; grid-template-columns: repeat(var(--n), 1fr);
-  aspect-ratio: 1; width: 100%; max-width: 520px; margin: 4px auto 10px;
-  background: #fff; border: 2px solid var(--ink); border-radius: 12px; overflow: hidden;
+  /* minmax(0, 1fr) dans les deux sens : toutes les cases ont la même taille, quel que soit leur contenu */
+  position: relative; isolation: isolate; display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr)); grid-template-rows: repeat(var(--n), minmax(0, 1fr));
+  gap: 1px; aspect-ratio: 1; width: 100%; max-width: 520px; margin: 4px auto 10px;
+  /* le fond, visible entre les cases (gap), dessine un quadrillage d'1 px régulier */
+  background: var(--line); border: 2px solid var(--ink); border-radius: 12px; overflow: hidden;
   touch-action: none; user-select: none; -webkit-user-select: none;
 }
 .zc {
-  position: relative; z-index: 2; display: grid; place-items: center;
-  border: 1px solid var(--line); font-size: clamp(15px, 5.2vw, 24px); color: var(--ink);
+  /* pas de z-index ici : le fond de la case passe sous le tracé, son contenu (lettre, pictogramme) au-dessus */
+  display: grid; place-items: center; min-width: 0; min-height: 0; overflow: hidden;
+  background: #fff; font-size: clamp(15px, 5.2vw, 24px); line-height: 1; color: var(--ink);
 }
+.zc > * { position: relative; z-index: 3; }
 .zc b { font-weight: 800; }
 .zc svg, .zip-legend svg { width: 80%; height: 80%; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .zc svg .f, .zip-legend svg .f { fill: color-mix(in srgb, var(--zone) 30%, #fff); }
@@ -23,13 +28,13 @@
 .zip-legend svg { width: 26px; height: 26px; }
 .zc.mark { background: color-mix(in srgb, var(--zone) 10%, #fff); }
 .zc.start { box-shadow: inset 0 0 0 3px var(--zone); }
-.zip-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.zip-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; overflow: visible; }
+/* tracé plein (sans transparence, donc sans zones plus foncées aux virages), sous les lettres qui restent lisibles */
 .zip-lines polyline {
-  fill: none; stroke: var(--zone); stroke-opacity: .55; stroke-width: .5;
+  fill: none; stroke: color-mix(in srgb, var(--sea) 45%, #fff); stroke-width: .42;
   stroke-linecap: round; stroke-linejoin: round;
 }
 .zip-walls line { stroke: var(--ink); stroke-width: .1; stroke-linecap: round; }
-.zip-lines { z-index: 3; }
 .zip-info { display: flex; justify-content: space-between; gap: 10px; margin: 0 0 6px; font-weight: 700; font-size: 15px; }
 .zip-letters b { letter-spacing: .15em; font-size: 17px; }
 .zip-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
