@@ -2123,11 +2123,11 @@ window.GAME = {
           "abandonPenalty": 720,
           "abandonButton": "ABANDONNER LA RECHERCHE",
           "abandonTitle": "VOUS VOULEZ RENONCER ?",
-          "abandonText": "L'Inconnu ne se laissera peut-être pas retrouver aussi facilement.<br>\n      Vous pouvez abandonner ce signalement et poursuivre votre parcours sans rapporter de photographie valide.<br>\n      Mais renoncer à une piste a un prix : <b>+12 MINUTES</b>.<br>Ces 12 minutes de pénalité seront ajoutées au temps total de votre équipe et auront un impact direct sur le classement.",
-          "abandonOk": "ABANDONNER LE SIGNALEMENT — +12 MIN",
+          "abandonText": "L'Inconnu ne se laissera peut-être pas retrouver aussi facilement.<br>\n      Vous pouvez abandonner ce signalement et poursuivre votre parcours sans rapporter de photographie valide.<br>\n      Mais renoncer à une piste a un prix : une <b>pénalité</b> sera ajoutée au temps total de votre équipe et aura un impact direct sur le classement.",
+          "abandonOk": "ABANDONNER LE SIGNALEMENT",
           "abandon": {
             "title": "PISTE ABANDONNÉE",
-            "text": "<p>Vous avez choisi de mettre fin à vos recherches.</p><p><b>+12 minutes</b> ont été ajoutées à votre temps.</p>\n        <p>Vous ne saurez jamais si la personne décrite dans votre témoignage pouvait réellement être l'Inconnu…</p><p>Votre enquête continue.</p>\n        <p class=\"mission-alert\">ZONE PASSÉE AVEC PÉNALITÉ</p>"
+            "text": "<p>Vous avez choisi de mettre fin à vos recherches.</p><p>Une <b>pénalité</b> a été ajoutée à votre temps.</p>\n        <p>Vous ne saurez jamais si la personne décrite dans votre témoignage pouvait réellement être l'Inconnu…</p><p>Votre enquête continue.</p>\n        <p class=\"mission-alert\">ZONE PASSÉE AVEC PÉNALITÉ</p>"
           }
         }
       ],
@@ -2151,11 +2151,11 @@ window.GAME = {
           "abandonPenalty": 720,
           "abandonButton": "ABANDONNER LA RECHERCHE",
           "abandonTitle": "VOUS VOULEZ RENONCER ?",
-          "abandonText": "L'Inconnu ne se laissera peut-être pas retrouver aussi facilement.<br>\n      Vous pouvez abandonner ce signalement et poursuivre votre parcours sans rapporter de photographie valide.<br>\n      Mais renoncer à une piste a un prix : <b>+12 MINUTES</b>.<br>Ces 12 minutes de pénalité seront ajoutées au temps total de votre équipe et auront un impact direct sur le classement.",
-          "abandonOk": "ABANDONNER LE SIGNALEMENT — +12 MIN",
+          "abandonText": "L'Inconnu ne se laissera peut-être pas retrouver aussi facilement.<br>\n      Vous pouvez abandonner ce signalement et poursuivre votre parcours sans rapporter de photographie valide.<br>\n      Mais renoncer à une piste a un prix : une <b>pénalité</b> sera ajoutée au temps total de votre équipe et aura un impact direct sur le classement.",
+          "abandonOk": "ABANDONNER LE SIGNALEMENT",
           "abandon": {
             "title": "PISTE ABANDONNÉE",
-            "text": "<p>Vous avez choisi de mettre fin à vos recherches.</p><p><b>+12 minutes</b> ont été ajoutées à votre temps.</p>\n        <p>Vous ne saurez jamais si la personne décrite dans votre témoignage pouvait réellement être l'Inconnu…</p><p>Votre enquête continue.</p>\n        <p class=\"mission-alert\">ZONE PASSÉE AVEC PÉNALITÉ</p>"
+            "text": "<p>Vous avez choisi de mettre fin à vos recherches.</p><p>Une <b>pénalité</b> a été ajoutée à votre temps.</p>\n        <p>Vous ne saurez jamais si la personne décrite dans votre témoignage pouvait réellement être l'Inconnu…</p><p>Votre enquête continue.</p>\n        <p class=\"mission-alert\">ZONE PASSÉE AVEC PÉNALITÉ</p>"
           }
         }
       ]
