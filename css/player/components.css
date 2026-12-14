@@ -131,10 +131,10 @@
 .review-box header, .pmap-card header { color: var(--navy); }
 .review-note, .pmap-hint { color: var(--muted); }
 .prelude > .link, .lobby .link { color: var(--muted); }
-.mission-alert, .notice, .lobby-note, .env-item.keep, .board-row.me { background: var(--pink-faint); box-shadow: none; }
+.mission-alert, .notice, .lobby-note, .env-item.keep { background: var(--pink-faint); box-shadow: none; }
 .mission-rules li::before { background: var(--navy); }
 .progress-bar i { background: var(--coral); }
-.tiles div, .mission-rules li, .lobby-teams li, .board-row, .score div, .badge, .env-item { background: var(--bg); }
+.tiles div, .mission-rules li, .lobby-teams li, .score div, .badge, .env-item { background: var(--bg); }
 .badge.on { background: var(--pink-faint); box-shadow: inset 0 0 0 2px var(--coral); }
 .hero-art { display: none; }
 .team-badge { margin-top: 0; }

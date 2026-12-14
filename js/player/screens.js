@@ -2,7 +2,7 @@
 (function () {
   const A = window.EscapePlayer;
   if (!A) return;
-  const { E, Sync, GAME, S, $app, FINAL_COLOR, leaderboard, LIVE, TAKEOVER_MS } = A;
+  const { E, Sync, GAME, S, $app, FINAL_COLOR, LIVE, TAKEOVER_MS } = A;
   const esc = window.Util.esc;
 
   // Gabarit : {{equipe}} devient le nom de l'équipe dans le jeu (« Équipe 1 »), {{numero}} son numéro (enveloppes nominatives)
@@ -96,7 +96,6 @@
             <button class="pill icon" data-action="map" aria-label="Carte">${A.ICON_MAP}</button>
             <button class="pill icon" data-action="textsize" aria-label="Taille du texte">Aa</button>
             ${Sync.enabled ? A.chatButton() : ''}
-            ${leaderboard ? `<button class="pill icon" data-action="board" aria-label="Classement">${A.ICON_BOARD}</button>` : ''}
           </div>
         </div>
         <ol class="trail">${trail}</ol>
@@ -173,7 +172,7 @@
             <div><span>${A.icon('puzzle')}</span><b>Énigmes</b><small>une à la fois, sur place</small></div>
             <div><span>${A.icon('bulb')}</span><b>Indices</b><small>${hintCosts ? '+' + hintCosts : 'disponibles'}</small></div>
             <div><span>${A.icon('medal')}</span><b>Badges</b><small>vitesse, sans faute…</small></div>
-            <div><span>${A.icon('trophy')}</span><b>Classement</b><small>temps + pénalités</small></div>
+            <div><span>${A.icon('trophy')}</span><b>Chrono</b><small>temps + pénalités</small></div>
           </div>
         </details>
         <label class="field">Nom de votre équipe

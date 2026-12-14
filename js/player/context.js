@@ -30,7 +30,6 @@
     AVATARS: ['🐬', '🦀', '🐙', '🐚', '⛵', '🐟', '🦑', '🌊', '🐠', '⚓'],
     // emojis proposés à l'accueil (l'équipe choisit le sien en même temps que son nom)
     EMOJIS: ['🐬', '🦀', '🐙', '🐚', '⛵', '🐟', '🦑', '🐠', '⚓', '🌊', '☀️', '🍋', '🫒', '🍷', '🌿', '🦩', '🐢', '🧭', '🗝️', '🦊', '🐝', '🦁', '🚀', '🔥'],
-    leaderboard: Sync.enabled && S.showLeaderboard !== false,
     LIVE: !!S.liveLocation && Sync.enabled && !!navigator.geolocation,
 
     // état partagé, réassigné par les autres fichiers
