@@ -182,7 +182,7 @@
 
   function validate() {
     const step = current();
-    if (!step || Date.now() < A.cooldownUntil) return;
+    if (!step || A.coolingDown()) return;
     const res = E.zipCheck(step.zip, cells);
     if (!res.ok) {
       const first = cells.length ? '' : NAMES[step.zip.marks[0].icon];
