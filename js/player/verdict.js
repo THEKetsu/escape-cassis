@@ -28,8 +28,8 @@
     const pen = penaltyOf(step);
     const ok = await A.ask({
       icon: A.icon('bulb'), title: step.abandonTitle || 'PASSER CETTE ÉPREUVE',
-      text: A.tpl(step.abandonText || `Vous mettez fin à la recherche et poursuivez votre parcours.<br>Pénalité : <b>+${A.minutes(pen)}</b>.`),
-      ok: step.abandonOk || `ABANDONNER LA MISSION — +${A.minutes(pen)}`, cancel: 'POURSUIVRE LA RECHERCHE',
+      text: A.tpl(step.abandonText || `Vous mettez fin à la recherche et poursuivez votre parcours.<br>Une <b>pénalité</b> sera ajoutée à votre temps.`),
+      ok: step.abandonOk || 'ABANDONNER LA MISSION', cancel: 'POURSUIVRE LA RECHERCHE',
     });
     if (!ok || A.current().key !== step.key || A.state.phase !== 'step') return;
     A.state.skips++;
