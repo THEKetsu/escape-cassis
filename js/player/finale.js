@@ -163,7 +163,7 @@
   }
 
   function submitFinale(value) {
-    if (!String(value).trim() || Date.now() < A.cooldownUntil) return;
+    if (!String(value).trim() || A.coolingDown()) return;
     if (E.checkAnswer(value, F, SALT)) {
       A.state.finaleStep = 2;
       A.state.finaleAnswer = String(value).trim().replace(/\s+/g, ' ').toUpperCase().slice(0, 40);

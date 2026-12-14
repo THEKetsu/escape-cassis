@@ -59,6 +59,14 @@
     if (kind === 'bad') restartAnimation(el, 'shake');
   }
 
+  // Pause de 2 s après une mauvaise réponse : une saisie pendant ce temps n'est pas vérifiée, on le dit au lieu de rester muet
+  // (sinon « ACCÈS REFUSÉ » reste affiché et l'équipe croit que sa bonne réponse est refusée)
+  function coolingDown() {
+    if (Date.now() >= A.cooldownUntil) return false;
+    feedback('Patientez 2 secondes avant de réessayer.');
+    return true;
+  }
+
   // Mauvaise réponse : toujours « ❌ ACCÈS REFUSÉ », puis l'aide propre à l'énigme (step.wrong) ou le message commun
   function refusedHtml(wrong) {
     return '<b>ACCÈS REFUSÉ</b><br>' + (wrong || 'Votre réponse ne permet pas encore de poursuivre.<br>Observez de nouveau et réessayez.');
@@ -160,7 +168,7 @@
   }
 
   Object.assign(A, {
-    teamName, avatar, current, minutes, zoneColor, setTheme, vibrate, imagesHtml, feedback, refusedHtml,
+    teamName, avatar, current, minutes, zoneColor, setTheme, vibrate, imagesHtml, feedback, coolingDown, refusedHtml,
     restartAnimation, preloadImages, sheet, ask, toast, confetti,
   });
 })();

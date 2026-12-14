@@ -19,7 +19,7 @@
 
   function submit(value, el) {
     const step = A.current();
-    if (!String(value).trim() || Date.now() < A.cooldownUntil) return;
+    if (!String(value).trim() || A.coolingDown()) return;
     if (step.oneByOne) return submitOne(step, value);
     if (E.checkAnswer(value, step, SALT)) return solve(step, false);
     wrongAnswer(el);
