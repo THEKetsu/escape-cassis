@@ -1754,7 +1754,6 @@ window.GAME = {
           },
           "wrong": "Ne cherchez pas une inscription.<br>Regardez directement les symboles représentés sur les armoiries.<br>Réessayez.",
           "hints": [
-            "Vous devez identifier trois éléments.",
             "Deux d'entre eux sont identiques.",
             "L'un des éléments est le bâton recourbé que porte un évêque. Les deux autres vivent dans la mer."
           ],
@@ -1932,7 +1931,6 @@ window.GAME = {
           "oneByOne": true,
           "wrong": "Regardez les symboles représentés au-dessus de l'entrée.<br>Deux sont identiques.",
           "hints": [
-            "Vous devez identifier trois éléments.",
             "Deux d'entre eux sont identiques.",
             "L'un des éléments est le bâton recourbé que porte un évêque. Les deux autres vivent dans la mer."
           ],
