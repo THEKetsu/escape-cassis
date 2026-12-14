@@ -5,7 +5,7 @@
   const { E, Sync, GAME, STATUS, teamIds } = A;
   const { esc } = window.Util;
 
-  const CHAT_MS = 5000;
+  const CHAT_MS = 3000;
   const READ_KEY = 'admin:lu:' + GAME.id;
   let msgLastId = 0;
   let msgLoaded = false;

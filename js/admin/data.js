@@ -4,7 +4,10 @@
   if (!A) return;
   const { E, Sync, GAME, S, paths, OFFLINE_MS } = A;
 
+  let refreshing = false; // une lecture lente ne doit pas se superposer à la suivante
   async function refresh() {
+    if (refreshing) return;
+    refreshing = true;
     try {
       try { A.session = await Sync.loadSession(); } catch (e) { /* lu au prochain tour */ }
       try { A.finale = await Sync.loadFinale(); } catch (e) { /* lu au prochain tour */ }
@@ -16,6 +19,8 @@
       A.fetchError = null;
     } catch (e) {
       A.fetchError = e.message;
+    } finally {
+      refreshing = false;
     }
     A.render();
     A.renderPanel(); // position de l'équipe affichée en tête de conversation

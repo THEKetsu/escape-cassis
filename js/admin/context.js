@@ -1,5 +1,5 @@
 /*
- * Dashboard organisation : lit la table Supabase toutes les 10 s.
+ * Dashboard organisation : lit la table Supabase toutes les 3 s.
  * Le code d'accès est une simple barrière : les données (progression) ne sont pas sensibles.
  *
  * context.js crée l'espace de noms window.EscapeAdmin (A) partagé par les autres fichiers de js/admin/ :
@@ -21,7 +21,7 @@
     SALT: S.salt || GAME.id,
     CODE_KEY: 'admin:code:' + GAME.id,
     $root: document.getElementById('admin'),
-    REFRESH_MS: 10000,
+    REFRESH_MS: 3000,
     OFFLINE_MS: 90000,
     baseTitle: document.title,
     teamIds,

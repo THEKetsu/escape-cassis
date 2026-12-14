@@ -5,8 +5,8 @@
   const { E, Sync, STORE } = A;
   const esc = window.Util.esc;
 
-  const CHAT_MS = 6000;      // vérification des nouveaux messages, fenêtre fermée
-  const CHAT_OPEN_MS = 3000; // fenêtre ouverte
+  const CHAT_MS = 3000;      // vérification des nouveaux messages, fenêtre fermée
+  const CHAT_OPEN_MS = 2000; // fenêtre ouverte
   let chat = { team: null, msgs: [], lastId: 0, loaded: false };
   let chatSheet = null;
   let chatTimer = null;
