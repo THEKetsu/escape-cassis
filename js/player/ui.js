@@ -92,21 +92,30 @@
       m.classList.add('closing');
       setTimeout(() => m.remove(), 180);
     };
+    // un double appui sur le bouton qui ouvre la fenêtre retombe sur le fond : ce 2e appui ne doit pas la refermer aussitôt
+    const openedAt = Date.now();
+    const fresh = () => Date.now() - openedAt < 500;
     m.addEventListener('click', (e) => {
+      if (e.target === m && fresh()) return;
       if (e.target === m || e.target.closest('[data-close]')) return close();
       if (onClick) onClick(e, close);
     });
     document.body.appendChild(m);
-    return { el: m, close };
+    return { el: m, close, fresh };
   }
 
-  // Remplace confirm() / prompt() : renvoie true / le texte saisi, ou null si annulé
+  // Remplace confirm() / prompt() : renvoie true / le texte saisi, ou null si annulé.
+  // Une seule question à la fois : un double appui sur « Indice » n'ouvre pas deux fenêtres (et ne compte pas deux pénalités).
+  let asking = false;
   function ask(opts) {
+    if (asking) return Promise.resolve(null);
+    asking = true;
     return new Promise((resolve) => {
       let done = false;
       const finish = (value, close) => {
         if (done) return;
         done = true;
+        asking = false;
         close();
         resolve(value);
       };
@@ -130,7 +139,7 @@
         input.addEventListener('keydown', (e) => { if (e.key === 'Enter') finish(input.value, s.close); });
       }
       // fermeture par clic sur le fond = annulation
-      s.el.addEventListener('click', (e) => { if (e.target === s.el) finish(null, () => {}); });
+      s.el.addEventListener('click', (e) => { if (e.target === s.el && !s.fresh()) finish(null, () => {}); });
     });
   }
 

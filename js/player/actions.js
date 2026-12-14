@@ -116,7 +116,7 @@
     const before = E.earnedBadges(state, A.path).map((b) => b.id);
     state.log.push({
       key: step.key, type: step.type, zone: step.zoneId, zoneName: step.zoneName, title: step.title || '',
-      at: now, sec: Math.round((now - state.stepStartedAt) / 1000),
+      at: now, sec: Math.max(0, Math.round((now - state.stepStartedAt) / 1000)), // ≥ 0 même si l'heure du téléphone recule
       hints: state.hints[step.key] || 0, wrong: state.wrongOnStep || 0, skipped,
     });
     state.wrongOnStep = 0;
