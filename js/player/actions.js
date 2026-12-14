@@ -318,7 +318,6 @@
       case 'hint': showHint(); break;
       case 'master': masterCode(); break;
       case 'gps': checkGps(step); break;
-      case 'board': A.showBoard(); break;
       case 'chat': A.showChat(); break;
       case 'next': next(); break;
       case 'briefing-next': nextBriefing(); break;

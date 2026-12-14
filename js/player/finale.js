@@ -6,7 +6,7 @@
 (function () {
   const A = window.EscapePlayer;
   if (!A) return;
-  const { E, Sync, GAME, S, SALT, $app, FINAL_COLOR, leaderboard } = A;
+  const { E, Sync, GAME, S, SALT, $app, FINAL_COLOR } = A;
   const esc = window.Util.esc;
 
   const F = (GAME.final && GAME.final.finale) || null;
@@ -43,7 +43,6 @@
       if (l.skipped) z.skips++;
     });
     return `
-      <p class="lead" id="rank">${leaderboard ? 'Calcul du classement…' : ''}</p>
       <div class="score">
         <div><small>Temps de jeu</small><b>${E.formatDuration(elapsed)}</b></div>
         <div><small>Pénalités</small><b>+${E.formatDuration(state.penalty)}</b></div>
@@ -55,17 +54,7 @@
       <table class="recap">
         <tr><th>Lieu</th><th>Temps</th><th>Indices</th></tr>
         ${zones.map((z) => `<tr><td>${esc(z.name)}${z.skips ? ' *' : ''}</td><td>${E.formatDuration(z.sec)}</td><td>${z.hints}</td></tr>`).join('')}
-      </table>
-      ${leaderboard ? `<button class="btn" data-action="board">${A.icon('trophy')} Voir le classement</button>` : ''}`;
-  }
-
-  function loadRank() {
-    if (!leaderboard) return;
-    A.loadRanking().then((ranked) => {
-      const i = ranked.findIndex((r) => r.team === A.state.team);
-      const el = document.getElementById('rank');
-      if (el && i >= 0) el.innerHTML = `Classement provisoire : <b>${i + 1}${i ? 'e' : 're'}</b> sur ${ranked.length}`;
-    }).catch(() => {});
+      </table>`;
   }
 
   const chatHtml = () => (Sync.enabled ? `<button class="btn chat-wide" data-action="chat">${A.chatButtonContent()} Écrire à l'organisation</button>` : '');
@@ -92,7 +81,6 @@
         ${S.finalMessage ? `<div class="text">${S.finalMessage}</div>` : ''}
         ${chatHtml()}
       </main>`;
-    loadRank();
   }
 
   // Arrivée au point final : on attend que l'organisation lance la mission finale
@@ -110,7 +98,6 @@
         ${chatHtml()}
         <button class="link" data-action="finale-unlock">${A.icon('key')} Lancer la mission finale (code organisation)</button>
       </main>`;
-    loadRank();
     if (Sync.enabled) {
       poll();
       timer = setInterval(poll, POLL_MS);
@@ -173,7 +160,6 @@
         ${resultsHtml()}
         ${chatHtml()}
       </section>`;
-    loadRank();
   }
 
   function submitFinale(value) {

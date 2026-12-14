@@ -8,7 +8,6 @@
   const ARROW = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const BACK = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
   const ICON_MAP = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>';
-  const ICON_BOARD = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 20h8"/></svg>';
   const ICON_CHAT = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"/></svg>';
   const CROSS = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
@@ -102,5 +101,5 @@
     return `<button class="back-btn" data-action="${action}" aria-label="Retour">${BACK}</button>`;
   }
 
-  Object.assign(A, { ZoneBadge, PuzzleHeader, PuzzleCard, PrimaryButton, PhotoChoice, PhotoGrid, AnswerChip, HintCard, SuccessScreen, ErrorScreen, BackButton, ICON_ARROW: ARROW, ICON_MAP, ICON_BOARD, ICON_CHAT, icon });
+  Object.assign(A, { ZoneBadge, PuzzleHeader, PuzzleCard, PrimaryButton, PhotoChoice, PhotoGrid, AnswerChip, HintCard, SuccessScreen, ErrorScreen, BackButton, ICON_ARROW: ARROW, ICON_MAP, ICON_CHAT, icon });
 })();
