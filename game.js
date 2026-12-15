@@ -15,7 +15,7 @@ window.GAME = {
     "showLeaderboard": true,
     "liveLocation": true,
     "tagline": "7 équipes. 6 lieux.\nUne identité à retrouver.",
-    "credits": "Créé par Quentin BENDER & Solène PACE",
+    "credits": "Créé par Solène PACE",
     "start": {
       "photo": "images/visuels/place-baragnon.jpg",
       "text": "<p>Toutes les équipes partent du même point : la <b>Place Baragnon</b>, là où les règles ont été expliquées.</p>"
