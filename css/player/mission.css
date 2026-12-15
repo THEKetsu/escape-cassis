@@ -1,5 +1,6 @@
 /* Jeu : récit et règles avant le départ, lancement, transition « ZONE VALIDÉE », attente et mission finale */
 
+.byline { margin: -6px 0 12px; font-size: 13px; font-style: italic; color: var(--muted); letter-spacing: .02em; }
 .tagline { margin: -4px 0 14px; font-family: var(--display); font-weight: 800; font-size: 17px; color: var(--zone); letter-spacing: .02em; }
 
 /* ---------- récit, règles ---------- */

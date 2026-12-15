@@ -135,6 +135,7 @@
       <main class="card welcome anim">
         <div class="hero">${HERO}</div>
         <h1 class="display">${esc(GAME.title)}</h1>
+        ${S.credits ? `<p class="byline">${esc(S.credits)}</p>` : ''}
         ${S.tagline ? `<p class="tagline">${esc(S.tagline).split('\n').join('<br>')}</p>` : ''}
         <p class="lead">Scannez le <b>QR code de votre équipe</b> pour commencer.</p>
         ${picker}
@@ -163,6 +164,7 @@
         <div class="hero">${S.welcomePhoto ? `<img class="welcome-photo" src="${esc(S.welcomePhoto)}" alt="">` : HERO}<button class="textsize-btn" data-action="textsize" aria-label="Taille du texte">Aa</button></div>
         <div class="team-badge"><span class="avatar big" id="my-avatar">${A.avatar(state.team)}</span>${esc(A.teamName(state.team))}</div>
         <h1 class="display">${esc(GAME.title)}</h1>
+        ${S.credits ? `<p class="byline">${esc(S.credits)}</p>` : ''}
         ${S.tagline ? `<p class="tagline">${esc(S.tagline).split('\n').join('<br>')}</p>` : ''}
         ${resume}
         ${S.intro ? `<div class="text">${S.intro}</div>` : ''}
@@ -183,7 +185,7 @@
         </div>
         ${LIVE ? '<p class="help">Pendant la partie, la position du téléphone est partagée avec l\'organisation pour vous suivre sur sa carte. Acceptez la localisation quand le téléphone la demande.</p>' : ''}
         ${remote && remote.startedAt ? '' : '<button class="btn primary big" data-action="mission">COMMENCER LA MISSION</button>'}
-        <p class="credits">${S.credits ? esc(S.credits) + ' · ' : ''}version ${esc(A.VERSION)} · <button class="link" data-action="reset-phone">réinitialiser</button></p>
+        <p class="credits">version ${esc(A.VERSION)} · <button class="link" data-action="reset-phone">réinitialiser</button></p>
       </main>`;
     if (Sync.enabled && !A.remote) {
       Sync.loadTeam(state.team).then((row) => {
