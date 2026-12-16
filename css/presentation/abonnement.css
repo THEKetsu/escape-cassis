@@ -29,7 +29,9 @@ form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .actions { display: flex; justify-content: space-between; gap: 12px; margin-top: var(--space-lg); }
 
 /* Offres */
-.offers { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); }
+.offers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px var(--space-md); }
+.offer-body em.soft { background: var(--coral); color: var(--navy); }
+.grid .opt { font-weight: 400; color: var(--muted); }
 .offer { cursor: pointer; }
 .offer input { position: absolute; opacity: 0; }
 .offer-body { position: relative; display: flex; flex-direction: column; gap: 6px; height: 100%; border: 2px solid var(--border); border-radius: 22px; padding: 22px 18px 18px; transition: border-color .15s, box-shadow .15s, transform .15s; }
