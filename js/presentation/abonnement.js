@@ -7,8 +7,8 @@
   const STORE = 'escape:abonnement';
   const GAME_URL = 'index.html?jeu'; // ?jeu : sinon index.html renvoie vers la présentation
   const OFFRES = {
-    evenement: { nom: 'Événement', prix: '490 € HT, une journée' },
-    saison: { nom: 'Saison', prix: '190 € HT par mois, engagement 12 mois' },
+    evenement: { nom: 'Événement', prix: '290 € HT, une journée' },
+    saison: { nom: 'Saison', prix: '79 € HT par mois, engagement 12 mois' },
     ville: { nom: 'Ville', prix: 'Sur devis' },
   };
 
