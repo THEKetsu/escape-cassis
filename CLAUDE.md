@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-- Run all tests: `node --test test/engine.test.js test/pages.test.js test/sync.test.js` (Node 22 rejects a bare directory like `test/`). `pages.test.js` checks that every `<script>`/`<link>` in the three HTML pages exists and that every JS file parses; adding a file means adding its tag to the page, and a file not referenced by any page fails the test.
+- Run all tests: `node --test test/engine.test.js test/pages.test.js test/sync.test.js` (Node 22 rejects a bare directory like `test/`). `pages.test.js` checks that every `<script>`/`<link>` in the HTML pages (`index`, `admin`, `outils`, `presentation`, `abonnement`) exists and that every JS file parses; adding a file means adding its tag to the page, and a file not referenced by any page fails the test.
 - Run one test: `node --test --test-name-pattern="normalisation" test/engine.test.js`
 - Several tests load the real `contenu.js` and check its zone ids (e.g. `zones[2].A[0]` answers "Eglise Saint-Michel", circuit of team E6). Editing the demo content can break them.
 - Regenerate the publishable `game.js` from `contenu.js` (validates first, exits 1 on errors): `node outils/publier.js`
@@ -40,4 +40,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 The dashboard CSS (`css/admin/tokens.css`) reuses the player palette (navy, coral, sea blue, Century Gothic, white bordered cards), so keep both interfaces visually aligned.
 
-CSS is split per page in `css/player/`, `css/admin/` and `css/tools/` (one file per component); the link order in the HTML matters, since it reproduces the original cascade. The three HTML pages stay at the repo root (printed QR codes point there).
+CSS is split per page in `css/player/`, `css/admin/`, `css/tools/` and `css/presentation/` (one file per component); the link order in the HTML matters, since it reproduces the original cascade. The HTML pages stay at the repo root (printed QR codes point there).
+
+**Sales pages.** `presentation.html` (pitch to the Ville de Cassis: game, places, benefits, how it works, offers, FAQ) and `abonnement.html` (offer → collectivité → validation, then a full-screen transition that opens `index.html`) share `css/presentation/site.css` and `js/presentation/site.js`; `js/presentation/abonnement.js` holds the offers and the transition. No online payment and nothing is sent to a server: the subscription is only kept in `localStorage` (`escape:abonnement`). Prices appear in both HTML pages and in `OFFRES`. Phone captures are in `images/presentation/`.

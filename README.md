@@ -10,6 +10,8 @@ Le dashboard montre en direct où en est chaque équipe.
 | `config.js` | Adresse publique du jeu + clés Supabase (publiques). |
 | `index.html` | Le jeu (joueurs). |
 | `admin.html` | Le dashboard organisation. |
+| `presentation.html` | Présentation commerciale du jeu à la Ville de Cassis (offres, questions fréquentes). |
+| `abonnement.html` | Souscription à une offre, puis transition animée vers le jeu. Démonstration : rien n'est envoyé ni payé en ligne. |
 | `outils.html` | Préparation : vérification, simulation des circuits, génération de `game.js`, QR codes à imprimer. |
 | `images/` | Plans, photos, schémas des énigmes. |
 

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17324D">
+  <meta name="robots" content="noindex">
+  <title>L'Inconnu de Cassis · Abonnement</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/logo-180.png">
+  <link rel="stylesheet" href="css/player/tokens.css">
+  <link rel="stylesheet" href="css/presentation/site.css">
+  <link rel="stylesheet" href="css/presentation/abonnement.css">
+</head>
+<body class="sub-page">
+  <header class="nav solid" id="nav">
+    <a class="brand" href="presentation.html"><img src="images/logo.svg" alt="" width="34" height="34"><span>L'Inconnu de Cassis</span></a>
+    <nav class="nav-links nav-static"><a href="presentation.html">← Présentation</a></nav>
+  </header>
+
+  <main class="checkout">
+    <div class="already" id="already" hidden>
+      <p><b>Un abonnement est déjà actif sur cet appareil</b> <span id="already-who"></span></p>
+      <button class="btn navy" type="button" data-go-game>Entrer dans le jeu</button>
+    </div>
+
+    <h1>Votre abonnement</h1>
+    <p class="sub left">Trois étapes, puis vous entrez directement dans le jeu.</p>
+
+    <ol class="stepper" aria-label="Étapes">
+      <li class="on" data-for="1"><span>1</span>Offre</li>
+      <li data-for="2"><span>2</span>Collectivité</li>
+      <li data-for="3"><span>3</span>Validation</li>
+    </ol>
+
+    <form id="sub-form" novalidate>
+      <!-- Étape 1 : offre -->
+      <fieldset class="pane on" data-step="1">
+        <legend class="sr">Choisissez une offre</legend>
+        <div class="offers">
+          <label class="offer">
+            <input type="radio" name="offre" value="evenement">
+            <span class="offer-body">
+              <b>Événement</b>
+              <span class="offer-price">490 € HT <small>une journée</small></span>
+              <span class="offer-detail">1 partie, jusqu'à 7 équipes, tableau de bord en direct, QR codes à imprimer.</span>
+            </span>
+          </label>
+          <label class="offer">
+            <input type="radio" name="offre" value="saison" checked>
+            <span class="offer-body">
+              <em>Recommandé</em>
+              <b>Saison</b>
+              <span class="offer-price">190 € HT <small>par mois, 12 mois</small></span>
+              <span class="offer-detail">Parties illimitées toute l'année, mise à jour des énigmes une fois par an, assistance le jour J.</span>
+            </span>
+          </label>
+          <label class="offer">
+            <input type="radio" name="offre" value="ville">
+            <span class="offer-body">
+              <b>Ville</b>
+              <span class="offer-price">Sur devis <small>sur mesure</small></span>
+              <span class="offer-detail">Nouveaux lieux et énigmes, parcours dédiés (scolaires, patrimoine…), formation des agents.</span>
+            </span>
+          </label>
+        </div>
+        <div class="actions"><span></span><button class="btn navy" type="button" data-next>Continuer</button></div>
+      </fieldset>
+
+      <!-- Étape 2 : collectivité -->
+      <fieldset class="pane" data-step="2">
+        <legend class="sr">Votre collectivité</legend>
+        <div class="grid">
+          <label class="wide">Collectivité<input name="collectivite" required value="Ville de Cassis" autocomplete="organization"></label>
+          <label>Service<input name="service" placeholder="Culture, tourisme, jeunesse…"></label>
+          <label>Fonction<input name="fonction" placeholder="Adjoint·e, chargé·e de mission…" autocomplete="organization-title"></label>
+          <label>Prénom et nom<input name="contact" required autocomplete="name"></label>
+          <label>Téléphone<input name="tel" type="tel" autocomplete="tel"></label>
+          <label class="wide">E-mail<input name="email" type="email" required autocomplete="email"></label>
+          <label>Première partie souhaitée<input name="date" type="date"></label>
+          <label>Nombre d'équipes
+            <select name="equipes"><option>2 à 4</option><option selected>5 à 7</option><option>Plus de 7 (sur devis)</option></select>
+          </label>
+        </div>
+        <p class="err" id="err2" role="alert" hidden></p>
+        <div class="actions"><button class="btn outline" type="button" data-prev>Retour</button><button class="btn navy" type="button" data-next>Continuer</button></div>
+      </fieldset>
+
+      <!-- Étape 3 : récapitulatif -->
+      <fieldset class="pane" data-step="3">
+        <legend class="sr">Récapitulatif</legend>
+        <dl class="recap" id="recap"></dl>
+        <p class="note">Règlement sur bon de commande et facture, par mandat administratif. Aucun paiement n'est demandé en ligne.</p>
+        <label class="check"><input type="checkbox" name="cgv" id="cgv"> J'accepte les conditions de l'offre au nom de la collectivité.</label>
+        <div class="actions"><button class="btn outline" type="button" data-prev>Retour</button><button class="btn primary" type="submit" id="submit" disabled>Valider l'abonnement</button></div>
+      </fieldset>
+    </form>
+  </main>
+
+  <!-- Transition vers le jeu, jouée après la validation -->
+  <div class="transition" id="transition" hidden aria-live="polite">
+    <div class="tr-sea"><svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q150 10 300 60 T600 60 T900 60 T1200 60 V120 H0Z"/></svg></div>
+    <div class="tr-stage tr-1">
+      <svg class="tr-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27 l7 7 l15 -16"/></svg>
+      <p class="tr-kicker">Abonnement validé</p>
+      <p class="tr-title" id="tr-who"></p>
+    </div>
+    <div class="tr-stage tr-2">
+      <img src="images/logo.svg" alt="" width="96" height="96">
+      <p class="tr-kicker">Bienvenue à Cassis</p>
+      <p class="tr-title">L'enquête peut commencer.</p>
+      <p class="tr-text">Un homme a parcouru la ville à la recherche d'un secret. Puis il a disparu.</p>
+    </div>
+    <div class="tr-stage tr-3">
+      <p class="tr-kicker">Ouverture du jeu</p>
+      <div class="tr-bar"><span></span></div>
+      <button class="btn primary" type="button" data-go-game>Entrer dans le jeu</button>
+    </div>
+    <button class="tr-skip" type="button" data-go-game>Passer ›</button>
+  </div>
+
+  <script src="js/presentation/site.js"></script>
+  <script src="js/presentation/abonnement.js"></script>
+</body>
+</html>
