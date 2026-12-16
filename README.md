@@ -64,7 +64,7 @@ teams: {
 
 La répartition fournie (5 équipes dans un sens en A, 3 dans l'autre en B) garantit au plus 2 équipes par zone, avec des variantes différentes.
 **Numérotez les zones dans l'ordre d'une boucle à pied** pour que chaque trajet soit court.
-Le nombre d'équipes se règle à chaque partie sur le dashboard (« Équipes de la partie », boutons − / +, de 1 au nombre de circuits du contenu) : seules les équipes E1 à En apparaissent dans la salle d'attente, les QR codes, le suivi et le classement. Le réglage est gardé d'une partie à l'autre (colonne `teams` de `game_session` : relancez `supabase.sql`). Une équipe hors du nombre choisi qui scanne quand même son QR code apparaît dès qu'elle se connecte. Pour plus d'équipes que de circuits, il faut ajouter des circuits dans `contenu.js`.
+Le nombre d'équipes se règle à chaque partie sur le dashboard (« Équipes de la partie », boutons − / +, de 1 au nombre de circuits du contenu) : seules les équipes E1 à En apparaissent dans la salle d'attente, les QR codes, le suivi et le classement. Le réglage est gardé d'une partie à l'autre (colonne `teams` de `game_session`, migration `0002`). Une équipe hors du nombre choisi qui scanne quand même son QR code apparaît dès qu'elle se connecte. Pour plus d'équipes que de circuits, il faut ajouter des circuits dans `contenu.js`.
 
 ### Réglages (`settings`)
 
@@ -82,9 +82,16 @@ Le nombre d'équipes se règle à chaque partie sur le dashboard (« Équipes de
 ## 3. Activer le dashboard (Supabase, gratuit, 10 min)
 
 1. Créez un compte sur [supabase.com](https://supabase.com) (« Continue with GitHub »), puis **New project** (région Europe, mot de passe au choix).
-2. **SQL Editor** → New query → collez le contenu de `supabase.sql` → **Run**. À relancer après chaque mise à jour du fichier (sans danger : les données sont conservées).
+2. Base de données : voir « Migrations » ci-dessous (automatique au merge sur `main`, ou à la main dans le **SQL Editor**).
 3. **Project Settings → API Keys** : copiez la **Project URL** et la clé **publishable** (ou la clé `anon`) dans `config.js`.
 4. Ouvrez `admin.html` : saisissez le code d'accès (`adminCode`), le dashboard se met à jour toutes les 3 s.
+
+### Migrations
+
+Le schéma de la base est dans `supabase/migrations/`, un fichier par changement, numérotés `0001_…`, `0002_…` (jamais modifier une migration déjà fusionnée : en ajouter une nouvelle, qui peut être relancée sans risque, `if not exists`).
+
+- **Automatique** : au merge sur `main`, l'action GitHub « Migrations Supabase » (`.github/workflows/migrations.yml`) applique celles qui ne l'ont pas encore été (notées dans la table `migrations.appliquees`). Sur une PR, elle les essaie d'abord sur une base vide. Il faut une fois le secret **`SUPABASE_DB_URL`** : Supabase → **Connect** → **Session pooler** → copiez l'URI en remplaçant `[YOUR-PASSWORD]` par le mot de passe de la base, puis GitHub → **Settings → Secrets and variables → Actions → New repository secret**.
+- **À la main** : `SUPABASE_DB_URL='…' bash supabase/migrer.sh` (`--essai` pour voir sans rien changer), ou collez les fichiers dans l'ordre dans le **SQL Editor**.
 
 > ⚠️ Un projet Supabase gratuit est mis en pause après 7 jours sans activité. **La veille du jeu**, ouvrez le dashboard (ou le projet sur supabase.com, bouton « Restore » si besoin).
 
@@ -114,7 +121,7 @@ Le dashboard publié s'ouvre sur `https://VOTRE-PSEUDO.github.io/escape-cassis/a
 - [ ] Faire le parcours complet avec un téléphone (au moins une équipe A et une équipe B).
 - [ ] Imprimer les QR codes des équipes (+ 1 jeu de secours) et cacher les QR checkpoints.
 - [ ] Au briefing : un capitaine par équipe scanne son QR code, saisit un nom d'équipe, lit le récit et les règles, puis attend le départ donné depuis le dashboard (« Démarrer la partie »).
-- [ ] Relancer `supabase.sql` une fois (colonne `finale_at`) : sans elle, le bouton « Lancer la mission finale » du dashboard ne marche pas.
+- [ ] Vérifier que l'action « Migrations Supabase » est verte sur GitHub (colonne `finale_at` comprise) : sans elle, le bouton « Lancer la mission finale » du dashboard ne marche pas.
 - [ ] Au point final : donner le code d'arrivée à chaque équipe, puis, quand toutes sont là, « Lancer la mission finale » sur le dashboard.
 - [ ] Batterie : demander aux capitaines de partir chargés (2 h d'écran allumé, GPS…).
 - [ ] Garder le dashboard ouvert sur votre téléphone, avec le code organisation sous la main.

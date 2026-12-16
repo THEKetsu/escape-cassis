@@ -31,9 +31,9 @@
     if (A.fetchError) list.push(['err', `🚨 Supabase ne répond pas : ${esc(A.fetchError)}`]);
     if (A.leaked) list.push(['err', '🚨 contenu.js est en ligne : les réponses sont lisibles par tous. Supprimez-le du dépôt GitHub.']);
     if (!A.fetchError && (A.sessionTable === 'absent' || (A.session && A.session.startedAt === undefined))) {
-      list.push(['err', '🚨 Départ impossible : relancez <code>supabase.sql</code> (colonne <code>started_at</code>). Les équipes attendent, mais vous ne pouvez pas encore donner le départ.']);
+      list.push(['err', '🚨 Départ impossible : mettez à jour la base (<code>supabase/migrations</code>, colonne <code>started_at</code>). Les équipes attendent, mais vous ne pouvez pas encore donner le départ.']);
     } else if (!A.fetchError && A.session && A.session.startedAt !== undefined && A.finale === undefined) {
-      list.push(['err', '🚨 Mission finale impossible à lancer : relancez <code>supabase.sql</code> (colonne <code>finale_at</code>).']);
+      list.push(['err', '🚨 Mission finale impossible à lancer : mettez à jour la base (<code>supabase/migrations</code>, colonne <code>finale_at</code>).']);
     }
     // équipes qui attendent le verdict du Maître du jeu (étape « verdict ») : elles sont bloquées tant qu'on ne répond pas
     const waiting = A.activeIds().filter((t) => A.verdictWaiting(A.teamInfo(t)));
@@ -45,8 +45,8 @@
   function sizeHtml() {
     const total = A.teamIds.length;
     const n = Number.isInteger(A.teamCount) && A.teamCount > 0 ? Math.min(A.teamCount, total) : total;
-    const off = A.teamCount === undefined; // colonne teams absente : supabase.sql pas relancé
-    const tip = off ? ' title="Relancez supabase.sql (colonne teams) pour choisir le nombre d\'équipes"' : '';
+    const off = A.teamCount === undefined; // colonne teams absente : migrations pas appliquées
+    const tip = off ? ' title="Mettez à jour la base (supabase/migrations, colonne teams) pour choisir le nombre d\'équipes"' : '';
     return `<span class="ck-size"${tip}>Équipes de la partie
       <button data-action="teams-minus" aria-label="Une équipe de moins" ${off || n <= 1 ? 'disabled' : ''}>−</button>
       <b>${n}</b>

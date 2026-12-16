@@ -10,7 +10,7 @@ window.Sync = (function () {
   const msgBase = rest + 'messages';
   const liveBase = rest + 'live_screen';
   const MSG_FIELDS = 'select=id,team,sender,body,step,created_at,image';
-  const MSG_FIELDS_OLD = 'select=id,team,sender,body,step,created_at'; // table messages sans colonne image (supabase.sql pas relancé)
+  const MSG_FIELDS_OLD = 'select=id,team,sender,body,step,created_at'; // table messages sans colonne image (migrations pas appliquées)
   const verdictBase = rest + 'verdicts';
 
   function headers(extra) {
@@ -46,7 +46,7 @@ window.Sync = (function () {
     return res.json();
   }
 
-  // Numéro de la session en cours (table game_session) ; null si la table n'existe pas (supabase.sql pas relancé)
+  // Numéro de la session en cours (table game_session) ; null si la table n'existe pas (migrations pas appliquées)
   async function loadEpoch() {
     try {
       const res = await request(rest + 'game_session?id=eq.1&select=epoch', { headers: headers() });
@@ -59,7 +59,7 @@ window.Sync = (function () {
   }
 
   // Session en cours : numéro et heure du départ. null = pas de table ; startedAt undefined = table sans colonne started_at
-  // (supabase.sql pas relancé : pas de salle d'attente) ; startedAt null = salle d'attente, le départ n'est pas donné.
+  // (migrations pas appliquées : pas de salle d'attente) ; startedAt null = salle d'attente, le départ n'est pas donné.
   async function loadSession() {
     try {
       const res = await request(rest + 'game_session?id=eq.1&select=epoch,started_at', { headers: headers() });
@@ -82,7 +82,7 @@ window.Sync = (function () {
       body: JSON.stringify(fields),
     });
     const rows = await res.json();
-    if (!rows.length) throw new Error('table game_session vide ou absente : relancez supabase.sql');
+    if (!rows.length) throw new Error('table game_session vide ou absente : base Supabase pas à jour (supabase/migrations)');
     return rows[0];
   }
 
@@ -108,12 +108,12 @@ window.Sync = (function () {
     try {
       return (await patchSession({ started_at: new Date().toISOString() })).started_at;
     } catch (e) {
-      if (e.message.includes(' 400')) throw new Error('colonne started_at absente : relancez supabase.sql');
+      if (e.message.includes(' 400')) throw new Error('colonne started_at absente : base Supabase pas à jour (supabase/migrations)');
       throw e;
     }
   }
 
-  // Heure du lancement de la mission finale : null = pas encore lancée ; undefined = colonne finale_at absente (supabase.sql pas relancé)
+  // Heure du lancement de la mission finale : null = pas encore lancée ; undefined = colonne finale_at absente (migrations pas appliquées)
   async function loadFinale() {
     try {
       const res = await request(rest + 'game_session?id=eq.1&select=finale_at', { headers: headers() });
@@ -126,7 +126,7 @@ window.Sync = (function () {
   }
 
   // Nombre d'équipes de la partie choisi par l'organisation : null = toutes celles du contenu ;
-  // undefined = colonne teams absente (supabase.sql pas relancé : toutes les équipes, réglage impossible)
+  // undefined = colonne teams absente (migrations pas appliquées : toutes les équipes, réglage impossible)
   async function loadTeamCount() {
     try {
       const res = await request(rest + 'game_session?id=eq.1&select=teams', { headers: headers() });
@@ -143,7 +143,7 @@ window.Sync = (function () {
     try {
       return (await patchSession({ teams: count })).teams;
     } catch (e) {
-      if (e.message.includes(' 400')) throw new Error('colonne teams absente : relancez supabase.sql');
+      if (e.message.includes(' 400')) throw new Error('colonne teams absente : base Supabase pas à jour (supabase/migrations)');
       throw e;
     }
   }
@@ -153,7 +153,7 @@ window.Sync = (function () {
     try {
       return (await patchSession({ finale_at: new Date().toISOString() })).finale_at;
     } catch (e) {
-      if (e.message.includes(' 400')) throw new Error('colonne finale_at absente : relancez supabase.sql');
+      if (e.message.includes(' 400')) throw new Error('colonne finale_at absente : base Supabase pas à jour (supabase/migrations)');
       throw e;
     }
   }
@@ -174,7 +174,7 @@ window.Sync = (function () {
     return Promise.all([
       request(base + '?team=not.is.null', { method: 'DELETE', headers: headers() }),
       request(msgBase + '?id=gt.0', { method: 'DELETE', headers: headers() }),
-      // écrans en direct : la table n'existe pas toujours (supabase.sql pas relancé)
+      // écrans en direct : la table n'existe pas toujours (migrations pas appliquées)
       request(liveBase + '?team=not.is.null', { method: 'DELETE', headers: headers() }).catch(() => null),
       request(verdictBase + '?team=not.is.null', { method: 'DELETE', headers: headers() }).catch(() => null),
     ]);
@@ -213,7 +213,7 @@ window.Sync = (function () {
     }
   }
 
-  // ---------- écran en direct (table "live_screen") : voir supabase.sql ----------
+  // ---------- écran en direct (table "live_screen") : voir supabase/migrations ----------
 
   function saveLive(team, text) {
     return request(liveBase + '?on_conflict=team', {
@@ -231,7 +231,7 @@ window.Sync = (function () {
     return rows[0] ? { html: rows[0].html, updatedAt: Date.parse(rows[0].updated_at) } : null;
   }
 
-  // ---------- verdicts du Maître du jeu (table "verdicts") : voir supabase.sql ----------
+  // ---------- verdicts du Maître du jeu (table "verdicts") : voir supabase/migrations ----------
 
   function saveVerdict(team, status, step) {
     return request(verdictBase + '?on_conflict=team', {

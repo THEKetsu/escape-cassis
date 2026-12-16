@@ -1,0 +1,63 @@
+# Migrations de la base Supabase (supabase/migrations/, numérotées 0001_, 0002_…).
+# - Sur une PR : les migrations sont essayées sur une base PostgreSQL vide, deux fois de suite (elles doivent pouvoir
+#   être relancées sans erreur).
+# - Au merge sur main : celles qui ne l'ont pas encore été sont appliquées à la vraie base, avec le secret
+#   SUPABASE_DB_URL (Supabase > Connect > « Session pooler », mot de passe compris). Sans ce secret, l'étape est sautée.
+name: Migrations Supabase
+
+on:
+  pull_request:
+    paths: ['supabase/**', '.github/workflows/migrations.yml']
+  push:
+    branches: [main]
+    paths: ['supabase/**', '.github/workflows/migrations.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: migrations-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  essai:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      SUPABASE_DB_URL: postgresql://postgres:postgres@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rôles de Supabase
+        run: psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -c "create role anon; create role authenticated;"
+      - name: Première application
+        run: bash supabase/migrer.sh
+      - name: Relance (doit être sans effet ni erreur)
+        run: |
+          psql "$SUPABASE_DB_URL" -c "delete from migrations.appliquees"
+          bash supabase/migrer.sh
+
+  appliquer:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Secret présent ?
+        id: secret
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "::warning::Secret SUPABASE_DB_URL absent : migrations non appliquées (Settings > Secrets and variables > Actions)."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Appliquer les nouvelles migrations
+        if: steps.secret.outputs.ok == 'true'
+        run: bash supabase/migrer.sh

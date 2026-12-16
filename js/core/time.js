@@ -18,7 +18,7 @@
 
   // Avec un serveur, seule l'organisation décide du départ : une équipe démarre uniquement quand le départ est donné.
   // 'begin' = le départ est donné (ou l'équipe arrive après) ;
-  // 'wait'  = salle d'attente : départ pas encore donné, serveur injoignable ou pas prêt (supabase.sql à relancer).
+  // 'wait'  = salle d'attente : départ pas encore donné, serveur injoignable ou pas prêt (migrations à appliquer).
   // Sans serveur du tout (jeu local), l'application démarre tout de suite : voir start() dans actions.js.
   function lobbyDecision(session, failed) {
     if (failed || !session) return 'wait';

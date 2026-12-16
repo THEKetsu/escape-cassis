@@ -86,7 +86,7 @@
   function gameStatus() {
     const s = A.session;
     if (s === undefined) return '';
-    if (!s || s.startedAt === undefined) return ' · 🔴 départ impossible : relancez supabase.sql';
+    if (!s || s.startedAt === undefined) return ' · 🔴 départ impossible : base Supabase pas à jour (supabase/migrations)';
     const hour = (iso) => new Date(iso).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
     if (A.finale) return ` · 🎬 mission finale lancée à ${hour(A.finale)}`;
     if (s.startedAt) return ` · 🟢 partie lancée à ${hour(s.startedAt)}`;
