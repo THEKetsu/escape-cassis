@@ -7,7 +7,7 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 
 const root = path.join(__dirname, '..');
-const PAGES = ['index.html', 'admin.html', 'outils.html'];
+const PAGES = ['index.html', 'admin.html', 'outils.html', 'presentation.html', 'abonnement.html'];
 // contenu.js est ignoré par git et absent du site publié ; il est injecté à part (document.write) ou chargé en local.
 const OPTIONAL = new Set(['contenu.js']);
 
