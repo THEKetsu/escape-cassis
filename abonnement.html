@@ -39,6 +39,15 @@
         <legend class="sr">Choisissez une offre</legend>
         <div class="offers">
           <label class="offer">
+            <input type="radio" name="offre" value="pilote">
+            <span class="offer-body">
+              <em class="soft">Pour commencer</em>
+              <b>Saison pilote</b>
+              <span class="offer-price">149 € HT <small>3 mois, sans engagement</small></span>
+              <span class="offer-detail">Parties illimitées 3 mois, mise en place avec 4 commerçants partenaires, bilan chiffré à la fin.</span>
+            </span>
+          </label>
+          <label class="offer">
             <input type="radio" name="offre" value="evenement">
             <span class="offer-body">
               <b>Événement</b>
@@ -81,6 +90,7 @@
           <label>Nombre d'équipes
             <select name="equipes"><option>2 à 4</option><option selected>5 à 7</option><option>Plus de 7 (sur devis)</option></select>
           </label>
+          <label class="wide">Commerçants partenaires envisagés <small class="opt">facultatif</small><input name="commerces" placeholder="Ex. : L'Eau de Cassis, Bar de la Marine…"></label>
         </div>
         <p class="err" id="err2" role="alert" hidden></p>
         <div class="actions"><button class="btn outline" type="button" data-prev>Retour</button><button class="btn navy" type="button" data-next>Continuer</button></div>
@@ -90,7 +100,7 @@
       <fieldset class="pane" data-step="3">
         <legend class="sr">Récapitulatif</legend>
         <dl class="recap" id="recap"></dl>
-        <p class="note">Règlement sur bon de commande et facture, par mandat administratif. Aucun paiement n'est demandé en ligne.</p>
+        <p class="note">Règlement sur bon de commande et facture, par mandat administratif. Aucun paiement n'est demandé en ligne. Les forfaits des commerçants partenaires (150 € HT par an, 50 € pendant le pilote) sont déduits de la facture de la ville.</p>
         <label class="check"><input type="checkbox" name="cgv" id="cgv"> J'accepte les conditions de l'offre au nom de la collectivité.</label>
         <div class="actions"><button class="btn outline" type="button" data-prev>Retour</button><button class="btn primary" type="submit" id="submit" disabled>Valider l'abonnement</button></div>
       </fieldset>
