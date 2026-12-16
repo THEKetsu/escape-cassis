@@ -2,7 +2,7 @@
 (function () {
   const A = window.EscapeAdmin;
   if (!A) return;
-  const { E, GAME, $root, teamIds, STATUS } = A;
+  const { E, GAME, $root, STATUS } = A;
   const { esc } = window.Util;
 
   function chips(info) {
@@ -90,8 +90,9 @@
     const hour = (iso) => new Date(iso).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
     if (A.finale) return ` · 🎬 mission finale lancée à ${hour(A.finale)}`;
     if (s.startedAt) return ` · 🟢 partie lancée à ${hour(s.startedAt)}`;
-    const ready = teamIds.filter((t) => A.rows[t] && A.rows[t].state && A.rows[t].state.joined).length;
-    return ` · 🟡 salle d'attente : ${ready}/${teamIds.length} équipes prêtes`;
+    const ids = A.activeIds();
+    const ready = ids.filter((t) => A.rows[t] && A.rows[t].state && A.rows[t].state.joined).length;
+    return ` · 🟡 salle d'attente : ${ready}/${ids.length} équipes prêtes`;
   }
   A.gameStatus = gameStatus;
 
@@ -126,7 +127,7 @@
   }
 
   function render() {
-    const infos = teamIds.map(A.teamInfo);
+    const infos = A.activeIds().map(A.teamInfo);
     const count = (s) => infos.filter((i) => i.status === s).length;
     const html = `
       <header class="bar glass">

@@ -64,7 +64,7 @@ teams: {
 
 La répartition fournie (5 équipes dans un sens en A, 3 dans l'autre en B) garantit au plus 2 équipes par zone, avec des variantes différentes.
 **Numérotez les zones dans l'ordre d'une boucle à pied** pour que chaque trajet soit court.
-Le jour J, avec 6 ou 7 équipes, il suffit de ne pas distribuer les QR codes en trop : rien à modifier.
+Le nombre d'équipes se règle à chaque partie sur le dashboard (« Équipes de la partie », boutons − / +, de 1 au nombre de circuits du contenu) : seules les équipes E1 à En apparaissent dans la salle d'attente, les QR codes, le suivi et le classement. Le réglage est gardé d'une partie à l'autre (colonne `teams` de `game_session` : relancez `supabase.sql`). Une équipe hors du nombre choisi qui scanne quand même son QR code apparaît dès qu'elle se connecte. Pour plus d'équipes que de circuits, il faut ajouter des circuits dans `contenu.js`.
 
 ### Réglages (`settings`)
 

@@ -11,6 +11,7 @@
     try {
       try { A.session = await Sync.loadSession(); } catch (e) { /* lu au prochain tour */ }
       try { A.finale = await Sync.loadFinale(); } catch (e) { /* lu au prochain tour */ }
+      try { A.teamCount = await Sync.loadTeamCount(); } catch (e) { /* lu au prochain tour */ }
       await A.loadVerdicts();
       const list = await Sync.loadAll();
       A.rows = {};
@@ -25,6 +26,9 @@
     A.render();
     A.renderPanel(); // position de l'équipe affichée en tête de conversation
   }
+
+  // Équipes de la partie : le nombre choisi par l'organisation, plus toute équipe déjà présente sur le serveur
+  const activeIds = () => E.activeTeams(GAME, A.teamCount, Object.keys(A.rows));
 
   function teamInfo(t) {
     const row = A.rows[t];
@@ -68,5 +72,5 @@
     URL.revokeObjectURL(link.href);
   }
 
-  Object.assign(A, { refresh, teamInfo, STATUS, exportCsv });
+  Object.assign(A, { refresh, activeIds, teamInfo, STATUS, exportCsv });
 })();

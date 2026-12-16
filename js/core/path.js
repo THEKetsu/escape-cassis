@@ -88,5 +88,14 @@
     return imgs;
   }
 
-  return { variantFor, buildPath, allSteps, stepImages };
+  // Équipes de la partie : les `count` premières du contenu (toutes si le nombre n'est pas choisi), plus celles déjà
+  // présentes sur le serveur (une équipe hors du nombre choisi qui a quand même scanné son QR code reste visible)
+  function activeTeams(game, count, present) {
+    const ids = Object.keys(game.teams);
+    const n = Number.isInteger(count) && count > 0 ? Math.min(count, ids.length) : ids.length;
+    const seen = new Set(present || []);
+    return ids.filter((t, i) => i < n || seen.has(t));
+  }
+
+  return { variantFor, buildPath, allSteps, stepImages, activeTeams };
 });

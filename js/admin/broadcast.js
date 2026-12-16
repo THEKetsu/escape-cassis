@@ -2,9 +2,10 @@
 (function () {
   const A = window.EscapeAdmin;
   if (!A) return;
-  const { Sync, teamIds } = A;
+  const { Sync } = A;
 
   function showBroadcast() {
+    const teamIds = A.activeIds();
     const connected = teamIds.filter((t) => A.rows[t]);
     const overlay = document.createElement('div');
     overlay.className = 'qr-overlay';
