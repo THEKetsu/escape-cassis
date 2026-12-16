@@ -8,7 +8,7 @@
   // Numéro de session : l'organisateur le change à chaque « Terminer la partie » (table game_session).
   // Un téléphone qui a un autre numéro que le serveur repart de zéro, même si la ligne de son équipe a été recréée entre-temps
   // par un autre téléphone de la même équipe. Au premier contact un téléphone adopte le numéro courant : il ne perd rien.
-  // Sans table game_session (supabase.sql pas relancé), on se rabat sur la disparition de la ligne de l'équipe.
+  // Sans table game_session (migrations pas appliquées), on se rabat sur la disparition de la ligne de l'équipe.
   // Une erreur réseau ne compte jamais comme une fin de session : hors connexion, la partie continue.
   // Renvoie null si la session continue, sinon { epoch } (le numéro à adopter après la remise à zéro).
   async function sessionEnded() {

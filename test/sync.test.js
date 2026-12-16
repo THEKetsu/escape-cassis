@@ -197,7 +197,7 @@ test('session : lecture du départ (salle d\'attente), table absente et colonne 
   assert.strictEqual((await running.Sync.loadSession()).startedAt, '2026-11-04T14:00:00Z');
   assert.strictEqual(await loadSync(() => ({ status: 404, json: {} })).Sync.loadSession(), null); // pas de table
   const noColumn = loadSync((url) => (url.includes('started_at') ? { status: 400, json: { code: '42703' } } : { json: [{ epoch: 'e1' }] }));
-  const old = await noColumn.Sync.loadSession(); // supabase.sql pas relancé
+  const old = await noColumn.Sync.loadSession(); // migrations pas appliquées
   assert.strictEqual(old.epoch, 'e1');
   assert.strictEqual(old.startedAt, undefined);
 });
@@ -240,7 +240,7 @@ test('mission finale : lecture (lancée, pas encore, colonne absente) et lanceme
   assert.ok(waiting.calls[0].url.includes('select=finale_at'));
   const launched = loadSync(() => ({ json: [{ finale_at: '2026-11-14T17:00:00Z' }] }));
   assert.strictEqual(await launched.Sync.loadFinale(), '2026-11-14T17:00:00Z');
-  assert.strictEqual(await loadSync(() => ({ status: 400, json: {} })).Sync.loadFinale(), undefined); // supabase.sql pas relancé
+  assert.strictEqual(await loadSync(() => ({ status: 400, json: {} })).Sync.loadFinale(), undefined); // migrations pas appliquées
   const go = loadSync((url, options) => ({ json: [{ epoch: 'e', finale_at: JSON.parse(options.body).finale_at }] }));
   const at = await go.Sync.launchFinale();
   assert.strictEqual(go.calls[0].options.method, 'PATCH');
@@ -273,7 +273,7 @@ test('verdict du Maître du jeu : écriture par équipe, lecture d\'une équipe 
   assert.ok(calls[2].url.includes('verdicts?select='));
 });
 
-test('messages : repli sans la colonne image si supabase.sql n\'est pas relancé', async () => {
+test('messages : repli sans la colonne image si la migration n\'est pas appliquée', async () => {
   const { Sync, calls } = loadSync((url) => (url.includes(',image') ? { status: 400, json: {} } : { json: [{ id: 1 }] }));
   const list = await Sync.loadMessages('E1', 0);
   assert.strictEqual(list.length, 1);
@@ -290,5 +290,5 @@ test('organisateur : nombre d\'équipes de la partie lu et changé ; colonne abs
   assert.strictEqual(await set.Sync.setTeamCount(4), 4);
   assert.strictEqual(set.calls[0].options.method, 'PATCH');
   assert.deepStrictEqual(set.calls[0].body, { teams: 4 });
-  await assert.rejects(loadSync(() => ({ status: 400, json: {} })).Sync.setTeamCount(4), /relancez supabase.sql/);
+  await assert.rejects(loadSync(() => ({ status: 400, json: {} })).Sync.setTeamCount(4), /base Supabase pas à jour/);
 });

@@ -57,7 +57,7 @@
         A.addMessages([await Sync.sendMessage({ team, sender: 'admin', body: MESSAGES[status] })], false);
       } catch (e) { /* le verdict est enregistré : seul le message n'est pas parti */ }
     } catch (e) {
-      alert(e.message.includes(' 404') ? 'Table verdicts absente : relancez supabase.sql dans Supabase.' : 'Verdict non enregistré : ' + e.message);
+      alert(e.message.includes(' 404') ? 'Table verdicts absente : base Supabase pas à jour (supabase/migrations).' : 'Verdict non enregistré : ' + e.message);
     }
     A.render();
     A.renderPanel();

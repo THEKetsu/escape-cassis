@@ -1,5 +1,6 @@
--- À coller dans Supabase : SQL Editor > New query > Run.
--- Peut être relancé sans risque après une mise à jour : les données sont conservées.
+-- Migration 0001 : schéma de départ (l'ancien supabase.sql). Appliquée automatiquement au merge sur main
+-- (.github/workflows/migrations.yml), ou à la main : SQL Editor > New query > Run.
+-- Peut être relancée sans risque : les données sont conservées.
 -- Table progress : une ligne par équipe, contenant toute sa progression (JSON).
 -- Table messages : le tchat entre chaque équipe et l'organisation.
 
@@ -112,8 +113,6 @@ create table if not exists public.game_session (
 alter table public.game_session add column if not exists started_at timestamptz;
 -- finale_at : heure du lancement de la mission finale par l'organisation (vide = les équipes arrivées attendent)
 alter table public.game_session add column if not exists finale_at timestamptz;
--- teams : nombre d'équipes de la partie, choisi sur le dashboard (vide = toutes les équipes du contenu)
-alter table public.game_session add column if not exists teams smallint check (teams between 1 and 99);
 insert into public.game_session (id, epoch) values (1, '0') on conflict (id) do nothing;
 alter table public.game_session enable row level security;
 drop policy if exists "session_select" on public.game_session;

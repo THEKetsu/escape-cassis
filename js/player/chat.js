@@ -89,7 +89,7 @@
   }
 
   const PHOTO_MAX_SIDE = 1280;
-  const PHOTO_MAX_CHARS = 600000; // la table accepte 700 000 caractères (supabase.sql)
+  const PHOTO_MAX_CHARS = 600000; // la table accepte 700 000 caractères (supabase/migrations)
 
   // Photo réduite (côté le plus long 1280 px) et recompressée en JPEG jusqu'à tenir dans la limite
   function compressPhoto(file) {

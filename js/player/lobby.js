@@ -50,7 +50,7 @@
         return A.begin(); // l'organisation a donné le départ
       }
       const note = document.getElementById('lobby-note');
-      if (note) note.hidden = !!(session && session.startedAt !== undefined); // serveur pas prêt : l'organisation doit relancer supabase.sql
+      if (note) note.hidden = !!(session && session.startedAt !== undefined); // serveur pas prêt : l'organisation doit mettre à jour la base
       update(rows);
     } catch (e) {
       update(null); // hors connexion : on garde l'écran et on réessaie

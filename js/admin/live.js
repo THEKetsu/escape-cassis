@@ -72,7 +72,7 @@
       if (!current) return;
       status.className = 'live-status err';
       status.textContent = e.message.includes(' 404')
-        ? 'Table live_screen absente : relancez supabase.sql dans Supabase.'
+        ? 'Table live_screen absente : base Supabase pas à jour (supabase/migrations).'
         : 'Lecture impossible : ' + e.message;
     }
   }

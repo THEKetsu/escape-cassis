@@ -46,3 +46,17 @@ test('aucun fichier JS ou CSS du dépôt ne reste hors des pages', () => {
   const orphans = [...walk('js'), ...walk('css')].filter((f) => !used.has(f) && f !== 'js/core/index.js');
   assert.deepStrictEqual(orphans, []);
 });
+
+test('migrations Supabase : numérotées 0001, 0002… sans trou ni doublon, chacune relançable', () => {
+  const dir = path.join(__dirname, '..', 'supabase', 'migrations');
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.sql')).sort();
+  assert.ok(files.length >= 2);
+  files.forEach((f, i) => {
+    assert.match(f, /^\d{4}_[a-z0-9_]+\.sql$/, f);
+    assert.strictEqual(Number(f.slice(0, 4)), i + 1, `${f} : numéro attendu ${String(i + 1).padStart(4, '0')}`);
+    const sql = fs.readFileSync(path.join(dir, f), 'utf8').replace(/--.*$/gm, '');
+    // une création sans « if not exists » échouerait à la relance (base déjà à jour, ou essai double de la CI)
+    assert.doesNotMatch(sql, /create (table|index|schema) (?!if not exists)/i, f);
+    assert.doesNotMatch(sql, /add column (?!if not exists)/i, f);
+  });
+});

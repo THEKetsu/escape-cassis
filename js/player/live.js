@@ -6,7 +6,7 @@
   const WATCH_POLL_MS = 4000;  // le téléphone demande qui est observé
   const SEND_MS = 2000;        // copie de l'écran envoyée tant qu'on le regarde
   const KEEP_MS = 20000;       // sans signal du dashboard pendant ce temps, on arrête d'envoyer
-  const MAX_CHARS = 110000;    // limite de la table (supabase.sql)
+  const MAX_CHARS = 110000;    // limite de la table (supabase/migrations)
   let lastBeat = null;
   let activeUntil = 0;
   let lastSent = '';
