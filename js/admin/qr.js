@@ -2,7 +2,7 @@
 (function () {
   const A = window.EscapeAdmin;
   if (!A) return;
-  const { GAME, teamIds } = A;
+  const { GAME } = A;
   const { esc } = window.Util;
 
   function joinUrl() {
@@ -20,7 +20,7 @@
       <div class="qr-panel">
         <header><h2>📱 Rejoindre le jeu</h2><button data-close>✕ Fermer</button></header>
         ${base ? `<p class="muted">Le capitaine de chaque équipe scanne son QR code avec l'appareil photo du téléphone. Touchez un code pour l'agrandir.</p>
-        <div class="qr-teams">${teamIds.map((t) => `
+        <div class="qr-teams">${A.activeIds().map((t) => `
           <button class="qr-team" data-team="${esc(t)}">
             <b>${esc(GAME.teams[t].name || t)}</b>
             ${window.QR.svg(base + '?equipe=' + encodeURIComponent(t))}

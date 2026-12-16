@@ -279,3 +279,16 @@ test('messages : repli sans la colonne image si supabase.sql n\'est pas relancé
   assert.strictEqual(list.length, 1);
   assert.ok(calls[0].url.includes(',image') && !calls[1].url.includes(',image'));
 });
+
+test('organisateur : nombre d\'équipes de la partie lu et changé ; colonne absente = toutes les équipes', async () => {
+  const read = loadSync(() => ({ json: [{ teams: 5 }] }));
+  assert.strictEqual(await read.Sync.loadTeamCount(), 5);
+  assert.ok(read.calls[0].url.includes('game_session?id=eq.1&select=teams'));
+  assert.strictEqual(await loadSync(() => ({ json: [{ teams: null }] })).Sync.loadTeamCount(), null); // pas choisi : toutes
+  assert.strictEqual(await loadSync(() => ({ status: 400, json: { code: '42703' } })).Sync.loadTeamCount(), undefined);
+  const set = loadSync((url, options) => ({ json: [{ teams: JSON.parse(options.body).teams }] }));
+  assert.strictEqual(await set.Sync.setTeamCount(4), 4);
+  assert.strictEqual(set.calls[0].options.method, 'PATCH');
+  assert.deepStrictEqual(set.calls[0].body, { teams: 4 });
+  await assert.rejects(loadSync(() => ({ status: 400, json: {} })).Sync.setTeamCount(4), /relancez supabase.sql/);
+});

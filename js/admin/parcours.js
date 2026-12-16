@@ -2,7 +2,7 @@
 (function () {
   const A = window.EscapeAdmin;
   if (!A) return;
-  const { E, GAME, teamIds } = A;
+  const { E, GAME } = A;
   const { esc } = window.Util;
 
   // Conflit : trop d'équipes (2 par défaut) dans la même zone à la même étape, ou deux équipes avec la même variante
@@ -17,6 +17,7 @@
   const inConflict = new Set(conflicts.flatMap((c) => c.teams.map((h) => c.slot + ':' + h.team)));
 
   function parcoursHtml(infos) {
+    const teamIds = infos.map((i) => i.t); // équipes de la partie seulement
     const slots = Math.max(...teamIds.map((t) => GAME.teams[t].circuit.length));
     const head = Array.from({ length: slots }, (_, s) => `<th>Étape ${s + 1}</th>`).join('') + '<th>Fin</th>';
     const rows = teamIds.map((t) => {

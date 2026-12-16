@@ -601,3 +601,13 @@ test('Bar de la Marine : même mécanique que les autres routes (César, zip, r�
   assert.strictEqual(order('A'), order('B'));
   assert.strictEqual(game.zones[3].A[1].hints.length, 3);
 });
+
+test('nombre d\'équipes modulable : les n premières, plus celles déjà connectées ; toutes si le nombre n\'est pas choisi', () => {
+  const game = { teams: { E1: {}, E2: {}, E3: {}, E4: {}, E5: {}, E6: {}, E7: {} } };
+  assert.deepStrictEqual(E.activeTeams(game, 4), ['E1', 'E2', 'E3', 'E4']);
+  assert.deepStrictEqual(E.activeTeams(game, 3, ['E2', 'E6']), ['E1', 'E2', 'E3', 'E6']); // E6 a scanné quand même : visible
+  assert.strictEqual(E.activeTeams(game, null).length, 7); // pas de réglage : toutes
+  assert.strictEqual(E.activeTeams(game, undefined).length, 7); // colonne absente : toutes
+  assert.strictEqual(E.activeTeams(game, 12).length, 7); // jamais plus que les circuits du contenu
+  assert.strictEqual(E.activeTeams(game, 0).length, 7);
+});

@@ -125,6 +125,29 @@ window.Sync = (function () {
     }
   }
 
+  // Nombre d'équipes de la partie choisi par l'organisation : null = toutes celles du contenu ;
+  // undefined = colonne teams absente (supabase.sql pas relancé : toutes les équipes, réglage impossible)
+  async function loadTeamCount() {
+    try {
+      const res = await request(rest + 'game_session?id=eq.1&select=teams', { headers: headers() });
+      const rows = await res.json();
+      return rows[0] ? rows[0].teams : undefined;
+    } catch (e) {
+      if (e.message.includes(' 400') || e.message.includes(' 404')) return undefined;
+      throw e;
+    }
+  }
+
+  // Change le nombre d'équipes de la partie (gardé d'une partie à l'autre)
+  async function setTeamCount(count) {
+    try {
+      return (await patchSession({ teams: count })).teams;
+    } catch (e) {
+      if (e.message.includes(' 400')) throw new Error('colonne teams absente : relancez supabase.sql');
+      throw e;
+    }
+  }
+
   // « Lancer la mission finale » : débloque l'écran de la mission finale sur tous les téléphones
   async function launchFinale() {
     try {
@@ -225,5 +248,5 @@ window.Sync = (function () {
     return (await res.json()).map((r) => ({ team: r.team, status: r.status, step: r.step, updatedAt: r.updated_at }));
   }
 
-  return { enabled, saveVerdict, loadVerdicts, saveLive, loadLive, saveState, loadTeam, loadAll, loadEpoch, loadSession, startGame, loadFinale, launchFinale, newSession, resetAll, deleteAll, sendMessage, sendMessages, loadMessages };
+  return { enabled, saveVerdict, loadVerdicts, saveLive, loadLive, saveState, loadTeam, loadAll, loadEpoch, loadSession, startGame, loadFinale, launchFinale, loadTeamCount, setTeamCount, newSession, resetAll, deleteAll, sendMessage, sendMessages, loadMessages };
 })();

@@ -13,12 +13,14 @@
     timer = null;
   }
 
-  // Les équipes du jeu, avec le nom saisi par celles qui ont rejoint la salle d'attente
+  // Les équipes de la partie (nombre choisi par l'organisation, plus celles déjà connectées),
+  // avec le nom saisi par celles qui ont rejoint la salle d'attente
+  let lastRows = null;
   function teamsHtml(rows) {
     const states = {};
     (rows || []).forEach((r) => { if (r.data && r.data.state) states[r.team] = r.data.state; });
     states[A.state.team] = A.state; // toujours la version locale de ma propre équipe
-    return Object.keys(GAME.teams).map((t) => {
+    return E.activeTeams(GAME, A.teamCount, Object.keys(states)).map((t) => {
       const st = states[t];
       const ready = !!(st && (st.joined || st.startedAt));
       const name = ready ? A.teamName(t, st.teamName) : (GAME.teams[t].name || t);
@@ -32,7 +34,8 @@
   function update(rows) {
     const list = document.getElementById('lobby-teams');
     if (!list) return;
-    list.innerHTML = teamsHtml(rows);
+    if (rows) lastRows = rows;
+    list.innerHTML = teamsHtml(rows || lastRows);
     const ready = list.querySelectorAll('li.ready').length;
     document.getElementById('lobby-count').textContent = `${ready} équipe${ready > 1 ? 's' : ''} sur ${list.children.length} dans la salle d'attente`;
   }
@@ -40,7 +43,8 @@
   async function poll() {
     if (!A.state || A.state.startedAt || !A.state.joined) return stopLobby();
     try {
-      const [session, rows] = await Promise.all([Sync.loadSession(), Sync.loadAll()]);
+      const [session, rows, count] = await Promise.all([Sync.loadSession(), Sync.loadAll(), Sync.loadTeamCount().catch(() => A.teamCount)]);
+      A.teamCount = count;
       if (E.lobbyDecision(session, false) === 'begin') {
         stopLobby();
         return A.begin(); // l'organisation a donné le départ

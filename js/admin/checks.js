@@ -36,9 +36,22 @@
       list.push(['err', '🚨 Mission finale impossible à lancer : relancez <code>supabase.sql</code> (colonne <code>finale_at</code>).']);
     }
     // équipes qui attendent le verdict du Maître du jeu (étape « verdict ») : elles sont bloquées tant qu'on ne répond pas
-    const waiting = A.teamIds.filter((t) => A.verdictWaiting(A.teamInfo(t)));
+    const waiting = A.activeIds().filter((t) => A.verdictWaiting(A.teamInfo(t)));
     if (waiting.length) list.push(['err', `📸 ${waiting.map(esc).join(', ')} : photo à valider (Maître du jeu). Voir la colonne Position ou le chat de l'équipe.`]);
     return list;
+  }
+
+  // Nombre d'équipes de la partie : on n'imprime et on ne suit que les premières (E1 à En). Gardé d'une partie à l'autre.
+  function sizeHtml() {
+    const total = A.teamIds.length;
+    const n = Number.isInteger(A.teamCount) && A.teamCount > 0 ? Math.min(A.teamCount, total) : total;
+    const off = A.teamCount === undefined; // colonne teams absente : supabase.sql pas relancé
+    const tip = off ? ' title="Relancez supabase.sql (colonne teams) pour choisir le nombre d\'équipes"' : '';
+    return `<span class="ck-size"${tip}>Équipes de la partie
+      <button data-action="teams-minus" aria-label="Une équipe de moins" ${off || n <= 1 ? 'disabled' : ''}>−</button>
+      <b>${n}</b>
+      <button data-action="teams-plus" aria-label="Une équipe de plus" ${off || n >= total ? 'disabled' : ''} ${n >= total && !off ? `title="Le contenu prévoit ${total} circuits : au-delà, il faut en ajouter dans contenu.js"` : ''}>+</button>
+      <small>sur ${total}</small></span>`;
   }
 
   function checksHtml(infos) {
@@ -49,6 +62,7 @@
         <b>👥 Équipes connectées</b>
         <span class="ck-count ${connected === infos.length ? 'all' : ''}">${connected}/${infos.length}</span>
         <div class="tp-row">${infos.map(pill).join('')}</div>
+        ${sizeHtml()}
       </div>
       ${notes ? `<ul class="ck-notes">${notes}</ul>` : ''}
     </section>`;

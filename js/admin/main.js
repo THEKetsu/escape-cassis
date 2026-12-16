@@ -67,15 +67,32 @@
       if (action && action.dataset.action === 'export') return A.exportCsv();
       if (action && action.dataset.action === 'broadcast') return A.showBroadcast();
       if (action && action.dataset.action === 'start-game') {
+        const ids = A.activeIds();
         const ready = Object.values(A.rows).filter((r) => r.state && r.state.joined).length;
-        const message = ready < teamIds.length
-          ? `${ready} équipe${ready > 1 ? 's' : ''} sur ${teamIds.length} ${ready > 1 ? 'ont' : 'a'} rejoint la salle d'attente.\nDonner le départ quand même ?`
-          : `Les ${teamIds.length} équipes sont prêtes. Donner le départ ?`;
+        const message = ready < ids.length
+          ? `${ready} équipe${ready > 1 ? 's' : ''} sur ${ids.length} ${ready > 1 ? 'ont' : 'a'} rejoint la salle d'attente.\nDonner le départ quand même ?`
+          : `Les ${ids.length} équipes sont prêtes. Donner le départ ?`;
         if (!confirm(message)) return;
         try {
           await Sync.startGame();
           A.session = await Sync.loadSession();
         } catch (err) { alert(err.message); }
+        return A.render();
+      }
+      if (action && (action.dataset.action === 'teams-minus' || action.dataset.action === 'teams-plus')) {
+        // une équipe de plus ou de moins : la salle d'attente des téléphones et les QR codes suivent
+        const total = teamIds.length;
+        const current = Number.isInteger(A.teamCount) && A.teamCount > 0 ? Math.min(A.teamCount, total) : total;
+        const next = Math.max(1, Math.min(total, current + (action.dataset.action === 'teams-plus' ? 1 : -1)));
+        if (next === current) return;
+        A.teamCount = next;
+        A.render();
+        try {
+          A.teamCount = await Sync.setTeamCount(next);
+        } catch (err) {
+          alert(err.message);
+          return A.refresh();
+        }
         return A.render();
       }
       if (action && action.dataset.action === 'launch-finale') {
