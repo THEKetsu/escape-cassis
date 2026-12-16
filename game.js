@@ -53,12 +53,7 @@ window.GAME = {
         "text": "Une carte ou une enveloppe peut avoir de l'importance plus tard."
       }
     ],
-    "emergency": {
-      "name": "Solène",
-      "phone": "+33751617623",
-      "label": "07 51 61 76 23"
-    },
-    "rulesNote": "Un souci ou un blocage ?<br>Écrivez à l'organisation avec le bouton de chat,<br>ou appelez Solène au <a href=\"tel:+33751617623\"><b>07 51 61 76 23</b></a>.",
+    "rulesNote": "Un souci ou un blocage ?<br>Écrivez à l'organisation avec le bouton de chat.",
     "masterHash": "81312da3803d5e13"
   },
   "teams": {
