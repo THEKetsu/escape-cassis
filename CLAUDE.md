@@ -12,7 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Run one test: `node --test --test-name-pattern="normalisation" test/engine.test.js`
 - Several tests load the real `contenu.js` and check its zone ids (e.g. `zones[2].A[0]` answers "Eglise Saint-Michel", circuit of team E6). Editing the demo content can break them.
 - Regenerate the publishable `game.js` from `contenu.js` (validates first, exits 1 on errors): `node outils/publier.js`
-- Run locally: open `index.html` directly (`file://`) or serve on localhost. Add `?equipe=E1` to play as a team, `?reset` to wipe local progress. Without any parameter and without a saved game on the device, `index.html` redirects to `presentation.html` (inline script after `game.js`); `?jeu` opens the game home anyway (used by the transition after the subscription).
+- Run locally: open `index.html` directly (`file://`) or serve on localhost. Add `?equipe=E1` to play as a team, `?reset` to wipe local progress. Without any parameter and without a game in progress on the device (team joined or started, saved less than 12 h ago), `index.html` redirects to `presentation.html` (inline script after `game.js`); `?jeu` opens the game home anyway (used by the transition after the subscription).
 
 ## Architecture
 

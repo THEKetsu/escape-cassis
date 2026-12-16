@@ -44,10 +44,14 @@
   <script src="game.js"></script>
   <script>
     // Adresse nue (escape-cassis.fr) : la présentation pour la Ville. Le jeu s'ouvre directement avec un paramètre
-    // (QR code d'équipe ?equipe=, ?scan=, ?reset, ?jeu après l'abonnement) ou si une partie est enregistrée sur ce téléphone.
+    // (QR code d'équipe ?equipe=, ?scan=, ?reset, ?jeu après l'abonnement) ou si une partie est en cours sur ce téléphone :
+    // équipe inscrite ou partie démarrée, touchée il y a moins de 12 h (une vieille partie de test ne bloque pas la présentation).
     (function () {
       if (location.search || !window.GAME) return;
-      try { if (localStorage.getItem('escape:' + window.GAME.id)) return; } catch (e) { return; }
+      try {
+        const s = JSON.parse(localStorage.getItem('escape:' + window.GAME.id));
+        if (s && (s.joined || s.startedAt) && Date.now() - (s.updatedAt || 0) < 12 * 3600 * 1000) return;
+      } catch (e) { return; }
       location.replace('presentation.html');
     })();
   </script>
