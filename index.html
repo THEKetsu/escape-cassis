@@ -43,6 +43,15 @@
   <script src="config.js"></script>
   <script src="game.js"></script>
   <script>
+    // Adresse nue (escape-cassis.fr) : la présentation pour la Ville. Le jeu s'ouvre directement avec un paramètre
+    // (QR code d'équipe ?equipe=, ?scan=, ?reset, ?jeu après l'abonnement) ou si une partie est enregistrée sur ce téléphone.
+    (function () {
+      if (location.search || !window.GAME) return;
+      try { if (localStorage.getItem('escape:' + window.GAME.id)) return; } catch (e) { return; }
+      location.replace('presentation.html');
+    })();
+  </script>
+  <script>
     // En local uniquement : contenu.js (réponses en clair) remplace game.js pour tester sans republier
     if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
       document.write('<script src="contenu.js"><\/script>');
