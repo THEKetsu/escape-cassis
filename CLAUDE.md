@@ -12,7 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Run one test: `node --test --test-name-pattern="normalisation" test/engine.test.js`
 - Several tests load the real `contenu.js` and check its zone ids (e.g. `zones[2].A[0]` answers "Eglise Saint-Michel", circuit of team E6). Editing the demo content can break them.
 - Regenerate the publishable `game.js` from `contenu.js` (validates first, exits 1 on errors): `node outils/publier.js`
-- Run locally: open `index.html` directly (`file://`) or serve on localhost. Add `?equipe=E1` to play as a team, `?reset` to wipe local progress.
+- Run locally: open `index.html` directly (`file://`) or serve on localhost. Add `?equipe=E1` to play as a team, `?reset` to wipe local progress. Without any parameter and without a saved game on the device, `index.html` redirects to `presentation.html` (inline script after `game.js`); `?jeu` opens the game home anyway (used by the transition after the subscription).
 
 ## Architecture
 
@@ -42,4 +42,4 @@ The dashboard CSS (`css/admin/tokens.css`) reuses the player palette (navy, cora
 
 CSS is split per page in `css/player/`, `css/admin/`, `css/tools/` and `css/presentation/` (one file per component); the link order in the HTML matters, since it reproduces the original cascade. The HTML pages stay at the repo root (printed QR codes point there).
 
-**Sales pages.** `presentation.html` (pitch to the Ville de Cassis: game, places, benefits, how it works, offers, FAQ) and `abonnement.html` (offer → collectivité → validation, then a full-screen transition that opens `index.html`) share `css/presentation/site.css` and `js/presentation/site.js`; `js/presentation/abonnement.js` holds the offers and the transition. No online payment and nothing is sent to a server: the subscription is only kept in `localStorage` (`escape:abonnement`). Prices appear in both HTML pages and in `OFFRES`. Phone captures are in `images/presentation/`.
+**Sales pages.** `presentation.html` (pitch to the Ville de Cassis: game, places, benefits, how it works, offers, FAQ) and `abonnement.html` (offer → collectivité → validation, then a full-screen transition that opens `index.html?jeu`) share `css/presentation/site.css` and `js/presentation/site.js`; `js/presentation/abonnement.js` holds the offers and the transition. No online payment and nothing is sent to a server: the subscription is only kept in `localStorage` (`escape:abonnement`). Prices appear in both HTML pages and in `OFFRES`. Phone captures are in `images/presentation/`.

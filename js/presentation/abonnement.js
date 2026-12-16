@@ -5,7 +5,7 @@
  */
 (function () {
   const STORE = 'escape:abonnement';
-  const GAME_URL = 'index.html';
+  const GAME_URL = 'index.html?jeu'; // ?jeu : sinon index.html renvoie vers la présentation
   const OFFRES = {
     evenement: { nom: 'Événement', prix: '490 € HT, une journée' },
     saison: { nom: 'Saison', prix: '190 € HT par mois, engagement 12 mois' },
