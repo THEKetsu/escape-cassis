@@ -7,6 +7,7 @@
   const STORE = 'escape:abonnement';
   const GAME_URL = 'index.html?jeu'; // ?jeu : sinon index.html renvoie vers la présentation
   const OFFRES = {
+    pilote: { nom: 'Saison pilote', prix: '149 € HT pour 3 mois, sans engagement' },
     evenement: { nom: 'Événement', prix: '290 € HT, une journée' },
     saison: { nom: 'Saison', prix: '79 € HT par mois, engagement 12 mois' },
     ville: { nom: 'Ville', prix: 'Sur devis' },
@@ -78,6 +79,7 @@
       ['Téléphone', val('tel') || '—'],
       ['Première partie', val('date') ? new Date(val('date') + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : 'À définir'],
       ['Équipes', val('equipes')],
+      ['Commerçants partenaires', val('commerces') || 'À définir ensemble'],
     ];
     document.getElementById('recap').innerHTML = rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
   }
@@ -105,6 +107,7 @@
       tel: val('tel'),
       date: val('date'),
       equipes: val('equipes'),
+      commerces: val('commerces'),
       le: new Date().toISOString(),
     };
     try { localStorage.setItem(STORE, JSON.stringify(record)); } catch (err) { /* navigation privée : la transition se joue quand même */ }
