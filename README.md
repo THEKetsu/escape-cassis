@@ -11,6 +11,7 @@ Le dashboard montre en direct où en est chaque équipe.
 | `index.html` | Le jeu (joueurs). |
 | `admin.html` | Le dashboard organisation. |
 | `presentation.html` | Présentation commerciale du jeu à la Ville de Cassis (offres, questions fréquentes). |
+| `videos/` | Vidéo marketing verticale (9:16, 54 s, sans son) et son affiche, intégrée à la présentation. |
 | `abonnement.html` | Souscription à une offre, puis transition animée vers le jeu. Démonstration : rien n'est envoyé ni payé en ligne. |
 | `outils.html` | Préparation : vérification, simulation des circuits, génération de `game.js`, QR codes à imprimer. |
 | `images/` | Plans, photos, schémas des énigmes. |
